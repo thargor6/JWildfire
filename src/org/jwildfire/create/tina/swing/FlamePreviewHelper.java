@@ -886,15 +886,19 @@ public class FlamePreviewHelper implements IterationObserver {
 
     @Override
     public void postProcessImage(SimpleImage pImage) {
+      FlameRenderer currRenderer = renderer;
+      if (currRenderer != null) {
+        currRenderer.applyRelief(pImage);
+      }
       if (layerAppendBtn != null && layerAppendBtn.isSelected()) {
-        showLayerAppendModeIndicator(image);
+        showLayerAppendModeIndicator(pImage);
       }
       if (layerPreviewBtn != null && layerPreviewBtn.isSelected() && layerHolder != null) {
         Rectangle panelBounds = flamePanelProvider.getFlamePanel().getParentImageBounds();
         if (layerImg == null) {
-          layerImg = createLayerPreview(image, 1, panelBounds.width, panelBounds.height);
+          layerImg = createLayerPreview(pImage, 1, panelBounds.width, panelBounds.height);
         }
-        showLayerPreview(image, layerImg, 1, panelBounds.width, panelBounds.height);
+        showLayerPreview(pImage, layerImg, 1, panelBounds.width, panelBounds.height);
       }
     }
   }

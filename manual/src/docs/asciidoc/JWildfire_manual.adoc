@@ -1293,6 +1293,65 @@ Intensity of the light source.
 ====== _Shadow intensity_
 Intensity of the shadow cast by this light source.
 
+====== _Globes..._ button
+[.thumb]
+image::images/3drendering_light_settings_globes.jpg[scaledwidth=100%]
+Opens the _Light globes_ window. Light globes are point lights that sit in the scene, unlike the light sources above,
+which shine from a direction. A globe lights the surface around it with diffuse and specular light, using each
+material's settings, and its light fades with the distance. It can be drawn as a glowing ball and can cast its own
+shadows in every direction. Globes and directional lights can be used together.
+
+[.thumb]
+image::images/solid_light_globes.jpg[scaledwidth=100%]
+The window can stay open while you work. Every change can be undone. Changes of colour, intensity, reach, size and
+glow only re-shade the last render. Moving a globe that casts shadows renders again, because its shadow map is made while
+rendering.
+
+Globes need solid rendering; the window says so while it is off. The GPU renderer (FARender) does not draw them.
+
+_Globe_ drop-down list, _Add_ and _Remove_::
+Select the globe you want to edit, add a globe or remove the selected one. A new globe is placed above the centre of
+the view, with its reach and size taken from the width of the view.
+
+_Place on image_::
+Press it, then click the flame image: the selected globe moves to just in front of the surface you clicked. It is
+moved away from the surface, towards the camera, by 2.5 times its size or 3% of the width of the view, whichever is
+larger. While placing, the cursor over the image is a crosshair and the click does not select or drag transforms. A
+click on the background finds no surface and keeps waiting. _Esc_, pressing the button again, selecting another globe
+or closing the window cancels. To find the surface JWildfire renders a quick copy of the flame, which takes about a
+second.
++
+--
+[.thumb]
+image::images/solid_light_globes_place.jpg[scaledwidth=60%]
+--
+
+_X_, _Y_, _Z_::
+Position of the globe, in the flame's own coordinates (_Z_ is the height).
+
+_Colour_::
+Colour of the light, and of the visible ball.
+
+_Intensity_::
+Brightness of the light.
+
+_Reach_::
+Distance (in flame units) at which the light has faded to half: the light is _Intensity_ / (1 + d² / _Reach_²) at
+distance d.
+
+_Visible_, _Size_, _Glow_::
+_Visible_ draws the globe itself as a glowing ball, hidden behind nearer surfaces. _Size_ is the radius of the ball in
+flame units, _Glow_ the strength of the halo around it.
+
+_Casts shadows_, _Shadow darkness_::
+The globe casts its own shadows, in every direction, from a cube shadow map. They follow the _Shadow type_ of the
+_Hard shadows_ subtab (FAST: a hard edge, SMOOTH: softened by the _Smooth radius_), which must not be OFF;
+the window says so while it is. Each face of the cube map is half the _Shadowmap size_ (64 to 682 pixels).
+_Shadow darkness_ sets how dark the shadows are (1 = black).
+
+Globes are saved in the flame file (`sld_render_globe_count`, then `sld_render_globe_x0`, `sld_render_globe_y0` ...
+for each globe), with the same names as in Campfire, so flames with globes move between the two programs.
+
 ===== _ZBuffer_ subtab
 [.thumb]
 image::images/3drendering_zbuffer_tab.jpg[scaledwidth=75%]
@@ -1398,38 +1457,617 @@ Checking this box creates stereo images for cross-eyed viewing.
 For some people is easier to see the 3D-effect this way, while for others it is easier the
 other way.
 
+[#post_symmetry_tab]
 ==== _Post symmetry_ tab
+[.thumb]
+image::images/post_symmetry_tab_wallpaper.jpg[scaledwidth=100%]
+
 The options at the _Post symmetry_ tab are a very easy way to add symmetry to your fractal flames.
 You could also achieve this by adding certain transformation to your fractal, but this would require
 much more editing effort.
 Because symmetry is a very commonly used feature in fractal imagery, JWildfire offers this additional way
 to easily play with it.
 
-==== Symmetry type
-These are the symmetry types:
+Post symmetry is a render setting: it is applied to every point after the final transforms, so the flame itself
+(its transforms) is not changed. Besides the classic mirror and point symmetries, it offers the complete families
+of symmetry groups of the plane and of space: the 17 wallpaper groups, the 7 frieze groups, dihedral (rosette)
+symmetry, quasiperiodic (Penrose-like) tilings, hyperbolic tilings, the 230 crystallographic space groups and the
+7 polyhedral groups.
 
-- *None*: no symmetry
-- *X-axis*: mirror-symmetry along the x-axis (the mirror is the y-axis).
+Each copy of the flame is drawn with the brightness the flame has without symmetry. The samples are shared among
+all copies, though, so a symmetry with many small copies on screen needs a higher render quality to look smooth.
+
+Only the controls the selected type uses are enabled. Some rows change their meaning with the type (for example,
+the row of _Aspect_ shows _Phason_, _Pan_ or _Tilt_ for other types). Double-clicking the label of a control resets
+it to its default, and the _Reset_ button resets the whole tab.
+
+===== _Symmetry type_
+This box lists the kinds of symmetry. For the families with several groups, a second box next to it picks the group.
+When you switch to a family, the group you last chose in it is used again (the first time: P4M, P2MM, 5-fold,
++ mirrors and Ih).
+
+[.thumb]
+image::images/post_symmetry_type_boxes.jpg[scaledwidth=40%]
+
+- *NONE*: no symmetry
+- *X_AXIS*: mirror-symmetry along the x-axis (the mirror is the y-axis).
 Often used to create angel-like fractals.
-- *Y-axis*: mirror-symmetry along the y-axis (the mirror is the x-axis)
+- *Y_AXIS*: mirror-symmetry along the y-axis (the mirror is the x-axis)
 Often used to create portal-like fractals.
-- *Point*: point-symmetry. Often used to create Mandala-like fractals.
+- *POINT*: point-symmetry. Often used to create Mandala-like fractals.
+- *DIHEDRAL*: <<post_symmetry_dihedral, rotations and mirrors>> about a centre (a kaleidoscope).
+- *WALLPAPER*: the 17 <<post_symmetry_wallpaper, wallpaper groups>>, which tile the whole plane (P1 ... P6M in the second box).
+- *FRIEZE*: the 7 <<post_symmetry_frieze, frieze groups>> (patterns along a band).
+- *QUASIPERIODIC*: <<post_symmetry_quasi, quasiperiodic tilings>> with 5-, 8-, 10- and 12-fold symmetry.
+- *HYPERBOLIC*: <<post_symmetry_hyperbolic, hyperbolic tilings>> ({p, q} tilings of the hyperbolic plane), with rotations
+only or with mirrors. A third box picks the view.
+- *SPACE_GROUP*: the 230 <<post_symmetry_space_groups, crystallographic space groups>>, for 3D flames.
+- *POLYHEDRAL*: the 7 <<post_symmetry_polyhedral, polyhedral groups>> in 3D (tetrahedral, octahedral and icosahedral symmetry).
 
-==== Distance (only for X-axis- and Y-axis-symmetry)
-Measure of the distance between the object and the mirror.
+===== Common controls
 
-==== Rotation (only for X-axis- and Y-axis-symmetry)
-Rotation angle of the mirror.
+====== _Distance_
+- *X_AXIS*, *Y_AXIS*: measure of the distance between the object and the mirror.
+- other types: the size of the pattern: the lattice cell (wallpaper groups, space groups), the length of one repeat
+(frieze groups), the tile edge (quasiperiodic tilings) or the radius of the disk (hyperbolic tilings).
+Not used by *POINT*, *DIHEDRAL* and the polyhedral groups.
 
-==== Symmetry order (only for Point-symmetry)
-Order of the symmetry. Can be thought of as the number of copies which are placed around the
+====== _Rotation_
+- *X_AXIS*, *Y_AXIS*: rotation angle of the mirror.
+- *DIHEDRAL*: the direction of the first mirror.
+- the group types: rotation of the whole pattern (lattice, band, tiling or polyhedron) about its centre, in degrees.
+- *POINT*: not used.
+
+====== _Symmetry order_
+- *POINT*: order of the symmetry. Can be thought of as the number of copies which are placed around the
 symmetry center.
+- *DIHEDRAL*: the number of mirrors n (the group has 2n copies).
+- all other group types: the number of points plotted per iteration (1-64). Every point goes to one copy chosen at
+random, so the cost per point does not depend on the number of copies. Higher values give smoother results in the
+same time; 8 is a good working value.
 
-==== CentreX
-Offset in the x-direction to place the symmetry-center.
+====== _CentreX_
+Offset in the x-direction to place the symmetry-center (the lattice origin, the axis of a band, the centre of a
+tiling, disk or polyhedron).
 
-==== CentreY
+====== _CentreY_
 Offset in the y-direction to place the symmetry-center.
+
+[#post_symmetry_wallpaper]
+===== Wallpaper groups (_WALLPAPER_)
+[.thumb]
+image::images/post_symmetry_wallpaper_groups.jpg[scaledwidth=100%]
+
+The 17 wallpaper groups (the crystallographic plane groups) are all the ways a pattern can repeat over the whole
+plane. Pick a group in the second box and any flame tiles the whole view with the group's rotations, mirrors and glide reflections.
+The groups are named in the standard (international) notation:
+
+[cols="1,2,3"]
+|===
+|Lattice |Groups |Shape of the cell
+
+|oblique |P1, P2 |any parallelogram
+|rectangular |PM, PG, PMM, PMG, PGG |rectangle
+|centred |CM, CMM |rhombus (a rectangle with a point in its centre)
+|square |P4, P4M, P4G |square
+|hexagonal |P3, P3M1, P31M, P6, P6M |60°-rhombus
+|===
+
+The number is the highest order of rotation (2, 3, 4 or 6); *M* stands for mirrors and *G* for glide reflections.
+
+====== _Aspect_
+Ratio of the length of the second lattice vector to the first one. Only for the oblique, rectangular and centred groups;
+square and hexagonal groups have a fixed lattice shape.
+
+====== _Lattice angle_
+Angle between the two lattice vectors. Only for *P1* and *P2*.
+
+[#post_symmetry_dihedral]
+===== Dihedral symmetry (_DIHEDRAL_)
+[.thumb]
+image::images/post_symmetry_dihedral.jpg[scaledwidth=75%]
+
+*POINT* symmetry has n rotations. *DIHEDRAL* adds n mirrors through the centre, giving 2n copies: the symmetry of a
+snowflake, a mandala or a kaleidoscope. _Symmetry order_ is n, and _Rotation_ sets the direction of the first mirror;
+the others follow every 180/n degrees. With <<post_symmetry_cut, _Cut_>>, a wedge of 180/n degrees between two
+neighbouring mirrors is kept, which gives a true kaleidoscope with no doubled parts.
+
+[#post_symmetry_frieze]
+===== Frieze groups (_FRIEZE_)
+[.thumb]
+image::images/post_symmetry_frieze_groups.jpg[scaledwidth=100%]
+
+The 7 frieze groups are the symmetries of a pattern that repeats along a band: borders, ribbons, mouldings, the
+edge of a carpet. The second box lists them in the international notation, with John Conway's names, which describe how a footprint walks along the band:
+
+- *P1* (hop): no symmetry besides the repeat
+- *P11G* (step): glide reflection along the axis
+- *P1M1* (sidle): vertical mirrors
+- *P2* (spinning hop): half turns on the axis
+- *P2MG* (spinning sidle): half turns, vertical mirrors and glides
+- *P11M* (jump): mirror in the axis
+- *P2MM* (spinning jump): both mirrors and half turns
+
+The axis of the band runs through _CentreX_/_CentreY_ in the direction _Rotation_, and _Distance_ is the length of
+one repeat. The copies cover the whole visible length of the band.
+
+[#post_symmetry_quasi]
+===== Quasiperiodic tilings (_QUASIPERIODIC_)
+[.thumb]
+image::images/post_symmetry_quasiperiodic.jpg[scaledwidth=100%]
+
+The view is covered by a tiling that never repeats, but has 5-, 8-, 10- or 12-fold rotational symmetry, like a
+quasicrystal. Every tile gets one copy of the flame, centred on the tile and turned with it.
+
+- *5-fold*: the Penrose tiling of thick (72°) and thin (36°) rhombs, 5-fold symmetry
+- *8-fold*: the Ammann-Beenker tiling of squares and 45° rhombs, 8-fold symmetry
+- *10-fold*: the same two Penrose rhombs in a generalised Penrose tiling, 10-fold symmetry
+- *12-fold*: squares, 30° and 60° rhombs, 12-fold symmetry
+
+_Distance_ is the tile edge, _Rotation_ turns the tiling and _CentreX_/_CentreY_ moves it.
+Without <<post_symmetry_cut, _Cut_>> the copies overlap into a dense quasiperiodic texture. With _Cut_ every copy
+keeps only the part inside its own tile, and a small _Gap_ shows the edges of the tiling as clean lines.
+The tilings are made by de Bruijn's multigrid method.
+
+====== _Phason_
+Shows other tilings of the same family (in place of _Aspect_). 0 is the tiling that is symmetric about the centre;
+the value repeats with period 1. Animating _Phason_ gives *phason flips*: small groups of tiles flip into new positions
+here and there while the rest of the tiling stays put, which is how quasicrystals rearrange.
+
+====== _Phason angle_
+The direction of the phason shift in degrees (in place of _Lattice angle_).
+
+[#post_symmetry_hyperbolic]
+===== Hyperbolic tilings (_HYPERBOLIC_)
+[.thumb]
+image::images/post_symmetry_hyperbolic.jpg[scaledwidth=75%]
+
+In the hyperbolic plane, regular p-gons can meet q at every vertex whenever (p-2)(q-2) > 4. In the flat plane only
+{4,4}, {3,6} and {6,3} fit, but in the hyperbolic plane there are infinitely many tilings: {7,3}, {4,5}, {5,4},
+{6,4}, {8,3}, {3,7}... The Poincaré disk shows the whole infinite plane inside a circle, as in M.C. Escher's
+_Circle Limit_ prints: straight lines become circular arcs meeting the rim at right angles, and the tiles keep their
+true angles while they shrink towards the edge.
+
+The flame inside the disk is the motif of the central tile, and the rest of the disk is filled with its images.
+Points of the flame outside the disk are not plotted, so place the flame around the centre.
+In the second box, *rotations* uses the rotations of the tiling only; *+ mirrors* adds the mirrors (a hyperbolic kaleidoscope).
+The copies are chosen in proportion to the area of their tiles, so the tiny tiles near the rim are no brighter than
+the big central one.
+
+====== _Tile sides p_
+The number of sides of every tile (3-24).
+
+====== _Tiles at vertex q_
+The number of tiles meeting at every vertex (3-24). If (p-2)(q-2) is not greater than 4, q is raised to the first
+value that works ({4,4} becomes {4,5}).
+
+====== _Distance_
+The radius of the disk, in flame units.
+
+====== View (the third box)
+Picks the model the tiling is shown in. All three are conformal (the tiles keep their angles), and the central tile has
+the same size and place in each, so a flame made for the disk works unchanged:
+
+- *DISK*: the Poincaré disk.
+- *HALF_PLANE*: the upper half-plane: a straight boundary line _Distance_/2 below the centre, with the tiles growing towards
+the top, endlessly.
+- *BAND*: the band model: a strip, endless to the left and right, in which the tiling repeats like a frieze.
+Use _Rotation_ 90 for a vertical band.
+
+[.thumb]
+image::images/post_symmetry_tab_hyperbolic.jpg[scaledwidth=100%]
+
+[.thumb]
+image::images/post_symmetry_hyperbolic_views.jpg[scaledwidth=100%]
+
+====== _Pan_
+The *Möbius pan* (in place of _Aspect_): moves the whole tiling, your flame included, through the hyperbolic plane by
+a hyperbolic translation. It is measured in tile steps: 1 is the distance between the centres of neighbouring tiles.
+Animating _Pan_ scrolls the tiling: in the band with _Pan angle_ 0 the tiling slides along the strip, in the
+half-plane it grows out of the boundary line, and in the disk tiles stream from one rim point to the opposite one.
+
+====== _Pan angle_
+The direction of the pan in degrees (in place of _Lattice angle_). 0 points across the first edge of the central tile.
+
+The animation loops seamlessly when the pan is a symmetry of the tiling:
+
+[cols="2,1,1"]
+|===
+|Tiling |_Pan angle_ |Loop at _Pan_
+
+|p even ({4,5}, {6,4}, {8,3}, ...) |0 |1
+|{5,4} |36 |2.3440
+|{7,4} |25.714 |2.2706
+|{5,6} |36 |2.6144
+|{3,8} |60 |3.3677
+|{3,10} |60 |3.6783
+|===
+
+For p and q both odd ({7,3}, {5,5}) there is no loop along a line through the centre; animate those back and forth.
+
+[#post_symmetry_space_groups]
+===== Space groups (_SPACE_GROUP_)
+[.thumb]
+image::images/post_symmetry_tab_space_group.jpg[scaledwidth=100%]
+
+The 230 crystallographic space groups are all the ways a pattern can repeat in 3D space: the symmetries of crystals.
+The flame is the "molecule", and the group copies it through a crystal, with every rotation, screw axis, glide plane
+and centring of the group. A second box next to _Symmetry type_ lists the groups by number and Hermann-Mauguin symbol
+("14 P2_1/c", "225 Fm-3m", ...). The groups use their standard settings (monoclinic unique axis b, origin choice 1,
+rhombohedral groups on hexagonal axes).
+
+[.thumb]
+image::images/post_symmetry_space_groups.jpg[scaledwidth=100%]
+
+The shape of the cell follows the crystal system of the group: triclinic (groups 1-2), monoclinic (3-15),
+orthorhombic (16-74), tetragonal (75-142), trigonal (143-167), hexagonal (168-194) and cubic (195-230). The controls
+that a system fixes are disabled, so you can't make a cell the group doesn't allow.
+
+====== _Distance_
+The cell edge a.
+
+====== _Aspect_
+b/a; only for triclinic, monoclinic and orthorhombic groups.
+
+====== _Lattice angle_
+The cell angle: beta for monoclinic groups, alpha = beta = gamma for triclinic groups.
+
+====== _c / a_
+The height of the cell. Disabled for cubic groups.
+
+====== _Layers_
+How many cells deep the crystal is along c (1-64), centred on z = 0.
+
+Hints:
+
+- *Make the flame small.* A space group can place 192 copies in every cell (Fm-3m), and they also stack in depth, so a
+flame as big as the cell turns into white fog. Scale the flame to about 5-15% of _Distance_ (a final transform with
+_linear3D_ or _affine3D_ does it), and place it off the origin; at the origin it sits on the most symmetric point of the
+group and its copies pile up there.
+- *Lower the brightness* for the dense cubic groups.
+- *3D flames and a tilted camera* (_Pitch_, _Yaw_, a little _Perspective_) show the crystal as a crystal. With a flat
+camera you see its projection along z, which is often the prettiest view for cubic and hexagonal groups.
+
+[#post_symmetry_polyhedral]
+===== Polyhedral groups (_POLYHEDRAL_)
+[.thumb]
+image::images/post_symmetry_polyhedral.jpg[scaledwidth=100%]
+
+The polyhedral groups are the symmetries of the regular polyhedra. They copy a 3D flame around a centre; the second box lists them in Schoenflies notation, with the number of copies:
+
+- *T* (12 copies): the rotations of the tetrahedron
+- *Td* (24): the full symmetry of the tetrahedron, with its 6 mirrors
+- *Th* (24): the rotations of the tetrahedron plus the inversion: the pyritohedral symmetry of a volleyball
+- *O* (24): the rotations of the cube and octahedron
+- *Oh* (48): the full symmetry of the cube and octahedron
+- *I* (60): the rotations of the icosahedron and dodecahedron
+- *Ih* (120): the full symmetry of the icosahedron and dodecahedron
+
+T, O and I are chiral (rotations only): a right-handed motif stays right-handed. _Rotation_ spins the polyhedron about
+the z axis (the view axis), and _CentreX_/_CentreY_ place its centre (at z = 0). _Distance_ is not used.
+
+====== _Tilt_
+Tilts the polyhedron about the x axis (in place of _Lattice angle_), after the spin. With _Rotation_ 0 and _Tilt_ 0,
+the viewer looks down a 2-fold axis (a 4-fold axis for O and Oh). Other axes towards the viewer:
+
+- 3-fold axis (all groups): _Rotation_ 45, _Tilt_ 54.7356
+- 5-fold axis (I, Ih): _Rotation_ 0, _Tilt_ 31.7175
+- 2-fold axis of O: _Rotation_ 0, _Tilt_ 45
+
+Copies of a small 3D flame placed away from the centre arrange themselves around a sphere, like Escher's polyhedral
+carvings. A flame at the centre is copied onto itself. A flat flame is copied onto planes through the centre, which
+wash out where they cross; use _Cut_ with flat flames, or tilt the camera.
+
+[#post_symmetry_cut]
+===== _Cut_ and _Gap_
+[.thumb]
+image::images/post_symmetry_cut.jpg[scaledwidth=60%]
+
+Post symmetry copies the whole flame. When the flame is bigger than the piece of the plane (or space) each copy owns,
+the copies overlap: they get brighter where they cross, and the pattern turns into a dense weave.
+*Cut* keeps only the part of the flame inside one fundamental region, a piece whose copies cover the plane exactly once,
+so every copy shows its own part with nothing on top of it. The region is the set of points closer to a reference point
+than to any copy of it; for the mirror groups its edges are exactly the mirrors, which gives the classic kaleidoscope cells.
+Cut removes the parts of the flame outside the region, so a flame that doesn't reach across the whole region leaves empty
+patches: move or scale the flame, or change _Distance_, to fill the cells.
+
+What is kept, per type:
+
+- *POINT* of order n: a wedge of 360/n degrees.
+- *X_AXIS*, *Y_AXIS*: a half plane.
+- *DIHEDRAL*: a wedge of 180/n degrees between two mirrors.
+- wallpaper and frieze groups: one cell of the group.
+- quasiperiodic tilings: each copy keeps its own tile (_Cut angle_ and _Cut offset_ are not used).
+- hyperbolic tilings: with *rotations*, a wedge of 360/p degrees of the central tile; with *+ mirrors*, the wedge of 180/p degrees between two mirrors.
+- space groups: a cell of space around a reference point.
+- polyhedral groups: a cone from the centre.
+
+====== _Cut (no overlap)_
+Switches the cut on and off.
+
+====== _Cut angle_
+The direction, in degrees from the symmetry centre, of the region that is kept. For rotations it turns the wedge; for
+mirror groups it picks which of the mirror cells is used.
+
+====== _Cut offset_
+Wallpaper groups, frieze groups and space groups: how far from the centre the reference point sits, in lattice cells (0-1).
+For groups with rotations or glides this changes the shape of the cells.
+
+====== _Gap_
+The width of an empty band along every cut edge, in flame units. Every seam becomes a line of that width, like the lead
+lines of stained glass.
+
+===== Post symmetry and the GPU renderer
+The GPU renderer draws *POINT*, *X_AXIS*, *Y_AXIS*, the wallpaper groups, the frieze groups, *DIHEDRAL*, the hyperbolic
+tilings (all three views and the pan) and the polyhedral groups, with _Cut_ and _Gap_.
+The quasiperiodic tilings and the space groups are drawn by the CPU renderer only; the GPU renderer renders such a flame
+without its symmetry and reports this in its log.
+
+[#trails_tab]
+==== _Trails_ tab
+[.thumb]
+image::images/trails_tab.jpg[scaledwidth=75%]
+
+Normal rendering plots each point of the iteration as a dot. Trail mode also draws the *step from each point to the next
+as a line*. That shows the paths the iteration takes: silky threads, string art, light trails. The colours run along each
+line from the colour of the old point to the colour of the new one. The flame keeps its overall brightness: the same amount
+of light is spread along the lines instead of sitting in the dots.
+
+[.thumb]
+image::images/trail_modes.jpg[scaledwidth=100%]
+
+The lines are drawn after the final transforms and before the camera, so a 3D camera tilt and perspective apply to them,
+and before the post symmetry, so the symmetry copies the threads too.
+
+===== _Trail mode_
+- *OFF*: normal rendering
+- *LINES*: straight lines from each point to the next
+- *CURVES*: a smooth spline through the last points instead of straight segments
+- *ARCS*: each step bowed to one side, swirling
+- *CHORDS*: each new point joined to the point N steps earlier, like string-art chords
+- *RAYS*: each new point joined to a fixed anchor point: sunbursts, pin-and-thread string art
+- *RIBBONS*: lines with a width, like flat strokes or brush marks
+- *MOTION*: the path the point actually travels while its transform is applied gradually from 0 to 100%. The paths are
+curved by non-linear variations like _swirl_ or _spherical_; with purely linear transforms *MOTION* is the same as *LINES*.
+*MOTION* renders about 1.5 times slower than the other modes.
+
+===== _Samples_
+The number of points drawn along each line per step (1-256). More samples give smoother lines, but render slower: each step
+costs _Samples_ + 1 plots.
+
+===== _Max length_
+Lines longer than this (in flame units) are skipped; 0 means no limit. Use it to remove the long jumps across the flame.
+
+===== _Tail_
+The part of each line that is drawn, measured back from the new point. 1 draws the whole line, 0.2 gives short comet tails.
+
+===== _Fade_
+0 draws the lines evenly bright, 1 fades them to nothing towards their start.
+
+===== _Draw points_
+Also draws the points themselves, as in normal rendering.
+
+===== Mode settings
+The two controls at the bottom right change their label and meaning with the mode. Switching the mode sets them to the
+defaults of that mode.
+
+- *CURVES*: _Tension_ (0): 0 = rounded, 1 = straight.
+- *ARCS*: _Bend_ (0.5): the bulge relative to the length of the line; the sign picks the side.
+- *CHORDS*: _Step_ (3): N, the number of steps back (1-64; 1 is the same as *LINES*).
+- *RAYS*: _Anchor X_, _Anchor Y_ (0, 0): the anchor point in flame coordinates.
+- *RIBBONS*: _Width_ (0.05): the width in flame units; _Taper_ (1): 0 = even width, 1 = pointed ends.
+
+_Max length_, _Tail_, _Fade_ and the mode settings can be animated with motion curves.
+
+Hint: many long lines combined with a post symmetry can overexpose the image, because all the threads overlap. Lower the
+brightness, or use _Max length_ or _Tail_.
+
+[#relief_tab]
+==== _Relief_ tab
+[.thumb]
+image::images/relief_tab.jpg[scaledwidth=75%]
+
+Relief treats the density of the flame as a height map and lights it from one direction: dense parts are high, empty parts
+low, slopes facing the light get brighter, slopes facing away get darker, and shiny highlights appear where the surface
+reflects the light towards you. Flat areas keep their colour, so the flame keeps its look and gains depth: embossed,
+engraved, clay, stone or metal. Unlike <<solid_rendering, solid rendering>> it needs no 3D: it works on any 2D flame and
+takes well under a second per image.
+
+[.thumb]
+image::images/relief_examples.jpg[scaledwidth=100%]
+
+===== _Relief_
+Switches the relief on and off.
+
+===== _Depth_
+How steep the slopes look (default 10). Negative values give an engraved (pushed-in) look instead of an embossed one.
+
+===== _Softness_
+Smoothing of the height map in pixels (default 2). Higher values give rounder, softer forms and less grain from the render noise.
+
+===== _Ambient_
+The light that reaches every slope, also those turned away from the light (default 0.3). Lower values give deeper shadows.
+
+===== _Light direction_
+Where the light comes from, in degrees counter-clockwise from the right (default 135 = top left).
+
+===== _Light height_
+The angle of the light above the image (default 45). Low values give long, dramatic shading, 90 lights from the front.
+
+===== _Highlights_
+The strength of the shiny highlights (default 0.4).
+
+===== _Shininess_
+The size of the highlights (default 24): high values give small and sharp highlights (metal), low values broad ones (satin, clay).
+
+===== _Tint_
+0 keeps the colours of the flame, 1 renders the relief in neutral grey (clay, stone, metal).
+
+Some starting points:
+
+- *clay*: _Tint_ 1, _Highlights_ 0.05, _Shininess_ 10, _Softness_ 3
+- *metal*: _Tint_ 1, _Highlights_ 1, _Shininess_ 60
+- *engraved*: _Depth_ -10
+
+All settings except the switch can be animated with motion curves; for example, animate _Light direction_ for a light
+sweeping over the relief.
+
+Notes:
+
+- Relief is strongest on flames with broad, filled areas. On flames made of very thin threads it reads more as a sheen along
+each thread; raise _Softness_ and _Depth_ there.
+- _Depth_ and _Softness_ work in pixels, so the same settings look a little flatter at a much higher resolution.
+Raise both when rendering much larger.
+- A low render quality makes the height map grainy; raise the quality or _Softness_.
+- Relief is not used with solid rendering, in the GPU renderer, in HDR (.exr) output or in the Z-buffer image.
+
+[#contour_tab]
+==== _Contour_ tab
+[.thumb]
+image::images/contour_tab.jpg[scaledwidth=75%]
+
+Contour treats the density of the flame as a landscape (the same height map as <<relief_tab, relief>>) and traces
+*lines of equal density* through it, like the height lines on a topographic map. The result is clean line art: closed,
+smooth curves that follow the shape of the flame, nested where the flame is dense. The lines can also be exported as SVG,
+for pen plotters, laser cutters or vector drawing programs.
+
+[.thumb]
+image::images/contour_examples.jpg[scaledwidth=100%]
+
+===== _Contour_
+- *OFF*: no contour lines
+- *LINES*: only the lines (line art)
+- *OVERLAY*: the lines over the normal flame
+
+===== _Levels_
+The number of lines (1-200, default 12), spread evenly between _Lowest level_ and the top of the density range.
+
+===== _Softness_
+Smoothing of the density in pixels before the lines are traced (default 4). This setting matters most. Flames have sharp
+edges, where the density jumps from nothing to a lot, so with a low _Softness_ many levels crowd together along every edge
+and the lines read as an outline; raising _Softness_ spreads them out into a real "map". For fine, thready flames start
+around 4-6, for broad, filled flames 2-3 is enough.
+
+===== _Lowest level_
+The height of the lowest line, 0-1 of the density range (default 0.05). Higher values leave out the faint outer parts.
+
+===== _Line colour_
+- *GRADIENT*: each level gets a colour of the gradient (low levels from its start, high levels from its end)
+- *BLACK*, *WHITE*: all lines in one colour
+
+===== _Line width_
+The width of the lines in pixels (default 1); also the stroke width in the SVG.
+
+===== _Paper (white background)_
+*LINES* mode only: draws the lines on white instead of black, like ink on paper.
+
+===== _Export SVG..._
+Asks for a file name, then renders the current flame in the background, at the resolution and quality profiles selected in
+the editor, and saves its contour lines as SVG:
+
+- one path per line, with no fills and no background, so a plotter draws only the lines;
+- one Inkscape layer per level ("level 1", "level 2", ...), so you can plot each level with a different pen, or hide levels;
+- the stroke colour of each layer is its line colour (*GRADIENT* gives each level its own colour);
+- the units are pixels of the render, so a 1600 x 1200 render gives a 1600 x 1200 drawing; scale it to the paper in your
+plotter program or in Inkscape.
+
+The export works whatever the _Contour_ mode, also *OFF*, so you can keep the editor showing the normal flame and still
+export its contours.
+
+Some starting points:
+
+- *plotter line art*: *LINES*, *BLACK*, _Paper_, _Levels_ 12-20, _Softness_ 4-6
+- *topographic overlay*: *OVERLAY*, *WHITE* or *BLACK*, _Levels_ 8, _Line width_ 1.5
+- *neon*: *LINES*, *GRADIENT*, no paper
+
+_Softness_, _Lowest level_ and _Line width_ can be animated with motion curves.
+
+Notes:
+
+- _Softness_ and _Line width_ are in pixels, so scale them up with the resolution.
+- A low render quality makes the density grainy, which shows as wobbly lines and small rings; raise the quality or _Softness_.
+- Contour is not used with solid rendering, in the GPU renderer, in HDR (.exr) output or in the Z-buffer image.
+
+[#conformal_tab]
+==== _Conformal_ tab
+[.thumb]
+image::images/conformal_tab.jpg[scaledwidth=100%]
+
+A conformal map is a transformation of the plane that keeps all angles: small shapes only grow, shrink and turn.
+The _Conformal_ tab applies such a map to the whole picture, after the post symmetry. It creates M.C. Escher's
+_Print Gallery_ spiral, the Droste effect (the picture repeated inside itself), and the log, exp, Möbius and inversion maps.
+Every point p is moved to C + S · f((p - C)/S), turned by _Rotation_ about C, where C is the centre and S the scale of the map.
+
+[.thumb]
+image::images/conformal_examples.jpg[scaledwidth=100%]
+
+===== _Conformal map_
+- *NONE*: no map
+- *DROSTE*: the picture repeated inside itself at the scales _Ratio_^k^, and twisted so that one turn around the centre
+goes _Twist_ copies inwards. _Twist_ 0 gives the plain Droste effect, 1 Escher's _Print Gallery_ spiral.
+- *LOG*: w = log z: rings become vertical lines and rays horizontal lines; repeats every 2 pi x _Scale_ upwards.
+- *EXP*: w = exp z, the inverse: vertical lines become rings, and a strip of height 2 pi x _Scale_ becomes the whole plane.
+- *MOBIUS*: w = bz/(b - z), a Möbius map that keeps the centre and its scale and sends the pole b to infinity.
+Circles stay circles.
+- *INVERSION*: w = 1/conj(z), the inversion in the circle of radius _Scale_: inside and outside swap.
+
+===== _CentreX_, _CentreY_
+The centre of the map: the centre of the Droste spiral, the pole of log, the centre of the inversion circle.
+
+===== _Scale_
+The unit of the map. For log and exp, 2 pi x _Scale_ is the period; for the inversion, _Scale_ is the radius of the circle
+that stays fixed.
+
+===== _Rotation_
+Turns the mapped picture around the centre, in degrees.
+
+===== _Twist_
+*DROSTE* only: the number of copies (steps of _Ratio_) inwards per turn around the centre. 0 = the plain Droste effect
+(nested copies), 1 = Escher's spiral, -1 = the spiral in the other direction, 2 = a two-armed spiral.
+
+===== _Ratio_
+*DROSTE* only: the scale factor between one copy and the next (default 4).
+
+===== _Inner radius_
+*DROSTE* only: the inner radius of the source ring, in flame units around the centre; its outer radius is
+_Inner radius_ x _Ratio_.
+
+===== _Zoom_
+*DROSTE* only: zooms through the copies. 1 moves one copy (one _Ratio_) further in, so animating _Zoom_ from 0 to 1 gives
+a seamless, endless zoom loop. _Rotation_ from 0 to 360 also loops; combine both for a spiral zoom.
+
+===== _Pole X_, _Pole Y_
+*MOBIUS* only: the point (relative to the centre) that is sent to infinity.
+
+===== _Cut (Droste source annulus only)_
+*DROSTE* only: uses only the part of the flame in the ring _Inner radius_ ... _Inner radius_ x _Ratio_, so the copies fit
+together without overlapping, as in a true Droste picture. When unchecked, the whole flame is repeated at every scale
+and the copies overlap.
+
+===== _Even brightness_
+A map stretches some areas and squeezes others, and the density (the brightness) of a flame drops where it is stretched.
+
+- *checked*: the points are thinned out where the map squeezes, so the mapped picture keeps the brightness of the flame
+everywhere, like transforming a photo.
+- *unchecked*: the brightness follows the stretch of the map, the usual flame look.
+
+Choosing *DROSTE* checks it, the other maps uncheck it: for log, exp, Möbius and inversion of a large area it would
+throw away almost every point.
+
+All the values can be animated with motion curves.
+
+Hints:
+
+- *The Droste source should fill the ring* _Inner radius_ ... _Inner radius_ x _Ratio_, and the outer radius should reach
+the corners of the view; otherwise the outer corners stay empty. A wallpaper post symmetry with _Cut_ is an easy source:
+it fills any ring. The post symmetry automatically fills the area the map takes its points from, also beyond the view.
+- *Twisted Droste needs a high render quality*: about 15-25 times the usual quality for _Ratio_ 4, and much more for large
+ratios, because a twist stretches some parts of every copy much more than others. _Twist_ 0 renders at normal speed.
+- *Möbius and inversion of a finite flame* (a hyperbolic disk, a mandala) give the best results. Applied to a pattern that
+fills the whole plane, they gather the infinite plane into a small area, which takes most of the points.
+- *Exp of a wallpaper pattern*: choose _Scale_ so that 2 pi x _Scale_ is a whole number of repeats of the pattern
+(for example _Distance_ 0.6 and 4 repeats: _Scale_ 0.381972); then there is no seam.
+- The map acts on x and y; z is kept. The GPU renderer supports all maps.
 
 ==== _FPS/Motion blur_ tab
 At this tab you can adjust options for motion-blur as well as the Frames Per Second setting for animations.
@@ -1853,6 +2491,100 @@ you will need to click at this button to open a popup which allows to edit the c
 For example, the _svg_wf_ variation has a _svg_ parameter that points to an external *.svg* file.
 If you click the _cog_ button with the parameter selected, you get a file selection dialog.
 
+====== Symmetry and tiling variations
+Besides the <<post_symmetry_tab, post symmetry>>, which is a render setting, some variations bring symmetry groups,
+tilings and inversions into the transforms themselves, where they can be combined with other variations and transforms.
+
+*space_group* (3D): the 230 crystallographic space groups as a variation, with the same groups and cell settings as the
+post symmetry. It has four modes:
+
+ - *0 copy*: each point gets a random operation of the group and a random cell of a block of `cells_a` x `cells_b` x `cells_c`
+cells. In a final transform it works like the post symmetry.
+ - *1 crystal*: as copy, but wrapped into the block, so it can't drift away: safe in ordinary transforms, and in a final
+transform it gives a crystal cut out as a block.
+ - *2 fold*: each point goes to its copy nearest a reference point (`ref_a`, `ref_b`, `ref_c`): a fold into one fundamental
+domain of the group. Several transforms with fold, `scale` < 1 and different offsets (`off_x`, `off_y`, `off_z`) make a
+kaleidoscopic IFS: a fractal with the full symmetry of the group.
+ - *3 cut*: points outside that fundamental domain are hidden, the others copied as in copy mode, so the copies fill space
+without overlapping; `gap` separates them.
+
+The other parameters: `group` (1-230), the cell (`cell_a`, `b_ratio`, `c_ratio`, `angle`), the turn of the crystal
+(`rot_x`, `rot_y`, `rot_z`) and `direct_color` (1 = by operation, 2 = by cell, 3 = both) with `dc_blend`.
+
+[.thumb]
+image::images/variation_space_group.jpg[scaledwidth=100%]
+
+*friezeGroups* (2D): the 7 frieze groups along the x axis. `group` 1-7 is p1 (hop), p11g (step), p1m1 (sidestep),
+p2 (spinning hop), p2mm (spinning jump), p11m (jump), p2mg (spinning sidestep); `period` is the length of one repeat.
+`mode` 0 (copy) puts each point into a random symmetric copy within a block of `cells` repeats: in a final transform it
+turns any flame into a frieze. `mode` 1 (fold) folds into one fundamental domain, and `mode` 2 reproduces the behaviour of
+version 1.0 of the variation, for older flames.
+
+*polyhedral_sphere* (3D): folds the sphere by a polyhedral or axial symmetry group (tetrahedral, octahedral, icosahedral,
+prismatic, pyramidal, ...) or a triangle group (spherical, Euclidean or hyperbolic tilings), with Wythoff points, facets
+and stellations, edges, a Möbius boost and several projections. It pairs naturally with the polyhedral post symmetry.
+
+*ifs_tile* (2D/3D): self-similar tiles from the program IFStile by Dmitry Mekhontsev. `preset` picks one of the 50 built-in
+IFStile files and `seed` the tile inside it; `mode` 0 draws the tile's IFS, 1 fills it with its subtiles, and 2 maps the
+input into every subtile (for a final transform).
+
+*aperiodic_tiles* (2D): exact aperiodic and quasiperiodic tilings, every tile stored exactly. `tiling` 0 is the hat
+(the aperiodic monotile of Smith, Myers, Kaplan and Goodman-Strauss, 2023), 1 the spectre (its chiral sister), 2 the
+Penrose rhombs (P3), 3 Penrose kites and darts (P2) and 4 de Bruijn's multigrid (`order` 4: Ammann-Beenker, 5: Penrose,
+6, 7, 8 ...: other 2n-fold quasicrystals, with `seed` and `grid_sum`). `depth` sets the substitution levels (for the
+multigrid: the radius), `root` the starting supertile, and `patch` 0 scales the largest disk the patch covers to the unit
+disk, 1 the whole supertile.
+
+ - *0 fold*: the point is found in its tile, mapped back to the prototile and copied into a random tile of the same shape:
+a kaleidoscope with the tiling's own pattern.
+ - *1 fill*: the tiling itself: a random point in a random tile. The input point is not used.
+ - *2 map*: the input point, taken in prototile coordinates (the unit disk around the tile's centre), is copied into a
+random tile, so a small IFS appears in every tile in that tile's orientation. `tile_clip` keeps, hides or moves onto
+the outline the points outside the prototile.
+
+`size` and `rotate` place the patch in the flame and `clip` cuts it to a circle. `gap` shrinks every tile towards its
+centre, `edges` pulls points onto the tile outlines (1 = outlines only) and `curve` bends the outlines into S shapes
+(spectre, Penrose and multigrid). `direct_color` colours by tile class, reflected tiles, orientation, a random colour per
+tile, supertile, distance from the centre or to the outline, and more (`dc_level`, `dc_scale`, `dc_offset`, `dc_wrap`,
+`dc_blend`).
+
+*inversion3D* (3D): a 3D version of CozyG's _inversion_ variation (Gregg Helt, 2017). The point is inverted in a surface
+around a centre (`center_x`, `center_y`, `center_z`): it moves along its ray from the centre, by the square of the
+distance to the surface divided by its own distance. `shape` is the surface: 0 sphere (radius `scale`), 1 ellipsoid,
+2 hyperboloid, 3 polyhedron (`a` faces: 4, 6, 8, 12, 20, cut at the corners by `truncate`), 4 a spherical rose,
+5 superellipsoid, 6 supershape, 7 cylinder, sized by `a` to `f` and `m2`. `morph` blends it into `shape2`, and `rotation`,
+`tilt_x` and `tilt_y` turn it. `imode` inverts every point, only the points outside or only those inside; `ring_mode` with
+`ring_scale` limits the inversion to a shell or keeps it out of one, and `hide_uninverted` hides the points left as they
+were. `pnorm_point`, `pnorm_shape`, `pnorm_pmod` and `pnorm_smod` measure the distances with p-norms instead. `draw_shape`
+draws the surface itself (`shape_thickness`) and `passthrough` lets a share of the points through unchanged.
+`color_measure` colours by distance from the surface, by inversion factor, by face of the surface or by depth
+(`color_gradient`, `color_low_threshold`, `color_high_threshold`). Only the parameters that matter for the current
+settings are shown.
+
+*kleinian3D* (3D): a whole Kleinian group in one variation: each call applies one random generator of the group (an
+inversion in a mirror sphere, a screw or a translation), so a single transform runs the group's chaos game. `space` 0 is
+the ball: the mirrors sit on a polyhedron (`arrangement` 0-6: tetrahedron, octahedron, cube, icosahedron, dodecahedron,
+cuboctahedron, icosidodecahedron), a ring of `n` or an antiprism, sized by `scale`, `radius` (1 = neighbours touch) and
+`alternate`, and turned by `rotation`, `tilt` and `stretch`. `mirrors` uses the vertex spheres, the face spheres (the dual
+group), or both (a hyperbolic honeycomb inside the midsphere); `inner` and `outer` add an inner and an enclosing sphere,
+and `squareness` makes the mirrors boxy or starry. `space` 1 is the upper half-space: domes over a strip, square or
+hexagonal `lattice` of `period`, shown over `tiles` periods. `screw` adds a spiralling (loxodromic) generator
+(`screw_scale`, `screw_angle`, `screw_tilt`, `screw_turn`).
+
+`mode` 0 always inverts, 1 only inverts points outside the chosen mirror. `fill` seeds new points (`fill_mode`: inside
+the mirrors, on them, between them, in the cells or on the walls; `fill_size`), which the group copies into every level
+of the structure; `show_seeds` draws the seeds too. `cutaway` with `cut_offset` hides everything beyond a plane, to look
+inside, and `color_mode` colours by mirror or by depth (`color_speed`; for depth set the transform's color speed to 0).
+
+inversion3D and kleinian3D also run on the GPU (FARender).
+
+[.thumb]
+image::images/variation_tiling_inversion_kleinian.jpg[scaledwidth=100%]
+Top: aperiodic_tiles, the hat (fill, coloured by class with reflected tiles apart, `gap`), the spectre (outlines with
+`edges` and `curve`) and a 7-fold multigrid. Bottom: inversion3D, a Sierpinski triangle inverted in a cube, coloured by
+face; kleinian3D, the cube arrangement with bubbles seeded on the mirrors, coloured by depth; kleinian3D in the half-space
+over a hexagonal lattice.
+
 ===== _Xaos_ tab
 _Xaos_ is a synonym for _relative weights_. Since "Xaos" is much shorter, it was used in the user interface.
 But the term _relative weights_ is much easier to understand:
@@ -1984,6 +2716,47 @@ therefore it doesn't work as the only coloring type in a flame; some other itera
 color that *Cyclic* can use as a starting point.
 Normally, Speed is set to m/n, where m and n are small integers; this makes the colors cycle through n gradient colors,
 and is especially useful for coloring tilings.
+
+After *Cyclic*, the list offers further coloring types in two groups.
+
+The *diffusion variants* work like *Diffusion*: the color is carried from point to point, _Color_ is the target of the
+transform and _Speed_ controls how much of the incoming color is kept (-1 = jump straight to the target, 0 = halfway,
+1 = keep everything). What differs is how the incoming color and the target are combined, which changes how the colors of
+nested pieces of the fractal tile:
+
+ - *Mirror*: every piece reverses the color order inside it, so neighbouring sub-pieces meet in the same color:
+nested patterns without seams, often mirror-symmetric.
+ - *Opposite*: nested levels alternate between the two halves of the gradient (checker-like in depth).
+ - *Circular*: blends towards the target the short way round the gradient, as if its two ends were joined.
+Meant for cyclic gradients (hue wheels): colors near both ends blend across the ends instead of through the middle.
+ - *Lighten*: colors can only move up the gradient from the target; where the incoming color is lower, the piece takes the
+flat target color. Gives flat regions next to detailed ones.
+ - *Darken*: the same, downwards.
+ - *PingPong*: reads the gradient forward and then backward, so its two ends never meet in a hard edge.
+ - *Contrast*: reads the gradient through a steep S-curve: colors are pushed apart towards the ends of the gradient,
+giving cleaner, more separated color regions.
+ - *Geometric*: a weighted geometric mean: colors bunch towards the start of the gradient.
+ - *Quadratic*: a weighted quadratic mean: colors bunch towards the end of the gradient.
+
+*PingPong*, *Contrast*, *Geometric* and *Quadratic* give what plain *Diffusion* gives with a reshaped gradient; they save you
+editing the gradient. *Mirror*, *Opposite*, *Circular*, *Lighten* and *Darken* change the color dynamics themselves.
+Mixing the types is allowed and is where they get interesting: for example, one *Mirror* transform among *Diffusion*
+transforms flips the color order only inside its own pieces.
+
+[.thumb]
+image::images/coloring_types_diffusion.jpg[scaledwidth=100%]
+
+The *spatial types* take the color from where the point lands (in flame coordinates, centred on the origin) instead of from
+its history. _Color_ is the phase and _Speed_ the frequency of the pattern:
+
+ - *Radial*: concentric rings (2^3·Speed^ rings per unit)
+ - *Angular*: the gradient swept around the origin (1 + 11·|Speed| repeats per turn; the sign sets the direction)
+ - *Spiral*: spiral arms (frequency as for *Angular*)
+ - *Checker*: a two-color checkerboard (cells 2^-3·Speed^ wide)
+ - *Mosaic*: square cells, each with a random gradient color (cell size as for *Checker*)
+ - *Voronoi*: irregular cells, each with a random gradient color (cell size as for *Checker*)
+
+The GPU renderer does not support the diffusion variants and the spatial types.
 
 ====== _Draw mode_/_Opacity_
 Controls the visual contribution of the currently selected transformation to the fractal.
@@ -2349,7 +3122,15 @@ These are the options:
  - *XAxis*: a random x-axis-symmetry
  - *YAxis*: a random y-axis-symmetry
  - *Point*: a random point-axis-symmetry
- - *(All)*: randomly selects a random-symmetry-generator of generating post-symmetry
+ - *Wallpaper groups*: one of the 17 wallpaper groups with a random lattice
+ - *Frieze groups*: one of the 7 frieze groups, with a repeat of a quarter to half of the view, mostly horizontal
+ - *Dihedral*: dihedral symmetry of order 3-12 around the flame, with a random mirror direction
+ - *Quasiperiodic*: one of the 4 quasiperiodic tilings with small tiles, half of them with a random phason, always with _Cut_
+ - *Hyperbolic*: a hyperbolic tiling with rotations or mirrors, in the disk (6 in 10), the half-plane or the band, mostly with _Cut_
+ - *Space groups*: any of the 230 space groups with random cell proportions (suits 3D flames best)
+ - *Polyhedral*: one of the 7 polyhedral groups (suits 3D flames best)
+ - *All symmetry groups*: any of the group types above except the space groups and the polyhedral groups
+ - *(All)*: randomly selects a random-symmetry-generator of generating post-symmetry (only from the classic types None, XAxis, YAxis and Point)
  - *(All, sparse)*: like *(All)*, but with reduced probability to generate post-symmetry at all
 
 The default value is *(All, sparse)*, which means it will randomly create random symmetry of all types,
@@ -3264,11 +4045,15 @@ but actually works very good and reliable)
 - 3d-affine-transformations ("XY"-, "YZ"-, "ZX"-buttons)
 - weighting fields
 - custom variations
+- post symmetry: POINT, X_AXIS, Y_AXIS, DIHEDRAL, the wallpaper groups, the frieze groups, the hyperbolic tilings and the polyhedral groups, with Cut and Gap
+- the conformal maps of the <<conformal_tab, _Conformal_ tab>>
 
 === Currently not supported features:
 - layers
 - local gamma effects
 - solid rendering
+- post symmetry with quasiperiodic tilings or space groups (the flame is rendered without the symmetry)
+- trails, relief, contour lines, and the coloring types after *Cyclic*
 
 === Supported platform
 The new solution is using CUDA instead of OpenCl, so AMD devices are no more supported.

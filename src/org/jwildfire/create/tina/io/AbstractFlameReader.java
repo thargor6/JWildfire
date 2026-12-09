@@ -29,6 +29,7 @@ import org.jwildfire.create.tina.animate.AnimationService.MotionCurveAttribute;
 import org.jwildfire.create.tina.base.*;
 import org.jwildfire.create.tina.base.motion.MotionCurve;
 import org.jwildfire.create.tina.base.solidrender.DistantLight;
+import org.jwildfire.create.tina.base.solidrender.LightGlobe;
 import org.jwildfire.create.tina.base.solidrender.LightDiffFuncPreset;
 import org.jwildfire.create.tina.base.solidrender.MaterialSettings;
 import org.jwildfire.create.tina.base.solidrender.ReflectionMapping;
@@ -152,6 +153,60 @@ public class AbstractFlameReader {
   public static final String ATTR_POST_SYMMETRY_CENTREY = "post_symmetry_centre_y";
   public static final String ATTR_POST_SYMMETRY_DISTANCE = "post_symmetry_distance";
   public static final String ATTR_POST_SYMMETRY_ROTATION = "post_symmetry_rotation";
+  public static final String ATTR_POST_SYMMETRY_ASPECT = "post_symmetry_aspect";
+  public static final String ATTR_POST_SYMMETRY_CUT = "post_symmetry_cut";
+  public static final String ATTR_POST_SYMMETRY_HYPER_P = "post_symmetry_hyper_p";
+  public static final String ATTR_POST_SYMMETRY_SPACE_GROUP = "post_symmetry_space_group";
+  public static final String ATTR_POST_SYMMETRY_LAYERS = "post_symmetry_layers";
+  public static final String ATTR_POST_SYMMETRY_C_RATIO = "post_symmetry_c_ratio";
+  public static final String ATTR_POST_SYMMETRY_PHASON = "post_symmetry_phason";
+  public static final String ATTR_POST_SYMMETRY_TILT = "post_symmetry_tilt";
+  public static final String ATTR_POST_SYMMETRY_HYPER_VIEW = "post_symmetry_hyper_view";
+  public static final String ATTR_POST_SYMMETRY_PAN = "post_symmetry_pan";
+  public static final String ATTR_POST_SYMMETRY_PAN_ANGLE = "post_symmetry_pan_angle";
+  public static final String ATTR_POST_SYMMETRY_PHASON_ANGLE = "post_symmetry_phason_angle";
+  public static final String ATTR_POST_SYMMETRY_HYPER_Q = "post_symmetry_hyper_q";
+  public static final String ATTR_POST_SYMMETRY_CUT_ANGLE = "post_symmetry_cut_angle";
+  public static final String ATTR_POST_SYMMETRY_CUT_OFFSET = "post_symmetry_cut_offset";
+  public static final String ATTR_POST_SYMMETRY_GAP = "post_symmetry_gap";
+  public static final String ATTR_POST_SYMMETRY_ANGLE = "post_symmetry_angle";
+  public static final String ATTR_RELIEF = "relief";
+  public static final String ATTR_RELIEF_DEPTH = "relief_depth";
+  public static final String ATTR_RELIEF_SOFTNESS = "relief_softness";
+  public static final String ATTR_RELIEF_AZIMUTH = "relief_azimuth";
+  public static final String ATTR_RELIEF_ELEVATION = "relief_elevation";
+  public static final String ATTR_RELIEF_AMBIENT = "relief_ambient";
+  public static final String ATTR_RELIEF_SPECULAR = "relief_specular";
+  public static final String ATTR_RELIEF_SHININESS = "relief_shininess";
+  public static final String ATTR_RELIEF_TINT = "relief_tint";
+  public static final String ATTR_CONTOUR_MODE = "contour_mode";
+  public static final String ATTR_CONTOUR_LINE_COLOR = "contour_line_color";
+  public static final String ATTR_CONTOUR_PAPER = "contour_paper";
+  public static final String ATTR_CONTOUR_LEVELS = "contour_levels";
+  public static final String ATTR_CONTOUR_SOFTNESS = "contour_softness";
+  public static final String ATTR_CONTOUR_THRESHOLD = "contour_threshold";
+  public static final String ATTR_CONTOUR_LINE_WIDTH = "contour_line_width";
+  public static final String ATTR_CONFORMAL_TYPE = "conformal_type";
+  public static final String ATTR_CONFORMAL_TWIST = "conformal_twist";
+  public static final String ATTR_CONFORMAL_CUT = "conformal_cut";
+  public static final String ATTR_CONFORMAL_EVEN = "conformal_even";
+  public static final String ATTR_CONFORMAL_CENTRE_X = "conformal_centre_x";
+  public static final String ATTR_CONFORMAL_CENTRE_Y = "conformal_centre_y";
+  public static final String ATTR_CONFORMAL_SCALE = "conformal_scale";
+  public static final String ATTR_CONFORMAL_ROTATION = "conformal_rotation";
+  public static final String ATTR_CONFORMAL_RATIO = "conformal_ratio";
+  public static final String ATTR_CONFORMAL_INNER_RADIUS = "conformal_inner_radius";
+  public static final String ATTR_CONFORMAL_ZOOM = "conformal_zoom";
+  public static final String ATTR_CONFORMAL_POLE_X = "conformal_pole_x";
+  public static final String ATTR_CONFORMAL_POLE_Y = "conformal_pole_y";
+  public static final String ATTR_TRAIL_MODE = "trail_mode";
+  public static final String ATTR_TRAIL_SAMPLES = "trail_samples";
+  public static final String ATTR_TRAIL_MAX_LENGTH = "trail_max_length";
+  public static final String ATTR_TRAIL_TAIL = "trail_tail";
+  public static final String ATTR_TRAIL_FADE = "trail_fade";
+  public static final String ATTR_TRAIL_POINTS = "trail_points";
+  public static final String ATTR_TRAIL_PARAM1 = "trail_param1";
+  public static final String ATTR_TRAIL_PARAM2 = "trail_param2";
   public static final String ATTR_STEREO3D_MODE = "stereo3d_mode";
   public static final String ATTR_STEREO3D_ANGLE = "stereo3d_angle";
   public static final String ATTR_STEREO3D_EYE_DIST = "stereo3d_eye_dist";
@@ -207,6 +262,21 @@ public class AbstractFlameReader {
   public static final String ATTR_SLD_RENDER_LIGHT_BLUE = "sld_render_light_blue";
   public static final String ATTR_SLD_RENDER_LIGHT_SHADOWS = "sld_render_light_shadows";
   public static final String ATTR_SLD_RENDER_LIGHT_SHADOW_INTENSITY = "sld_render_light_shadow_intensity";
+  // light globes (LightGlobe), the attributes Campfire uses
+  public static final String ATTR_SLD_RENDER_GLOBE_COUNT = "sld_render_globe_count";
+  public static final String ATTR_SLD_RENDER_GLOBE_X = "sld_render_globe_x";
+  public static final String ATTR_SLD_RENDER_GLOBE_Y = "sld_render_globe_y";
+  public static final String ATTR_SLD_RENDER_GLOBE_Z = "sld_render_globe_z";
+  public static final String ATTR_SLD_RENDER_GLOBE_RED = "sld_render_globe_red";
+  public static final String ATTR_SLD_RENDER_GLOBE_GREEN = "sld_render_globe_green";
+  public static final String ATTR_SLD_RENDER_GLOBE_BLUE = "sld_render_globe_blue";
+  public static final String ATTR_SLD_RENDER_GLOBE_INTENSITY = "sld_render_globe_intensity";
+  public static final String ATTR_SLD_RENDER_GLOBE_REACH = "sld_render_globe_reach";
+  public static final String ATTR_SLD_RENDER_GLOBE_SIZE = "sld_render_globe_size";
+  public static final String ATTR_SLD_RENDER_GLOBE_GLOW = "sld_render_globe_glow";
+  public static final String ATTR_SLD_RENDER_GLOBE_VISIBLE = "sld_render_globe_visible";
+  public static final String ATTR_SLD_RENDER_GLOBE_SHADOWS = "sld_render_globe_shadows";
+  public static final String ATTR_SLD_RENDER_GLOBE_SHADOW_INTENSITY = "sld_render_globe_shadow_intensity";
 
   public static final String CURVE_ATTR_ENABLED = "enabled";
   public static final String CURVE_ATTR_VIEW_XMIN = "view_xmin";
@@ -615,6 +685,193 @@ public class AbstractFlameReader {
     if ((hs = atts.get(ATTR_POST_SYMMETRY_ROTATION)) != null) {
       pFlame.setPostSymmetryRotation(Double.parseDouble(hs));
     }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_ASPECT)) != null) {
+      pFlame.setPostSymmetryAspect(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_TILT)) != null) {
+      pFlame.setPostSymmetryTilt(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_HYPER_VIEW)) != null) {
+      try {
+        pFlame.setPostSymmetryHyperView(org.jwildfire.create.tina.base.HyperbolicView.valueOf(hs));
+      }
+      catch (Exception ex) {
+        pFlame.setPostSymmetryHyperView(org.jwildfire.create.tina.base.HyperbolicView.DISK);
+      }
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_PAN)) != null) {
+      pFlame.setPostSymmetryPan(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_PAN_ANGLE)) != null) {
+      pFlame.setPostSymmetryPanAngle(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_PHASON)) != null) {
+      pFlame.setPostSymmetryPhason(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_PHASON_ANGLE)) != null) {
+      pFlame.setPostSymmetryPhasonAngle(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_SPACE_GROUP)) != null) {
+      pFlame.setPostSymmetrySpaceGroup(Integer.parseInt(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_LAYERS)) != null) {
+      pFlame.setPostSymmetryLayers(Integer.parseInt(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_C_RATIO)) != null) {
+      pFlame.setPostSymmetryCRatio(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_HYPER_P)) != null) {
+      pFlame.setPostSymmetryHyperP(Integer.parseInt(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_HYPER_Q)) != null) {
+      pFlame.setPostSymmetryHyperQ(Integer.parseInt(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_CUT)) != null) {
+      pFlame.setPostSymmetryCut(Integer.parseInt(hs) == 1);
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_CUT_ANGLE)) != null) {
+      pFlame.setPostSymmetryCutAngle(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_CUT_OFFSET)) != null) {
+      pFlame.setPostSymmetryCutOffset(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_GAP)) != null) {
+      pFlame.setPostSymmetryGap(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_POST_SYMMETRY_ANGLE)) != null) {
+      pFlame.setPostSymmetryAngle(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF)) != null) {
+      pFlame.setReliefEnabled(Integer.parseInt(hs) == 1);
+    }
+    if ((hs = atts.get(ATTR_RELIEF_DEPTH)) != null) {
+      pFlame.setReliefDepth(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF_SOFTNESS)) != null) {
+      pFlame.setReliefSoftness(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF_AZIMUTH)) != null) {
+      pFlame.setReliefAzimuth(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF_ELEVATION)) != null) {
+      pFlame.setReliefElevation(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF_AMBIENT)) != null) {
+      pFlame.setReliefAmbient(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF_SPECULAR)) != null) {
+      pFlame.setReliefSpecular(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF_SHININESS)) != null) {
+      pFlame.setReliefShininess(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_RELIEF_TINT)) != null) {
+      pFlame.setReliefTint(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONTOUR_MODE)) != null) {
+      try {
+        pFlame.setContourMode(ContourMode.valueOf(hs));
+      }
+      catch (Exception ex) {
+        ex.printStackTrace();
+      }
+    }
+    if ((hs = atts.get(ATTR_CONTOUR_LINE_COLOR)) != null) {
+      try {
+        pFlame.setContourLineColor(ContourLineColor.valueOf(hs));
+      }
+      catch (Exception ex) {
+        ex.printStackTrace();
+      }
+    }
+    if ((hs = atts.get(ATTR_CONTOUR_PAPER)) != null) {
+      pFlame.setContourPaper(Integer.parseInt(hs) == 1);
+    }
+    if ((hs = atts.get(ATTR_CONTOUR_LEVELS)) != null) {
+      pFlame.setContourLevels(Integer.parseInt(hs));
+    }
+    if ((hs = atts.get(ATTR_CONTOUR_SOFTNESS)) != null) {
+      pFlame.setContourSoftness(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONTOUR_THRESHOLD)) != null) {
+      pFlame.setContourThreshold(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONTOUR_LINE_WIDTH)) != null) {
+      pFlame.setContourLineWidth(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_TYPE)) != null) {
+      try {
+        pFlame.setConformalType(ConformalMapType.valueOf(hs));
+      }
+      catch (Exception ex) {
+        pFlame.setConformalType(ConformalMapType.NONE);
+      }
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_TWIST)) != null) {
+      pFlame.setConformalTwist(Integer.parseInt(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_EVEN)) != null) {
+      pFlame.setConformalEven(Integer.parseInt(hs) == 1);
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_CUT)) != null) {
+      pFlame.setConformalCut(Integer.parseInt(hs) == 1);
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_CENTRE_X)) != null) {
+      pFlame.setConformalCentreX(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_CENTRE_Y)) != null) {
+      pFlame.setConformalCentreY(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_SCALE)) != null) {
+      pFlame.setConformalScale(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_ROTATION)) != null) {
+      pFlame.setConformalRotation(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_RATIO)) != null) {
+      pFlame.setConformalRatio(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_INNER_RADIUS)) != null) {
+      pFlame.setConformalInnerRadius(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_ZOOM)) != null) {
+      pFlame.setConformalZoom(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_POLE_X)) != null) {
+      pFlame.setConformalPoleX(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_CONFORMAL_POLE_Y)) != null) {
+      pFlame.setConformalPoleY(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_TRAIL_MODE)) != null) {
+      try {
+        pFlame.setTrailMode(TrailMode.valueOf(hs));
+      }
+      catch (Exception ex) {
+        ex.printStackTrace();
+      }
+    }
+    if ((hs = atts.get(ATTR_TRAIL_SAMPLES)) != null) {
+      pFlame.setTrailSamples(Integer.parseInt(hs));
+    }
+    if ((hs = atts.get(ATTR_TRAIL_MAX_LENGTH)) != null) {
+      pFlame.setTrailMaxLength(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_TRAIL_TAIL)) != null) {
+      pFlame.setTrailTail(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_TRAIL_FADE)) != null) {
+      pFlame.setTrailFade(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_TRAIL_POINTS)) != null) {
+      pFlame.setTrailPoints(Integer.parseInt(hs) == 1);
+    }
+    if ((hs = atts.get(ATTR_TRAIL_PARAM1)) != null) {
+      pFlame.setTrailParam1(Double.parseDouble(hs));
+    }
+    if ((hs = atts.get(ATTR_TRAIL_PARAM2)) != null) {
+      pFlame.setTrailParam2(Double.parseDouble(hs));
+    }
 
     if ((hs = atts.get(ATTR_STEREO3D_MODE)) != null) {
       try {
@@ -867,6 +1124,54 @@ public class AbstractFlameReader {
             MotionCurve curve = light.getAzimuthCurve();
             String namePrefix = AbstractFlameReader.ATTR_SLD_RENDER_LIGHT_AZIMUTH + i + "_";
             readMotionCurveAttributes(atts, curve, namePrefix);
+          }
+        }
+      }
+
+      // light globes
+      pFlame.getSolidRenderSettings().getGlobes().clear();
+      if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_COUNT)) != null) {
+        int globeCount = Integer.parseInt(hs);
+        for (int i = 0; i < globeCount; i++) {
+          LightGlobe globe = pFlame.getSolidRenderSettings().addGlobe();
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_X + i)) != null) {
+            globe.setX(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_Y + i)) != null) {
+            globe.setY(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_Z + i)) != null) {
+            globe.setZ(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_RED + i)) != null) {
+            globe.setRed(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_GREEN + i)) != null) {
+            globe.setGreen(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_BLUE + i)) != null) {
+            globe.setBlue(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_INTENSITY + i)) != null) {
+            globe.setIntensity(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_REACH + i)) != null) {
+            globe.setReach(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_SIZE + i)) != null) {
+            globe.setSize(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_GLOW + i)) != null) {
+            globe.setGlow(Double.parseDouble(hs));
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_VISIBLE + i)) != null) {
+            globe.setVisible(Integer.parseInt(hs) == 1);
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_SHADOWS + i)) != null) {
+            globe.setCastShadows(Integer.parseInt(hs) == 1);
+          }
+          if ((hs = atts.get(ATTR_SLD_RENDER_GLOBE_SHADOW_INTENSITY + i)) != null) {
+            globe.setShadowIntensity(Double.parseDouble(hs));
           }
         }
       }

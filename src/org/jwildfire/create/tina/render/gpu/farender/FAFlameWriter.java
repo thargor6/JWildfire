@@ -384,8 +384,42 @@ public class FAFlameWriter extends AbstractFlameWriter {
           addPostSymmetryVariation(flame, func, flame.getPostSymmetryDistance());
         }
         break;
+      default:
+        // wallpaper, frieze, dihedral and hyperbolic symmetry (with Cut and Gap): one random copy per point
+        if (PostSymmetryGroupWFFunc.supports(flame.getPostSymmetryType())) {
+          Flame viewFlame = flame.makeCopy();
+          viewFlame.setPixelsPerUnitScale(1.0);
+          Object[] cfg = PostSymmetryGroupWFFunc.configure(viewFlame, flame.getWidth(), flame.getHeight());
+          addPostSymmetryVariation(flame, (VariationFunc) cfg[0], 1.0);
+          // each copy only receives its share of the samples: weight them up, as LogScaleCalculator does on the CPU
+          // HACK (as in FARenderTools.prepareFlame): stereo3dAngle carries the intensity_adjust of FARender.
+          // Can be switched off with the JVM option -Djwf.gpuSymmetryWeight=false
+          if (!"false".equalsIgnoreCase(System.getProperty("jwf.gpuSymmetryWeight"))) {
+            flame.setStereo3dAngle(flame.getStereo3dAngle() * ((Double) cfg[1]).doubleValue());
+          }
+        }
+        else if (flame.getPostSymmetryType().isQuasiperiodic() && messageLogger != null) {
+          messageLogger.logMessage("Quasiperiodic post symmetry is not supported on GPU, the flame is rendered without it");
+        }
+        else if (flame.getPostSymmetryType().isSpaceGroup() && messageLogger != null) {
+          messageLogger.logMessage("Space group post symmetry is not supported on GPU, the flame is rendered without it");
+        }
+        break;
     }
     flame.setPostSymmetryType(PostSymmetryType.NONE);
+    // conformal post-map: another final transform, after the post symmetry
+    {
+      Flame viewFlame = flame.makeCopy();
+      viewFlame.setPixelsPerUnitScale(1.0);
+      Object[] cfg = org.jwildfire.create.tina.variation.ConformalMapWFFunc.configure(viewFlame, flame.getWidth(), flame.getHeight());
+      if (cfg != null) {
+        addPostSymmetryVariation(flame, (VariationFunc) cfg[0], 1.0);
+        if (!"false".equalsIgnoreCase(System.getProperty("jwf.gpuSymmetryWeight"))) {
+          flame.setStereo3dAngle(flame.getStereo3dAngle() * ((Double) cfg[1]).doubleValue());
+        }
+      }
+      flame.setConformalType(org.jwildfire.create.tina.base.ConformalMapType.NONE);
+    }
     // split prepost-variations into 2 variations
     for(Layer layer: flame.getLayers()) {
       for (XForm xForm : layer.getXForms()) {

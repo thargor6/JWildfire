@@ -54,6 +54,8 @@ public class SolidRenderSettings implements Assignable<SolidRenderSettings>, Ser
 
   private final List<MaterialSettings> materials = new ArrayList<>();
   private final List<DistantLight> lights = new ArrayList<>();
+  // light globes (point lights in the scene, LightGlobe): none by default
+  private final List<LightGlobe> globes = new ArrayList<>();
 
   public SolidRenderSettings() {
     setupDefaultPostBokehOptions();
@@ -178,6 +180,26 @@ public class SolidRenderSettings implements Assignable<SolidRenderSettings>, Ser
     return lights;
   }
 
+  public List<LightGlobe> getGlobes() {
+    return globes;
+  }
+
+  public LightGlobe addGlobe() {
+    LightGlobe globe = new LightGlobe();
+    globes.add(globe);
+    return globe;
+  }
+
+  /** a light globe that casts shadows (they need ShadowType FAST or SMOOTH too) */
+  public boolean hasGlobeShadows() {
+    for (LightGlobe globe : globes) {
+      if (globe.isCastShadows()) {
+        return true;
+      }
+    }
+    return false;
+  }
+
   public boolean isAoEnabled() {
     return aoEnabled;
   }
@@ -237,6 +259,10 @@ public class SolidRenderSettings implements Assignable<SolidRenderSettings>, Ser
       dst.assign(src);
       lights.add(dst);
     }
+    globes.clear();
+    for (LightGlobe src : pSrc.getGlobes()) {
+      globes.add(src.makeCopy());
+    }
   }
 
   @Override
@@ -272,6 +298,14 @@ public class SolidRenderSettings implements Assignable<SolidRenderSettings>, Ser
     }
     if (lights.size() != pSrc.lights.size()) {
       return false;
+    }
+    if (globes.size() != pSrc.globes.size()) {
+      return false;
+    }
+    for (int i = 0; i < globes.size(); i++) {
+      if (!globes.get(i).isEqual(pSrc.globes.get(i))) {
+        return false;
+      }
     }
 
     for (int i = 0; i < materials.size(); i++) {

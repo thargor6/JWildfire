@@ -39,6 +39,12 @@ public class RasterPoint implements Serializable {
   public double dofDist;
   public boolean hasShadows;
   public double visibility[];
+  // solid rendering: the point's position in the flame's own coordinates (for the light globes)
+  public boolean hasOrigin;
+  public double originX, originY, originZ;
+  // the light globes' visibility (1 = lit), when a globe casts shadows (GlobeShadowCalculator)
+  public boolean hasGlobeShadows;
+  public double globeVisibility[];
 
   public RasterPoint(int lightCount) {
     if (lightCount > 0) {
@@ -58,5 +64,6 @@ public class RasterPoint implements Serializable {
     material = 0.0;
     dofDist = 0.0;
     hasNormals = hasSSAO = hasMaterial = hasShadows = hasSolidColors = false;
+    hasOrigin = hasGlobeShadows = false;
   }
 }

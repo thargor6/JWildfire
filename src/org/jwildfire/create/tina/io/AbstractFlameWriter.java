@@ -56,6 +56,7 @@ import org.jwildfire.create.tina.animate.AnimationService.MotionCurveAttribute;
 import org.jwildfire.create.tina.base.*;
 import org.jwildfire.create.tina.base.motion.MotionCurve;
 import org.jwildfire.create.tina.base.solidrender.DistantLight;
+import org.jwildfire.create.tina.base.solidrender.LightGlobe;
 import org.jwildfire.create.tina.base.solidrender.LightDiffFuncPreset;
 import org.jwildfire.create.tina.base.solidrender.MaterialSettings;
 import org.jwildfire.create.tina.base.weightingfield.WeightingFieldType;
@@ -407,6 +408,78 @@ public class AbstractFlameWriter {
     attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_CENTREY, pFlame.getPostSymmetryCentreY()));
     attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_DISTANCE, pFlame.getPostSymmetryDistance()));
     attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_ROTATION, pFlame.getPostSymmetryRotation()));
+    attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_ASPECT, pFlame.getPostSymmetryAspect()));
+    attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_ANGLE, pFlame.getPostSymmetryAngle()));
+    if (pFlame.getPostSymmetryType() != null && pFlame.getPostSymmetryType().isQuasiperiodic()) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_PHASON, pFlame.getPostSymmetryPhason()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_PHASON_ANGLE, pFlame.getPostSymmetryPhasonAngle()));
+    }
+    if (pFlame.getPostSymmetryType() != null && pFlame.getPostSymmetryType().isSpaceGroup()) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_SPACE_GROUP, pFlame.getPostSymmetrySpaceGroup()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_LAYERS, pFlame.getPostSymmetryLayers()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_C_RATIO, pFlame.getPostSymmetryCRatio()));
+    }
+    if (pFlame.getPostSymmetryType() != null && pFlame.getPostSymmetryType().isPolyhedral()) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_TILT, pFlame.getPostSymmetryTilt()));
+    }
+    if (pFlame.getPostSymmetryType() != null && pFlame.getPostSymmetryType().isHyperbolic()) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_HYPER_VIEW, pFlame.getPostSymmetryHyperView().toString()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_PAN, pFlame.getPostSymmetryPan()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_PAN_ANGLE, pFlame.getPostSymmetryPanAngle()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_HYPER_P, pFlame.getPostSymmetryHyperP()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_HYPER_Q, pFlame.getPostSymmetryHyperQ()));
+    }
+    if (pFlame.isPostSymmetryCut()) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_CUT, 1));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_CUT_ANGLE, pFlame.getPostSymmetryCutAngle()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_CUT_OFFSET, pFlame.getPostSymmetryCutOffset()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_POST_SYMMETRY_GAP, pFlame.getPostSymmetryGap()));
+    }
+    if (pFlame.isReliefEnabled()) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF, 1));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_DEPTH, pFlame.getReliefDepth()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_SOFTNESS, pFlame.getReliefSoftness()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_AZIMUTH, pFlame.getReliefAzimuth()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_ELEVATION, pFlame.getReliefElevation()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_AMBIENT, pFlame.getReliefAmbient()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_SPECULAR, pFlame.getReliefSpecular()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_SHININESS, pFlame.getReliefShininess()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_RELIEF_TINT, pFlame.getReliefTint()));
+    }
+    if (pFlame.getConformalType() != null && pFlame.getConformalType() != org.jwildfire.create.tina.base.ConformalMapType.NONE) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_TYPE, pFlame.getConformalType().toString()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_TWIST, pFlame.getConformalTwist()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_CUT, pFlame.isConformalCut() ? 1 : 0));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_EVEN, pFlame.isConformalEven() ? 1 : 0));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_CENTRE_X, pFlame.getConformalCentreX()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_CENTRE_Y, pFlame.getConformalCentreY()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_SCALE, pFlame.getConformalScale()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_ROTATION, pFlame.getConformalRotation()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_RATIO, pFlame.getConformalRatio()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_INNER_RADIUS, pFlame.getConformalInnerRadius()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_ZOOM, pFlame.getConformalZoom()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_POLE_X, pFlame.getConformalPoleX()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONFORMAL_POLE_Y, pFlame.getConformalPoleY()));
+    }
+    if (pFlame.getContourMode() != null && pFlame.getContourMode() != ContourMode.OFF) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONTOUR_MODE, pFlame.getContourMode().toString()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONTOUR_LINE_COLOR, pFlame.getContourLineColor().toString()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONTOUR_PAPER, pFlame.isContourPaper() ? 1 : 0));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONTOUR_LEVELS, pFlame.getContourLevels()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONTOUR_SOFTNESS, pFlame.getContourSoftness()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONTOUR_THRESHOLD, pFlame.getContourThreshold()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_CONTOUR_LINE_WIDTH, pFlame.getContourLineWidth()));
+    }
+    if (pFlame.getTrailMode() != null && pFlame.getTrailMode() != TrailMode.OFF) {
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_MODE, pFlame.getTrailMode().toString()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_SAMPLES, pFlame.getTrailSamples()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_MAX_LENGTH, pFlame.getTrailMaxLength()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_TAIL, pFlame.getTrailTail()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_FADE, pFlame.getTrailFade()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_POINTS, pFlame.isTrailPoints() ? 1 : 0));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_PARAM1, pFlame.getTrailParam1()));
+      attrList.add(xb.createAttr(AbstractFlameReader.ATTR_TRAIL_PARAM2, pFlame.getTrailParam2()));
+    }
 
     if (pFlame.getStereo3dMode() != Stereo3dMode.NONE) {
       attrList.add(xb.createAttr(AbstractFlameReader.ATTR_STEREO3D_MODE, pFlame.getStereo3dMode().toString()));
@@ -488,6 +561,26 @@ public class AbstractFlameWriter {
         attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_LIGHT_BLUE + i, light.getBlue()));
         attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_LIGHT_SHADOWS + i, light.isCastShadows()));
         attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_LIGHT_SHADOW_INTENSITY + i, light.getShadowIntensity()));
+      }
+      // light globes: only written when the flame has some
+      if (!pFlame.getSolidRenderSettings().getGlobes().isEmpty()) {
+        attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_COUNT, pFlame.getSolidRenderSettings().getGlobes().size()));
+        for (int i = 0; i < pFlame.getSolidRenderSettings().getGlobes().size(); i++) {
+          LightGlobe globe = pFlame.getSolidRenderSettings().getGlobes().get(i);
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_X + i, globe.getX()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_Y + i, globe.getY()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_Z + i, globe.getZ()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_RED + i, globe.getRed()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_GREEN + i, globe.getGreen()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_BLUE + i, globe.getBlue()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_INTENSITY + i, globe.getIntensity()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_REACH + i, globe.getReach()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_SIZE + i, globe.getSize()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_GLOW + i, globe.getGlow()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_VISIBLE + i, globe.isVisible()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_SHADOWS + i, globe.isCastShadows()));
+          attrList.add(xb.createAttr(AbstractFlameReader.ATTR_SLD_RENDER_GLOBE_SHADOW_INTENSITY + i, globe.getShadowIntensity()));
+        }
       }
     }
 

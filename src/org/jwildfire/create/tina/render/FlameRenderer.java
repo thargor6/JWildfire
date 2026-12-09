@@ -534,6 +534,80 @@ public class FlameRenderer {
     return res;
   }
 
+  /**
+   * Relief and contours for progressive / interactive previews: applied to the part of pImage the render covers, from the
+   * raster collected so far. The previews put raster cell (x * oversample, y * oversample) at image pixel
+   * (x, y), without the filter border, and their image can be larger than the render (the editor's panel),
+   * so the relief uses the same mapping and only the render's area.
+   */
+  public void applyRelief(SimpleImage pImage) {
+    AbstractRaster currRaster = raster;
+    if (pImage == null || currRaster == null) {
+      return;
+    }
+    boolean relief = ReliefShader.isActive(flame), contour = ContourRenderer.isActive(flame), globes = LightGlobeRenderer.isActive(flame);
+    int w = Math.min(imageWidth, pImage.getImageWidth()), h = Math.min(imageHeight, pImage.getImageHeight());
+    if ((!relief && !contour && !globes) || w < 1 || h < 1) {
+      return;
+    }
+    if (relief) {
+      ReliefShader.apply(flame, currRaster, rasterWidth, rasterHeight, 0, oversample, pImage, 1, w, h);
+    }
+    if (contour) {
+      ContourRenderer.apply(flame, currRaster, 0, oversample, pImage, 1, w, h);
+    }
+    if (globes) {
+      LightGlobeRenderer.apply(flame, createView(flame), currRaster, rasterWidth, rasterHeight, 0, oversample, pImage, 1, w, h);
+    }
+  }
+
+  /**
+   * After a render with RenderInfo.setStoreRaster: the solid surface under pixel (pX, pY) of the rendered image (the
+   * nearest within pRadius pixels), as { x, y, z, nx, ny, nz } in the flame's own coordinates with the unit normal
+   * turned towards the camera, or null (placing a light globe: LightGlobesDialog).
+   */
+  public double[] pickSolidSurface(double pX, double pY, int pRadius) {
+    if (!(raster instanceof org.jwildfire.create.tina.base.raster.RasterFloatIntForSolidRendering)) {
+      return null;
+    }
+    int rx = (int) (pX * oversample + borderWidth + oversample / 2);
+    int ry = (int) (pY * oversample + borderWidth + oversample / 2);
+    double hit[] = ((org.jwildfire.create.tina.base.raster.RasterFloatIntForSolidRendering) raster).pickSurface(rx, ry, Math.max(1, pRadius * oversample));
+    if (hit == null) {
+      return null;
+    }
+    // towards the camera: along it the camera depth (cz, larger = nearer) grows
+    double m[][] = createView(flame).cameraMatrix;
+    double cx = m[0][2], cy = m[1][2], cz = m[2][2];
+    double nx = hit[3], ny = hit[4], nz = hit[5];
+    double r = Math.sqrt(nx * nx + ny * ny + nz * nz);
+    if (Double.isNaN(r) || r < MathLib.EPSILON) {
+      double c = Math.sqrt(cx * cx + cy * cy + cz * cz);
+      nx = cx / c;
+      ny = cy / c;
+      nz = cz / c;
+    }
+    else {
+      nx /= r;
+      ny /= r;
+      nz /= r;
+      if (nx * cx + ny * cy + nz * cz < 0.0) {
+        nx = -nx;
+        ny = -ny;
+        nz = -nz;
+      }
+    }
+    return new double[] { hit[0], hit[1], hit[2], nx, ny, nz };
+  }
+
+  /** the raster of the last render (RenderInfo.setStoreRaster) traced as contours, in pixels of the rendered image */
+  public java.util.List<ContourRenderer.ContourLine> traceContours() {
+    if (raster == null) {
+      return new ArrayList<ContourRenderer.ContourLine>();
+    }
+    return ContourRenderer.trace(flame, raster, borderWidth, oversample, imageWidth, imageHeight);
+  }
+
   private void renderImage(SimpleImage pImage, SimpleHDRImage pHDRImage, SimpleGrayImage pZBufferImg) {
     if (renderScale > 1) {
       throw new IllegalArgumentException("renderScale != 1");
@@ -553,6 +627,16 @@ public class FlameRenderer {
     }
 
     renderImage(pImage);
+    if (pImage != null && ReliefShader.isActive(flame)) {
+      ReliefShader.apply(flame, raster, rasterWidth, rasterHeight, borderWidth, oversample, pImage, 1);
+    }
+    if (pImage != null && ContourRenderer.isActive(flame)) {
+      ContourRenderer.apply(flame, raster, borderWidth, oversample, pImage, 1, pImage.getImageWidth(), pImage.getImageHeight());
+    }
+    // the visible light globes (solid rendering)
+    if (pImage != null && LightGlobeRenderer.isActive(flame)) {
+      LightGlobeRenderer.apply(flame, createView(flame), raster, rasterWidth, rasterHeight, borderWidth, oversample, pImage, 1, pImage.getImageWidth(), pImage.getImageHeight());
+    }
 
     AIPostDenoiserType postDenoiser = AIPostDenoiserFactory.getBestAvailableDenoiserType(flame.getAiPostDenoiser());
     if(pImage!=null && !AIPostDenoiserType.NONE.equals(postDenoiser) &&
@@ -698,6 +782,15 @@ public class FlameRenderer {
       }
       ThreadTools.waitForThreads(threadCount, threads);
       pImage.setBufferedImage(newImg.getBufferedImg(), newImg.getImageWidth(), newImg.getImageHeight());
+      if (ReliefShader.isActive(flame)) {
+        ReliefShader.apply(flame, raster, rasterWidth, rasterHeight, borderWidth, oversample, pImage, renderScale);
+      }
+      if (ContourRenderer.isActive(flame)) {
+        ContourRenderer.apply(flame, raster, borderWidth, oversample, pImage, renderScale, pImage.getImageWidth(), pImage.getImageHeight());
+      }
+      if (LightGlobeRenderer.isActive(flame)) {
+        LightGlobeRenderer.apply(flame, createView(flame), raster, rasterWidth, rasterHeight, borderWidth, oversample, pImage, renderScale, pImage.getImageWidth(), pImage.getImageHeight());
+      }
     }
     else if (renderScale == 1) {
       int rowsPerThread = pImage.getImageHeight() / threadCount;
@@ -717,6 +810,15 @@ public class FlameRenderer {
         }
       }
       ThreadTools.waitForThreads(threadCount, threads);
+      if (ReliefShader.isActive(flame)) {
+        ReliefShader.apply(flame, raster, rasterWidth, rasterHeight, borderWidth, oversample, pImage, 1);
+      }
+      if (ContourRenderer.isActive(flame)) {
+        ContourRenderer.apply(flame, raster, borderWidth, oversample, pImage, 1, pImage.getImageWidth(), pImage.getImageHeight());
+      }
+      if (LightGlobeRenderer.isActive(flame)) {
+        LightGlobeRenderer.apply(flame, createView(flame), raster, rasterWidth, rasterHeight, borderWidth, oversample, pImage, 1, pImage.getImageWidth(), pImage.getImageHeight());
+      }
     }
     else {
       throw new IllegalArgumentException("renderScale " + renderScale);

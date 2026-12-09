@@ -36,6 +36,9 @@ public class LogScaleCalculator {
       case POINT:
         _k1 /= (double) pFlame.getPostSymmetryOrder();
         break;
+      case DIHEDRAL:
+        _k1 /= 2.0 * Math.max(1, Math.min(64, pFlame.getPostSymmetryOrder()));
+        break;
       case X_AXIS:
       case Y_AXIS:
         _k1 /= 2.0;
@@ -43,13 +46,30 @@ public class LogScaleCalculator {
       default: // nothing to do
         break;
     }
+    // wallpaper, frieze and quasiperiodic symmetry: each copy receives only its share of the samples, so the counts are scaled back up
+    // to what the flame alone would collect (same look as without symmetry, only noisier)
+    double countScale = 1.0;
+    if (pFlame.getPostSymmetryType() != null && pFlame.getPostSymmetryType().isTiling()) {
+      RandomCopySymmetry copies = RandomCopySymmetry.create(pFlame, pImageWidth, pImageHeight);
+      if (copies != null) {
+        countScale = copies.getBrightnessFactor();
+      }
+    }
+    // conformal post-map (Droste, log): each point goes to one of its copies, weighted up the same way
+    ConformalMap conformal = ConformalMap.create(pFlame, pImageWidth, pImageHeight);
+    if (conformal != null) {
+      countScale *= conformal.getBrightnessFactor();
+    }
+    // trail mode: several points are plotted per iteration; the flame keeps its overall brightness
+    countScale /= (double) pFlame.getTrailPlotsPerIteration();
     double pixelsPerUnit = pFlame.getPixelsPerUnit() * pFlame.getCamZoom() * pFlame.getPixelsPerUnitScale();
     double area = ((double) pImageWidth * (double) pImageHeight) / (pixelsPerUnit * pixelsPerUnit);
     this.k1 = _k1;
-    this.k2 = /* brightness */ 1.0 / (pFlame.getContrast() * area * pFlame.getSampleDensity());
+    double baseK2 = /* brightness */ 1.0 / (pFlame.getContrast() * area * pFlame.getSampleDensity());
+    this.k2 = baseK2 * countScale;
     this.motionBlurScl = pFlame.getMotionBlurLength() <= 0 ? 1.0 : 1.0 / (pFlame.getMotionBlurLength() + 1.0);
 
-    bg_glow = pFlame.getLowDensityBrightness() * k2 * area / (double) (oversample);
+    bg_glow = pFlame.getLowDensityBrightness() * baseK2 * area / (double) (oversample);
     balanceRed = pFlame.getBalanceRed();
     balanceGreen = pFlame.getBalanceGreen();
     balanceBlue = pFlame.getBalanceBlue();

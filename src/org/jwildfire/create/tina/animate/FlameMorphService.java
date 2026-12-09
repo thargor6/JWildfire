@@ -299,6 +299,43 @@ public class FlameMorphService {
     res.setPostSymmetryDistance(morphValue(pFlame1.getPostSymmetryDistance(), pFlame2.getPostSymmetryDistance(), fScl));
     res.setPostSymmetryOrder(morphValue(pFlame1.getPostSymmetryOrder(), pFlame2.getPostSymmetryOrder(), fScl));
     res.setPostSymmetryRotation(morphValue(pFlame1.getPostSymmetryRotation(), pFlame2.getPostSymmetryRotation(), fScl));
+    res.setPostSymmetryAspect(morphValue(pFlame1.getPostSymmetryAspect(), pFlame2.getPostSymmetryAspect(), fScl));
+    res.setPostSymmetryCRatio(morphValue(pFlame1.getPostSymmetryCRatio(), pFlame2.getPostSymmetryCRatio(), fScl));
+    res.setPostSymmetryPhason(morphValue(pFlame1.getPostSymmetryPhason(), pFlame2.getPostSymmetryPhason(), fScl));
+    res.setConformalCentreX(morphValue(pFlame1.getConformalCentreX(), pFlame2.getConformalCentreX(), fScl));
+    res.setConformalCentreY(morphValue(pFlame1.getConformalCentreY(), pFlame2.getConformalCentreY(), fScl));
+    res.setConformalScale(morphValue(pFlame1.getConformalScale(), pFlame2.getConformalScale(), fScl));
+    res.setConformalRotation(morphValue(pFlame1.getConformalRotation(), pFlame2.getConformalRotation(), fScl));
+    res.setConformalRatio(morphValue(pFlame1.getConformalRatio(), pFlame2.getConformalRatio(), fScl));
+    res.setConformalInnerRadius(morphValue(pFlame1.getConformalInnerRadius(), pFlame2.getConformalInnerRadius(), fScl));
+    res.setConformalZoom(morphValue(pFlame1.getConformalZoom(), pFlame2.getConformalZoom(), fScl));
+    res.setConformalPoleX(morphValue(pFlame1.getConformalPoleX(), pFlame2.getConformalPoleX(), fScl));
+    res.setConformalPoleY(morphValue(pFlame1.getConformalPoleY(), pFlame2.getConformalPoleY(), fScl));
+    res.setPostSymmetryTilt(morphValue(pFlame1.getPostSymmetryTilt(), pFlame2.getPostSymmetryTilt(), fScl));
+    res.setPostSymmetryPan(morphValue(pFlame1.getPostSymmetryPan(), pFlame2.getPostSymmetryPan(), fScl));
+    res.setPostSymmetryPanAngle(morphValue(pFlame1.getPostSymmetryPanAngle(), pFlame2.getPostSymmetryPanAngle(), fScl));
+    res.setPostSymmetryPhasonAngle(morphValue(pFlame1.getPostSymmetryPhasonAngle(), pFlame2.getPostSymmetryPhasonAngle(), fScl));
+    res.setPostSymmetryCutAngle(morphValue(pFlame1.getPostSymmetryCutAngle(), pFlame2.getPostSymmetryCutAngle(), fScl));
+    res.setPostSymmetryCutOffset(morphValue(pFlame1.getPostSymmetryCutOffset(), pFlame2.getPostSymmetryCutOffset(), fScl));
+    res.setPostSymmetryGap(morphValue(pFlame1.getPostSymmetryGap(), pFlame2.getPostSymmetryGap(), fScl));
+    res.setPostSymmetryAngle(morphValue(pFlame1.getPostSymmetryAngle(), pFlame2.getPostSymmetryAngle(), fScl));
+    res.setTrailMaxLength(morphValue(pFlame1.getTrailMaxLength(), pFlame2.getTrailMaxLength(), fScl));
+    res.setTrailTail(morphValue(pFlame1.getTrailTail(), pFlame2.getTrailTail(), fScl));
+    res.setTrailFade(morphValue(pFlame1.getTrailFade(), pFlame2.getTrailFade(), fScl));
+    res.setReliefDepth(morphValue(pFlame1.getReliefDepth(), pFlame2.getReliefDepth(), fScl));
+    res.setReliefSoftness(morphValue(pFlame1.getReliefSoftness(), pFlame2.getReliefSoftness(), fScl));
+    res.setReliefAzimuth(morphValue(pFlame1.getReliefAzimuth(), pFlame2.getReliefAzimuth(), fScl));
+    res.setReliefElevation(morphValue(pFlame1.getReliefElevation(), pFlame2.getReliefElevation(), fScl));
+    res.setReliefAmbient(morphValue(pFlame1.getReliefAmbient(), pFlame2.getReliefAmbient(), fScl));
+    res.setReliefSpecular(morphValue(pFlame1.getReliefSpecular(), pFlame2.getReliefSpecular(), fScl));
+    res.setReliefShininess(morphValue(pFlame1.getReliefShininess(), pFlame2.getReliefShininess(), fScl));
+    res.setReliefTint(morphValue(pFlame1.getReliefTint(), pFlame2.getReliefTint(), fScl));
+    res.setContourSoftness(morphValue(pFlame1.getContourSoftness(), pFlame2.getContourSoftness(), fScl));
+    res.setContourThreshold(morphValue(pFlame1.getContourThreshold(), pFlame2.getContourThreshold(), fScl));
+    res.setContourLineWidth(morphValue(pFlame1.getContourLineWidth(), pFlame2.getContourLineWidth(), fScl));
+    res.setContourLevels((int) Math.round(morphValue(pFlame1.getContourLevels(), pFlame2.getContourLevels(), fScl)));
+    res.setTrailParam1(morphValue(pFlame1.getTrailParam1(), pFlame2.getTrailParam1(), fScl));
+    res.setTrailParam2(morphValue(pFlame1.getTrailParam2(), pFlame2.getTrailParam2(), fScl));
   }
 
   private static XForm morphXForms(Prefs pPrefs, XForm pXForm1, XForm pXForm2, double pFScl, int pFrame, int pFrames, boolean pCompat) {

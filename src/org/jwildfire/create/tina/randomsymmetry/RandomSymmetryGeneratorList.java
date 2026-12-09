@@ -34,6 +34,14 @@ public class RandomSymmetryGeneratorList {
     registerRandomSymmetryGenerator(XAxisRandomSymmetryGenerator.class);
     registerRandomSymmetryGenerator(YAxisRandomSymmetryGenerator.class);
     registerRandomSymmetryGenerator(PointRandomSymmetryGenerator.class);
+    registerRandomSymmetryGenerator(WallpaperRandomSymmetryGenerator.class);
+    registerRandomSymmetryGenerator(SymmetryGroupRandomGenerators.Frieze.class);
+    registerRandomSymmetryGenerator(SymmetryGroupRandomGenerators.Dihedral.class);
+    registerRandomSymmetryGenerator(SymmetryGroupRandomGenerators.Quasiperiodic.class);
+    registerRandomSymmetryGenerator(SymmetryGroupRandomGenerators.Hyperbolic.class);
+    registerRandomSymmetryGenerator(SymmetryGroupRandomGenerators.SpaceGroups.class);
+    registerRandomSymmetryGenerator(SymmetryGroupRandomGenerators.Polyhedral.class);
+    registerRandomSymmetryGenerator(SymmetryGroupRandomGenerators.AllGroups.class);
     nameList = new ArrayList<>();
     for (Class<? extends RandomSymmetryGenerator> funcCls : items) {
       try {
