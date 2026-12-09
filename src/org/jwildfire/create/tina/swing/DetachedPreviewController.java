@@ -220,7 +220,12 @@ public class DetachedPreviewController implements IterationObserver {
   }
 
   private synchronized void updateImage() {
-    displayUpdater.updateImage(null);
+    final FlameRenderer currRenderer = renderer;
+    displayUpdater.updateImage(currRenderer != null ? new InteractiveRendererImagePostProcessor() {
+      public void postProcessImage(SimpleImage pImage) {
+        currRenderer.applyRelief(pImage);
+      }
+    } : null);
   }
 
   @Override

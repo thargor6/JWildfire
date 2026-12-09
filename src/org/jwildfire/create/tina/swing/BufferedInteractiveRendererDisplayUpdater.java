@@ -31,6 +31,8 @@ public class BufferedInteractiveRendererDisplayUpdater implements InteractiveRen
   private long sampleCount;
   private int[] buffer;
   private long[] iterationCount;
+  private SimpleImage postProcessImage;
+  private int[] postProcessPixels;
 
   private boolean showPreview;
 
@@ -63,9 +65,20 @@ public class BufferedInteractiveRendererDisplayUpdater implements InteractiveRen
   @Override
   public void updateImage(InteractiveRendererImagePostProcessor pProcessor) {
     if (showPreview) {
-      image.getBufferedImg().setRGB(0, 0, imageWidth, imageHeight, buffer, 0, imageWidth);
       if (pProcessor != null) {
-        pProcessor.postProcessImage(image);
+        // post-process a copy and put the result in place in one step, so the panel never shows the
+        // unprocessed frame (e.g. without relief or contours) while the post-processing runs
+        if (postProcessImage == null) {
+          postProcessImage = new SimpleImage(imageWidth, imageHeight);
+          postProcessPixels = new int[imageWidth * imageHeight];
+        }
+        postProcessImage.getBufferedImg().setRGB(0, 0, imageWidth, imageHeight, buffer, 0, imageWidth);
+        pProcessor.postProcessImage(postProcessImage);
+        postProcessImage.getBufferedImg().getRGB(0, 0, imageWidth, imageHeight, postProcessPixels, 0, imageWidth);
+        image.getBufferedImg().setRGB(0, 0, imageWidth, imageHeight, postProcessPixels, 0, imageWidth);
+      }
+      else {
+        image.getBufferedImg().setRGB(0, 0, imageWidth, imageHeight, buffer, 0, imageWidth);
       }
 
       try {

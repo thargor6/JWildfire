@@ -30,6 +30,10 @@ public class DefaultInteractiveRendererDisplayUpdater implements InteractiveRend
   private long sampleCount;
   private boolean showPreview;
   private long[] iterationCount;
+  // unprocessed pixels, kept once a post processor is used, so it always starts from the plain render
+  private volatile int[] rawPixels;
+  private SimpleImage postProcessImage;
+  private int[] postProcessPixels;
 
   public DefaultInteractiveRendererDisplayUpdater(
       JPanel pImageRootPanel, SimpleImage pImage, boolean pShowPreview) {
@@ -51,7 +55,12 @@ public class DefaultInteractiveRendererDisplayUpdater implements InteractiveRend
         && x < image.getImageWidth()
         && y >= 0
         && y < image.getImageHeight()) {
-      image.setARGB(x, y, pEventSource.getTonemapper().tonemapSample(x, y));
+      int argb = pEventSource.getTonemapper().tonemapSample(x, y);
+      image.setARGB(x, y, argb);
+      int[] raw = rawPixels;
+      if (raw != null) {
+        raw[y * imageWidth + x] = argb;
+      }
     }
   }
 
@@ -59,7 +68,15 @@ public class DefaultInteractiveRendererDisplayUpdater implements InteractiveRend
   public void updateImage(InteractiveRendererImagePostProcessor pProcessor) {
     if (showPreview) {
       if (pProcessor != null) {
-        pProcessor.postProcessImage(image);
+        if (rawPixels == null) {
+          rawPixels = image.getBufferedImg().getRGB(0, 0, imageWidth, imageHeight, null, 0, imageWidth);
+          postProcessImage = new SimpleImage(imageWidth, imageHeight);
+          postProcessPixels = new int[imageWidth * imageHeight];
+        }
+        postProcessImage.getBufferedImg().setRGB(0, 0, imageWidth, imageHeight, rawPixels, 0, imageWidth);
+        pProcessor.postProcessImage(postProcessImage);
+        postProcessImage.getBufferedImg().getRGB(0, 0, imageWidth, imageHeight, postProcessPixels, 0, imageWidth);
+        image.getBufferedImg().setRGB(0, 0, imageWidth, imageHeight, postProcessPixels, 0, imageWidth);
       }
       imageRootPanel.repaint();
     }

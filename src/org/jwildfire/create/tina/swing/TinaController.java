@@ -599,6 +599,110 @@ public class TinaController implements FlameHolder, LayerHolder, ScriptRunnerEnv
     data.postSymmetryCentreXSlider = parameterObject.postSymmetryCentreXSlider;
     data.postSymmetryCentreYREd = parameterObject.postSymmetryCentreYREd;
     data.postSymmetryCentreYSlider = parameterObject.postSymmetryCentreYSlider;
+    data.postSymmetryAspectREd = parameterObject.postSymmetryAspectREd;
+    data.postSymmetryHyperViewCmb = parameterObject.postSymmetryHyperViewCmb;
+    data.postSymmetryPanREd = parameterObject.postSymmetryPanREd;
+    data.postSymmetryPanSlider = parameterObject.postSymmetryPanSlider;
+    data.postSymmetryPanAngleREd = parameterObject.postSymmetryPanAngleREd;
+    data.postSymmetryPanAngleSlider = parameterObject.postSymmetryPanAngleSlider;
+    data.postSymmetryTiltREd = parameterObject.postSymmetryTiltREd;
+    data.postSymmetryTiltSlider = parameterObject.postSymmetryTiltSlider;
+    data.postSymmetrySpaceGroupCmb = parameterObject.postSymmetrySpaceGroupCmb;
+    data.postSymmetryMemberCmb = parameterObject.postSymmetryMemberCmb;
+    data.postSymmetryLayersREd = parameterObject.postSymmetryLayersREd;
+    data.postSymmetryLayersSlider = parameterObject.postSymmetryLayersSlider;
+    data.postSymmetryCRatioREd = parameterObject.postSymmetryCRatioREd;
+    data.postSymmetryCRatioSlider = parameterObject.postSymmetryCRatioSlider;
+    data.postSymmetryPhasonREd = parameterObject.postSymmetryPhasonREd;
+    data.postSymmetryPhasonSlider = parameterObject.postSymmetryPhasonSlider;
+    data.postSymmetryPhasonAngleREd = parameterObject.postSymmetryPhasonAngleREd;
+    data.postSymmetryPhasonAngleSlider = parameterObject.postSymmetryPhasonAngleSlider;
+    data.postSymmetryHyperPREd = parameterObject.postSymmetryHyperPREd;
+    data.postSymmetryHyperPSlider = parameterObject.postSymmetryHyperPSlider;
+    data.postSymmetryHyperQREd = parameterObject.postSymmetryHyperQREd;
+    data.postSymmetryHyperQSlider = parameterObject.postSymmetryHyperQSlider;
+    data.postSymmetryCutCBx = parameterObject.postSymmetryCutCBx;
+    data.postSymmetryCutAngleREd = parameterObject.postSymmetryCutAngleREd;
+    data.postSymmetryCutAngleSlider = parameterObject.postSymmetryCutAngleSlider;
+    data.postSymmetryCutOffsetREd = parameterObject.postSymmetryCutOffsetREd;
+    data.postSymmetryCutOffsetSlider = parameterObject.postSymmetryCutOffsetSlider;
+    data.postSymmetryGapREd = parameterObject.postSymmetryGapREd;
+    data.postSymmetryGapSlider = parameterObject.postSymmetryGapSlider;
+    data.postSymmetryAspectSlider = parameterObject.postSymmetryAspectSlider;
+    data.postSymmetryAngleREd = parameterObject.postSymmetryAngleREd;
+    data.postSymmetryAngleSlider = parameterObject.postSymmetryAngleSlider;
+    data.trailModeCmb = parameterObject.trailModeCmb;
+    data.reliefEnabledCBx = parameterObject.reliefEnabledCBx;
+    data.conformalTypeCmb = parameterObject.conformalTypeCmb;
+    data.conformalCutCBx = parameterObject.conformalCutCBx;
+    data.conformalEvenCBx = parameterObject.conformalEvenCBx;
+    data.resetConformalSettingsBtn = parameterObject.resetConformalSettingsBtn;
+    data.conformalCentreXREd = parameterObject.conformalCentreXREd;
+    data.conformalCentreXSlider = parameterObject.conformalCentreXSlider;
+    data.conformalCentreYREd = parameterObject.conformalCentreYREd;
+    data.conformalCentreYSlider = parameterObject.conformalCentreYSlider;
+    data.conformalScaleREd = parameterObject.conformalScaleREd;
+    data.conformalScaleSlider = parameterObject.conformalScaleSlider;
+    data.conformalRotationREd = parameterObject.conformalRotationREd;
+    data.conformalRotationSlider = parameterObject.conformalRotationSlider;
+    data.conformalTwistREd = parameterObject.conformalTwistREd;
+    data.conformalTwistSlider = parameterObject.conformalTwistSlider;
+    data.conformalRatioREd = parameterObject.conformalRatioREd;
+    data.conformalRatioSlider = parameterObject.conformalRatioSlider;
+    data.conformalInnerRadiusREd = parameterObject.conformalInnerRadiusREd;
+    data.conformalInnerRadiusSlider = parameterObject.conformalInnerRadiusSlider;
+    data.conformalZoomREd = parameterObject.conformalZoomREd;
+    data.conformalZoomSlider = parameterObject.conformalZoomSlider;
+    data.conformalPoleXREd = parameterObject.conformalPoleXREd;
+    data.conformalPoleXSlider = parameterObject.conformalPoleXSlider;
+    data.conformalPoleYREd = parameterObject.conformalPoleYREd;
+    data.conformalPoleYSlider = parameterObject.conformalPoleYSlider;
+    data.contourModeCmb = parameterObject.contourModeCmb;
+    data.contourLineColorCmb = parameterObject.contourLineColorCmb;
+    data.contourPaperCBx = parameterObject.contourPaperCBx;
+    data.contourExportSVGBtn = parameterObject.contourExportSVGBtn;
+    data.resetContourSettingsBtn = parameterObject.resetContourSettingsBtn;
+    data.contourLevelsREd = parameterObject.contourLevelsREd;
+    data.contourLevelsSlider = parameterObject.contourLevelsSlider;
+    data.contourSoftnessREd = parameterObject.contourSoftnessREd;
+    data.contourSoftnessSlider = parameterObject.contourSoftnessSlider;
+    data.contourThresholdREd = parameterObject.contourThresholdREd;
+    data.contourThresholdSlider = parameterObject.contourThresholdSlider;
+    data.contourLineWidthREd = parameterObject.contourLineWidthREd;
+    data.contourLineWidthSlider = parameterObject.contourLineWidthSlider;
+    data.resetReliefSettingsBtn = parameterObject.resetReliefSettingsBtn;
+    data.reliefDepthREd = parameterObject.reliefDepthREd;
+    data.reliefDepthSlider = parameterObject.reliefDepthSlider;
+    data.reliefSoftnessREd = parameterObject.reliefSoftnessREd;
+    data.reliefSoftnessSlider = parameterObject.reliefSoftnessSlider;
+    data.reliefAmbientREd = parameterObject.reliefAmbientREd;
+    data.reliefAmbientSlider = parameterObject.reliefAmbientSlider;
+    data.reliefAzimuthREd = parameterObject.reliefAzimuthREd;
+    data.reliefAzimuthSlider = parameterObject.reliefAzimuthSlider;
+    data.reliefElevationREd = parameterObject.reliefElevationREd;
+    data.reliefElevationSlider = parameterObject.reliefElevationSlider;
+    data.reliefSpecularREd = parameterObject.reliefSpecularREd;
+    data.reliefSpecularSlider = parameterObject.reliefSpecularSlider;
+    data.reliefShininessREd = parameterObject.reliefShininessREd;
+    data.reliefShininessSlider = parameterObject.reliefShininessSlider;
+    data.reliefTintREd = parameterObject.reliefTintREd;
+    data.reliefTintSlider = parameterObject.reliefTintSlider;
+    data.trailParam1Lbl = parameterObject.trailParam1Lbl;
+    data.trailParam2Lbl = parameterObject.trailParam2Lbl;
+    data.trailParam1REd = parameterObject.trailParam1REd;
+    data.trailParam1Slider = parameterObject.trailParam1Slider;
+    data.trailParam2REd = parameterObject.trailParam2REd;
+    data.trailParam2Slider = parameterObject.trailParam2Slider;
+    data.trailPointsCBx = parameterObject.trailPointsCBx;
+    data.resetTrailSettingsBtn = parameterObject.resetTrailSettingsBtn;
+    data.trailSamplesREd = parameterObject.trailSamplesREd;
+    data.trailSamplesSlider = parameterObject.trailSamplesSlider;
+    data.trailMaxLengthREd = parameterObject.trailMaxLengthREd;
+    data.trailMaxLengthSlider = parameterObject.trailMaxLengthSlider;
+    data.trailTailREd = parameterObject.trailTailREd;
+    data.trailTailSlider = parameterObject.trailTailSlider;
+    data.trailFadeREd = parameterObject.trailFadeREd;
+    data.trailFadeSlider = parameterObject.trailFadeSlider;
 
     data.stereo3dModeCmb = parameterObject.stereo3dModeCmb;
     data.stereo3dAngleREd = parameterObject.stereo3dAngleREd;
@@ -1080,6 +1184,26 @@ public class TinaController implements FlameHolder, LayerHolder, ScriptRunnerEnv
   }
 
   private boolean dragging = false;
+
+  /** a click on the flame image picks a point (u, v from 0 to 1 across the image) instead of editing */
+  public interface FlamePanelPickHandler {
+    void picked(double u, double v);
+  }
+
+  private volatile FlamePanelPickHandler flamePanelPickHandler;
+  private boolean flamePanelPickConsumed = false;
+
+  /** the next click on the flame image goes to pHandler (null: back to editing), with a crosshair cursor */
+  public void setFlamePanelPickHandler(FlamePanelPickHandler pHandler) {
+    flamePanelPickHandler = pHandler;
+    if (flamePanel != null) {
+      flamePanel.setCursor(pHandler != null ? java.awt.Cursor.getPredefinedCursor(java.awt.Cursor.CROSSHAIR_CURSOR) : java.awt.Cursor.getDefaultCursor());
+    }
+  }
+
+  public FlamePanelPickHandler getFlamePanelPickHandler() {
+    return flamePanelPickHandler;
+  }
   private boolean keypressing = false;
 
   @Override
@@ -1103,6 +1227,9 @@ public class TinaController implements FlameHolder, LayerHolder, ScriptRunnerEnv
       flamePanel.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
         @Override
         public void mouseDragged(MouseEvent e) {
+          if (flamePanelPickConsumed) {
+            return;
+          }
           flamePanel_mouseDragged(e);
           dragging = true;
         }
@@ -1110,17 +1237,32 @@ public class TinaController implements FlameHolder, LayerHolder, ScriptRunnerEnv
       flamePanel.addMouseListener(new java.awt.event.MouseAdapter() {
         @Override
         public void mousePressed(MouseEvent e) {
+          // a pick on the image (placing a light globe): this click goes to the picker only
+          FlamePanelPickHandler pick = flamePanelPickHandler;
+          flamePanelPickConsumed = pick != null;
+          if (pick != null) {
+            double w = Math.max(1, flamePanel.getWidth()), h = Math.max(1, flamePanel.getHeight());
+            pick.picked(e.getX() / w, e.getY() / h);
+            return;
+          }
           flamePanel_mousePressed(e);
         }
 
         @Override
         public void mouseClicked(java.awt.event.MouseEvent e) {
+          if (flamePanelPickConsumed) {
+            return;
+          }
           flamePanel_mouseClicked(e);
           flamePanel.requestFocusInWindow();
         }
 
         @Override
         public void mouseReleased(MouseEvent e) {
+          if (flamePanelPickConsumed) {
+            dragging = false;
+            return;
+          }
           if (dragging) {
             refreshFlameImage(true, false, 1, true, false);
             flamePanel_mouseReleased(e);
@@ -2482,6 +2624,21 @@ public class TinaController implements FlameHolder, LayerHolder, ScriptRunnerEnv
     data.resetShadingSettingsBtn.setEnabled(enabled);
     data.resetStereo3DSettingsBtn.setEnabled(enabled);
     data.resetPostSymmetrySettingsBtn.setEnabled(enabled);
+    if (data.resetTrailSettingsBtn != null) {
+      data.resetTrailSettingsBtn.setEnabled(enabled);
+    }
+    if (data.resetReliefSettingsBtn != null) {
+      data.resetReliefSettingsBtn.setEnabled(enabled);
+    }
+    if (data.resetContourSettingsBtn != null) {
+      data.resetContourSettingsBtn.setEnabled(enabled);
+    }
+    if (data.resetConformalSettingsBtn != null) {
+      data.resetConformalSettingsBtn.setEnabled(enabled);
+    }
+    if (data.contourExportSVGBtn != null) {
+      data.contourExportSVGBtn.setEnabled(enabled);
+    }
     data.resetMotionBlurSettingsBtn.setEnabled(enabled);
     flameControls.enableControls();
     gradientControls.enableControls();
@@ -5638,6 +5795,130 @@ public class TinaController implements FlameHolder, LayerHolder, ScriptRunnerEnv
     if (flame != null) {
       saveUndoPoint();
       flame.resetPostSymmetrySettings();
+      refreshUI();
+    }
+  }
+
+  public void resetConformalSettings() {
+    Flame flame = getCurrFlame();
+    if (flame != null) {
+      saveUndoPoint();
+      flame.resetConformalSettings();
+      refreshUI();
+    }
+  }
+
+  public void resetContourSettings() {
+    Flame flame = getCurrFlame();
+    if (flame != null) {
+      saveUndoPoint();
+      flame.resetContourSettings();
+      refreshUI();
+    }
+  }
+
+  /**
+   * Renders the current flame at the size and quality chosen on the Rendering tab (in the background) and saves its contour lines as
+   * SVG. Works whatever the contour mode, also OFF: only the levels, softness, lowest level, colours and line
+   * width are used.
+   */
+  public void exportContourSVG() {
+    final Flame flame = getCurrFlame();
+    if (flame == null) {
+      return;
+    }
+    try {
+      JFileChooser chooser = new JFileChooser();
+      chooser.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter("SVG (*.svg)", "svg"));
+      if (prefs.getOutputImagePath() != null) {
+        try {
+          chooser.setCurrentDirectory(new File(prefs.getOutputImagePath()));
+        }
+        catch (Exception ex) {
+          // keep the default folder
+        }
+      }
+      chooser.setSelectedFile(new File(flame.getName() != null && flame.getName().trim().length() > 0 ? flame.getName().trim().replaceAll("[\\\\/:*?\"<>|]", "_") + "_contours.svg" : "contours.svg"));
+      if (chooser.showSaveDialog(centerPanel) != JFileChooser.APPROVE_OPTION) {
+        return;
+      }
+      File file = chooser.getSelectedFile();
+      if (!file.getName().toLowerCase().endsWith(".svg")) {
+        file = new File(file.getParentFile(), file.getName() + ".svg");
+      }
+      if (!FileDialogTools.ensureFileAccess(mainEditorFrame, centerPanel, file)) {
+        return;
+      }
+      final File svgFile = file;
+      // the same size and quality as Render on the Rendering tab
+      final Flame renderFlame = flame.makeCopy();
+      ResolutionProfile resProfile = getResolutionProfile();
+      final int width = resProfile != null ? resProfile.getWidth() : renderFlame.getWidth();
+      final int height = resProfile != null ? resProfile.getHeight() : renderFlame.getHeight();
+      renderFlame.setPixelsPerUnitScale((((double) width / (double) renderFlame.getWidth()) + ((double) height / (double) renderFlame.getHeight())) * 0.5);
+      QualityProfile qualProfile = getQualityProfile();
+      if (qualProfile != null) {
+        renderFlame.setSampleDensity(qualProfile.getQuality());
+      }
+      if (data.contourExportSVGBtn != null) {
+        data.contourExportSVGBtn.setEnabled(false);
+      }
+      new Thread(new Runnable() {
+        public void run() {
+          try {
+            RenderInfo info = new RenderInfo(width, height, RenderMode.PRODUCTION);
+            info.setRenderHDR(false);
+            info.setRenderZBuffer(false);
+            info.setStoreRaster(true);
+            FlameRenderer renderer = new FlameRenderer(renderFlame, prefs, false, false);
+            renderer.renderFlame(info);
+            java.util.List<ContourRenderer.ContourLine> lines = renderer.traceContours();
+            ContourRenderer.writeSVG(renderFlame, lines, width, height, svgFile);
+            final String msg = "Saved " + lines.size() + " contour lines (" + width + " x " + height + ") to\n" + svgFile.getAbsolutePath();
+            SwingUtilities.invokeLater(new Runnable() {
+              public void run() {
+                StandardDialogs.message(centerPanel, msg);
+              }
+            });
+          }
+          catch (final Throwable ex) {
+            SwingUtilities.invokeLater(new Runnable() {
+              public void run() {
+                errorHandler.handleError(ex);
+              }
+            });
+          }
+          finally {
+            SwingUtilities.invokeLater(new Runnable() {
+              public void run() {
+                if (data.contourExportSVGBtn != null) {
+                  data.contourExportSVGBtn.setEnabled(getCurrFlame() != null);
+                }
+              }
+            });
+          }
+        }
+      }, "contour-svg-export").start();
+    }
+    catch (Throwable ex) {
+      errorHandler.handleError(ex);
+    }
+  }
+
+  public void resetReliefSettings() {
+    Flame flame = getCurrFlame();
+    if (flame != null) {
+      saveUndoPoint();
+      flame.resetReliefSettings();
+      refreshUI();
+    }
+  }
+
+  public void resetTrailSettings() {
+    Flame flame = getCurrFlame();
+    if (flame != null) {
+      saveUndoPoint();
+      flame.resetTrailSettings();
       refreshUI();
     }
   }

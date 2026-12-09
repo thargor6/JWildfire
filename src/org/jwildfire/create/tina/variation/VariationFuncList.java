@@ -1207,6 +1207,14 @@ VariationFuncList {
     registerVariationFunc(TriLatticeFunc.class);
     registerVariationFunc(WoodGrainFunc.class);
     registerVariationFunc(WorleyFunc.class);
+    // Brad Stefanov (snicker02), 2026: symmetry, tiling and inversion variations
+    registerVariationFunc(PolyhedralSphereFunc.class);
+    registerVariationFunc(IfsTileFunc.class);
+    registerVariationFunc(SpaceGroupFunc.class);
+    registerVariationFunc(FriezeGroupsFunc.class);
+    registerVariationFunc(AperiodicTilesFunc.class);
+    registerVariationFunc(Inversion3DFunc.class);
+    registerVariationFunc(Kleinian3DFunc.class);
 
     resolvedAliasMap = new HashMap<>();
     for (Entry<Class<? extends VariationFunc>, String> funcCls : aliasMap.entrySet()) {

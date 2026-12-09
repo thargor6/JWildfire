@@ -31,7 +31,10 @@ public final class TransformationInitStep extends AbstractTransformationStep {
     pAffineT.clear();
     pAffineT.doHide = pSrcPoint.doHide;
     pAffineT.receiveOnlyShadows = false;
-    if (xform.getColorType() != ColorType.CYCLIC) {
+    if (xform.getColorType() != null && xform.getColorType().isDiffusionVariant()) {
+      pAffineT.color = xform.getColorType().diffuse(pSrcPoint.color, xform.c1, xform.getColor());
+    }
+    else if (xform.getColorType() != ColorType.CYCLIC) {
        pAffineT.color = pSrcPoint.color * xform.c1 + xform.c2;
     }
     else {

@@ -319,6 +319,13 @@ public class JWFScriptController implements Consumer<DefaultMutableTreeNode> {
         sb.append("  flame.setPostSymmetryCentreX(" + Tools.doubleToString(pFlame.getPostSymmetryCentreX()) + ");\n");
         sb.append("  flame.setPostSymmetryCentreY(" + Tools.doubleToString(pFlame.getPostSymmetryCentreY()) + ");\n");
         break;
+      case DIHEDRAL:
+        sb.append("  flame.setPostSymmetryType(org.jwildfire.create.tina.base.PostSymmetryType." + pFlame.getPostSymmetryType().toString() + ");\n");
+        sb.append("  flame.setPostSymmetryOrder(" + pFlame.getPostSymmetryOrder() + ");\n");
+        sb.append("  flame.setPostSymmetryRotation(" + Tools.doubleToString(pFlame.getPostSymmetryRotation()) + ");\n");
+        sb.append("  flame.setPostSymmetryCentreX(" + Tools.doubleToString(pFlame.getPostSymmetryCentreX()) + ");\n");
+        sb.append("  flame.setPostSymmetryCentreY(" + Tools.doubleToString(pFlame.getPostSymmetryCentreY()) + ");\n");
+        break;
       case X_AXIS:
       case Y_AXIS:
         sb.append("  flame.setPostSymmetryType(org.jwildfire.create.tina.base.PostSymmetryType." + pFlame.getPostSymmetryType().toString() + ");\n");
@@ -327,8 +334,58 @@ public class JWFScriptController implements Consumer<DefaultMutableTreeNode> {
         sb.append("  flame.setPostSymmetryCentreX(" + Tools.doubleToString(pFlame.getPostSymmetryCentreX()) + ");\n");
         sb.append("  flame.setPostSymmetryCentreY(" + Tools.doubleToString(pFlame.getPostSymmetryCentreY()) + ");\n");
         break;
-      default: // nothing to do
+      default:
+        if (pFlame.getPostSymmetryType().isTiling()) {
+          sb.append("  flame.setPostSymmetryType(org.jwildfire.create.tina.base.PostSymmetryType." + pFlame.getPostSymmetryType().toString() + ");\n");
+          sb.append("  flame.setPostSymmetryOrder(" + pFlame.getPostSymmetryOrder() + ");\n");
+          sb.append("  flame.setPostSymmetryDistance(" + Tools.doubleToString(pFlame.getPostSymmetryDistance()) + ");\n");
+          sb.append("  flame.setPostSymmetryRotation(" + Tools.doubleToString(pFlame.getPostSymmetryRotation()) + ");\n");
+          sb.append("  flame.setPostSymmetryCentreX(" + Tools.doubleToString(pFlame.getPostSymmetryCentreX()) + ");\n");
+          sb.append("  flame.setPostSymmetryCentreY(" + Tools.doubleToString(pFlame.getPostSymmetryCentreY()) + ");\n");
+          sb.append("  flame.setPostSymmetryAspect(" + Tools.doubleToString(pFlame.getPostSymmetryAspect()) + ");\n");
+          sb.append("  flame.setPostSymmetryAngle(" + Tools.doubleToString(pFlame.getPostSymmetryAngle()) + ");\n");
+          if (pFlame.getPostSymmetryType().isQuasiperiodic()) {
+            sb.append("  flame.setPostSymmetryPhason(" + Tools.doubleToString(pFlame.getPostSymmetryPhason()) + ");\n");
+            sb.append("  flame.setPostSymmetryPhasonAngle(" + Tools.doubleToString(pFlame.getPostSymmetryPhasonAngle()) + ");\n");
+          }
+          if (pFlame.getPostSymmetryType().isSpaceGroup()) {
+            sb.append("  flame.setPostSymmetrySpaceGroup(" + pFlame.getPostSymmetrySpaceGroup() + ");\n");
+            sb.append("  flame.setPostSymmetryLayers(" + pFlame.getPostSymmetryLayers() + ");\n");
+            sb.append("  flame.setPostSymmetryCRatio(" + Tools.doubleToString(pFlame.getPostSymmetryCRatio()) + ");\n");
+          }
+          if (pFlame.getPostSymmetryType().isPolyhedral()) {
+            sb.append("  flame.setPostSymmetryTilt(" + Tools.doubleToString(pFlame.getPostSymmetryTilt()) + ");\n");
+          }
+          if (pFlame.getPostSymmetryType().isHyperbolic()) {
+            sb.append("  flame.setPostSymmetryHyperView(org.jwildfire.create.tina.base.HyperbolicView." + pFlame.getPostSymmetryHyperView().toString() + ");\n");
+            sb.append("  flame.setPostSymmetryPan(" + Tools.doubleToString(pFlame.getPostSymmetryPan()) + ");\n");
+            sb.append("  flame.setPostSymmetryPanAngle(" + Tools.doubleToString(pFlame.getPostSymmetryPanAngle()) + ");\n");
+            sb.append("  flame.setPostSymmetryHyperP(" + pFlame.getPostSymmetryHyperP() + ");\n");
+            sb.append("  flame.setPostSymmetryHyperQ(" + pFlame.getPostSymmetryHyperQ() + ");\n");
+          }
+        }
         break;
+    }
+    if (pFlame.isPostSymmetryCut() && pFlame.getPostSymmetryType() != org.jwildfire.create.tina.base.PostSymmetryType.NONE) {
+      sb.append("  flame.setPostSymmetryCut(true);\n");
+      sb.append("  flame.setPostSymmetryCutAngle(" + Tools.doubleToString(pFlame.getPostSymmetryCutAngle()) + ");\n");
+      sb.append("  flame.setPostSymmetryCutOffset(" + Tools.doubleToString(pFlame.getPostSymmetryCutOffset()) + ");\n");
+      sb.append("  flame.setPostSymmetryGap(" + Tools.doubleToString(pFlame.getPostSymmetryGap()) + ");\n");
+    }
+    if (pFlame.getConformalType() != null && pFlame.getConformalType() != org.jwildfire.create.tina.base.ConformalMapType.NONE) {
+      sb.append("  flame.setConformalType(org.jwildfire.create.tina.base.ConformalMapType." + pFlame.getConformalType().toString() + ");\n");
+      sb.append("  flame.setConformalTwist(" + pFlame.getConformalTwist() + ");\n");
+      sb.append("  flame.setConformalCut(" + pFlame.isConformalCut() + ");\n");
+      sb.append("  flame.setConformalEven(" + pFlame.isConformalEven() + ");\n");
+      sb.append("  flame.setConformalCentreX(" + Tools.doubleToString(pFlame.getConformalCentreX()) + ");\n");
+      sb.append("  flame.setConformalCentreY(" + Tools.doubleToString(pFlame.getConformalCentreY()) + ");\n");
+      sb.append("  flame.setConformalScale(" + Tools.doubleToString(pFlame.getConformalScale()) + ");\n");
+      sb.append("  flame.setConformalRotation(" + Tools.doubleToString(pFlame.getConformalRotation()) + ");\n");
+      sb.append("  flame.setConformalRatio(" + Tools.doubleToString(pFlame.getConformalRatio()) + ");\n");
+      sb.append("  flame.setConformalInnerRadius(" + Tools.doubleToString(pFlame.getConformalInnerRadius()) + ");\n");
+      sb.append("  flame.setConformalZoom(" + Tools.doubleToString(pFlame.getConformalZoom()) + ");\n");
+      sb.append("  flame.setConformalPoleX(" + Tools.doubleToString(pFlame.getConformalPoleX()) + ");\n");
+      sb.append("  flame.setConformalPoleY(" + Tools.doubleToString(pFlame.getConformalPoleY()) + ");\n");
     }
     if (pFlame.getSolidRenderSettings().isSolidRenderingEnabled()) {
       sb.append(" //// Begin of solid-rendering-settings\n");
@@ -507,6 +564,12 @@ public class JWFScriptController implements Consumer<DefaultMutableTreeNode> {
         break;
       case CYCLIC:
         pSB.append("      xForm.setColorType(ColorType.CYCLIC);\n");
+        break;
+      default:
+        if (pXForm.getColorType() != null && (pXForm.getColorType().isDiffusionVariant() || pXForm.getColorType().isPattern())) {
+          pSB.append("      xForm.setColorType(ColorType." + pXForm.getColorType().toString() + ");\n");
+        }
+        break;
     }
     pSB.append("      xForm.setMaterial(" + Tools.doubleToString(pXForm.getMaterial()) + ");\n");
     pSB.append("      xForm.setMaterialSpeed(" + Tools.doubleToString(pXForm.getMaterialSpeed()) + ");\n");

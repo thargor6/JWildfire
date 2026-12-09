@@ -16,6 +16,8 @@
 */
 package org.jwildfire.create.tina.render;
 
+import java.util.List;
+
 import org.jwildfire.base.Tools;
 import org.jwildfire.base.mathlib.GfxMathLib;
 import org.jwildfire.base.mathlib.MathLib;
@@ -30,6 +32,7 @@ import org.jwildfire.create.tina.base.XYZPoint;
 import org.jwildfire.create.tina.base.raster.AbstractRaster;
 import org.jwildfire.create.tina.base.raster.RasterPoint;
 import org.jwildfire.create.tina.base.solidrender.DistantLight;
+import org.jwildfire.create.tina.base.solidrender.LightGlobe;
 import org.jwildfire.create.tina.base.solidrender.MaterialSettings;
 import org.jwildfire.create.tina.palette.RGBPalette;
 import org.jwildfire.create.tina.palette.RenderColor;
@@ -577,6 +580,7 @@ public class LogDensityFilter {
             rawColor.addFrom(reflMapColor.r * logScaleCalculator.getBalanceRed(), reflMapColor.g * logScaleCalculator.getBalanceGreen(), reflMapColor.b * logScaleCalculator.getBalanceBlue(), visibility * reflectionMapIntensity);
           }
         }
+        addGlobeColors(rawColor, rp, objColor, material, ambientIntensity, diffuseIntensity, specularIntensity, normal);
       }
       dest.solidRed += rawColor.r * colorScale * VecMathLib.COLORSCL;
       dest.solidGreen += rawColor.g * colorScale * VecMathLib.COLORSCL;
@@ -585,6 +589,54 @@ public class LogDensityFilter {
       return true;
     }
     return false;
+  }
+
+  /**
+   * The light globes (LightGlobe): each lights the surface as a distant light from its direction would, fading with
+   * the distance d as 1 / (1 + (d / reach)^2), with its shadow (GlobeShadowCalculator) when it casts one. As for the
+   * distant lights, the direction is the way the light travels (here from the globe to the point): the normals point
+   * into the surface. Its highlights take its colour. The same shading as Campfire's (engine/solid.js shadeCell).
+   */
+  private void addGlobeColors(RGBColorD rawColor, RasterPoint rp, RGBColorD objColor, MaterialSettings material, double ambientIntensity, double diffuseIntensity, double specularIntensity, VectorD normal) {
+    List<LightGlobe> globes = flame.getSolidRenderSettings().getGlobes();
+    if (globes.isEmpty() || !rp.hasOrigin) {
+      return;
+    }
+    for (int i = 0; i < globes.size(); i++) {
+      LightGlobe globe = globes.get(i);
+      double visibility = rp.hasGlobeShadows && rp.globeVisibility != null && i < rp.globeVisibility.length ? rp.globeVisibility[i] : 1.0;
+      if (!(visibility > MathLib.EPSILON)) {
+        continue;
+      }
+      double dx = rp.originX - globe.getX(), dy = rp.originY - globe.getY(), dz = rp.originZ - globe.getZ();
+      double d2 = dx * dx + dy * dy + dz * dz, d = Math.sqrt(d2);
+      if (!(d > MathLib.EPSILON)) {
+        continue;
+      }
+      VectorD lightDir = new VectorD(dx / d, dy / d, dz / d);
+      double reach = globe.getReach() > MathLib.EPSILON ? globe.getReach() : MathLib.EPSILON;
+      double att = visibility * globe.getIntensity() / (1.0 + d2 / (reach * reach));
+      if (!(att > MathLib.EPSILON)) {
+        continue;
+      }
+      double cosa = VectorD.dot(lightDir, normal);
+      if (cosa > MathLib.EPSILON) {
+        double diffResponse = material.getLightDiffFunc().evaluate(cosa);
+        rawColor.addFrom(
+            globe.getRed() + objColor.r * ambientIntensity / 3.0,
+            globe.getGreen() + objColor.g * ambientIntensity / 3.0,
+            globe.getBlue() + objColor.b * ambientIntensity / 3.0, diffResponse * diffuseIntensity * att);
+      }
+      if (specularIntensity > MathLib.EPSILON) {
+        VectorD r = VectorD.reflect(lightDir, normal);
+        double vr = r.z; // VectorD.dot(viewDir (0, 0, 1), r)
+        if (vr < MathLib.EPSILON) {
+          double specularResponse = MathLib.pow(material.getLightDiffFunc().evaluate(-vr), material.getPhongSize());
+          rawColor.addFrom(material.getPhongRed() * globe.getRed(), material.getPhongGreen() * globe.getGreen(), material.getPhongBlue() * globe.getBlue(),
+              specularResponse * specularIntensity * att);
+        }
+      }
+    }
   }
 
   public void calculateBGColor(FlameBackgroundRenderContext ctx, LogDensityPoint dest, int pX, int pY) {

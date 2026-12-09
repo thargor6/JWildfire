@@ -80,7 +80,12 @@ import org.jwildfire.create.tina.base.BGColorType;
 import org.jwildfire.create.tina.base.ColorType;
 import org.jwildfire.create.tina.base.DrawMode;
 import org.jwildfire.create.tina.base.EditPlane;
+import org.jwildfire.create.tina.base.PostSymmetryFamily;
 import org.jwildfire.create.tina.base.PostSymmetryType;
+import org.jwildfire.create.tina.base.ConformalMapType;
+import org.jwildfire.create.tina.base.ContourLineColor;
+import org.jwildfire.create.tina.base.ContourMode;
+import org.jwildfire.create.tina.base.TrailMode;
 import org.jwildfire.create.tina.base.Stereo3dColor;
 import org.jwildfire.create.tina.base.Stereo3dMode;
 import org.jwildfire.create.tina.base.Stereo3dPreview;
@@ -1405,6 +1410,10 @@ public class MainEditorFrame extends JFrame {
 
       tinaSouthTabbedPane.addTab("Stereo3d ", new ImageIcon(MainEditorFrame.class.getResource("/org/jwildfire/swing/icons/new/layer-novisible.png")), getPanel_82(), null);
       tinaSouthTabbedPane.addTab("Post symmetry", null, getPanel_34(), null);
+      tinaSouthTabbedPane.addTab("Trails", null, getTrailPanel(), null);
+      tinaSouthTabbedPane.addTab("Relief", null, getReliefPanel(), null);
+      tinaSouthTabbedPane.addTab("Contour", null, getContourPanel(), null);
+      tinaSouthTabbedPane.addTab("Conformal", null, getConformalPanel(), null);
       tinaSouthTabbedPane.addTab("FPS / Motion blur", null, getMotionBlurPanel(), null);
       tinaSouthTabbedPane.addTab("Layers ", new ImageIcon(MainEditorFrame.class.getResource("/org/jwildfire/swing/icons/new/emblem-photos.png")), getPanel_74(), null);
       tinaSouthTabbedPane.addTab("Channel mixer ", new ImageIcon(MainEditorFrame.class.getResource("/org/jwildfire/swing/icons/new/color-fill.png")), getChannelMixerPanel(), null);
@@ -6099,6 +6108,110 @@ public class MainEditorFrame extends JFrame {
             getDeRadiusREd(), getDeRadiusSlider(), getDeCurveREd(), getDeCurveSlider(), getDeComparisonLineREd(), getDeComparisonLineSlider());
 
 
+    params.postSymmetryAspectREd = getPostSymmetryAspectREd();
+    params.postSymmetryHyperViewCmb = postSymmetryHyperViewCmb;
+    params.postSymmetryPanREd = postSymmetryPanREd;
+    params.postSymmetryPanSlider = postSymmetryPanSlider;
+    params.postSymmetryPanAngleREd = postSymmetryPanAngleREd;
+    params.postSymmetryPanAngleSlider = postSymmetryPanAngleSlider;
+    params.postSymmetryTiltREd = postSymmetryTiltREd;
+    params.postSymmetryTiltSlider = postSymmetryTiltSlider;
+    params.postSymmetrySpaceGroupCmb = postSymmetrySpaceGroupCmb;
+    params.postSymmetryMemberCmb = postSymmetryMemberCmb;
+    params.postSymmetryLayersREd = postSymmetryLayersREd;
+    params.postSymmetryLayersSlider = postSymmetryLayersSlider;
+    params.postSymmetryCRatioREd = postSymmetryCRatioREd;
+    params.postSymmetryCRatioSlider = postSymmetryCRatioSlider;
+    params.postSymmetryPhasonREd = postSymmetryPhasonREd;
+    params.postSymmetryPhasonSlider = postSymmetryPhasonSlider;
+    params.postSymmetryPhasonAngleREd = postSymmetryPhasonAngleREd;
+    params.postSymmetryPhasonAngleSlider = postSymmetryPhasonAngleSlider;
+    params.postSymmetryHyperPREd = postSymmetryHyperPREd;
+    params.postSymmetryHyperPSlider = postSymmetryHyperPSlider;
+    params.postSymmetryHyperQREd = postSymmetryHyperQREd;
+    params.postSymmetryHyperQSlider = postSymmetryHyperQSlider;
+    params.postSymmetryCutCBx = postSymmetryCutCBx;
+    params.postSymmetryCutAngleREd = postSymmetryCutAngleREd;
+    params.postSymmetryCutAngleSlider = postSymmetryCutAngleSlider;
+    params.postSymmetryCutOffsetREd = postSymmetryCutOffsetREd;
+    params.postSymmetryCutOffsetSlider = postSymmetryCutOffsetSlider;
+    params.postSymmetryGapREd = postSymmetryGapREd;
+    params.postSymmetryGapSlider = postSymmetryGapSlider;
+    params.postSymmetryAspectSlider = getPostSymmetryAspectSlider();
+    params.postSymmetryAngleREd = getPostSymmetryAngleREd();
+    params.postSymmetryAngleSlider = getPostSymmetryAngleSlider();
+    params.trailModeCmb = trailModeCmb;
+    params.reliefEnabledCBx = reliefEnabledCBx;
+    params.conformalTypeCmb = conformalTypeCmb;
+    params.conformalCutCBx = conformalCutCBx;
+    params.conformalEvenCBx = conformalEvenCBx;
+    params.resetConformalSettingsBtn = resetConformalSettingsBtn;
+    params.conformalCentreXREd = conformalCentreXREd;
+    params.conformalCentreXSlider = conformalCentreXSlider;
+    params.conformalCentreYREd = conformalCentreYREd;
+    params.conformalCentreYSlider = conformalCentreYSlider;
+    params.conformalScaleREd = conformalScaleREd;
+    params.conformalScaleSlider = conformalScaleSlider;
+    params.conformalRotationREd = conformalRotationREd;
+    params.conformalRotationSlider = conformalRotationSlider;
+    params.conformalTwistREd = conformalTwistREd;
+    params.conformalTwistSlider = conformalTwistSlider;
+    params.conformalRatioREd = conformalRatioREd;
+    params.conformalRatioSlider = conformalRatioSlider;
+    params.conformalInnerRadiusREd = conformalInnerRadiusREd;
+    params.conformalInnerRadiusSlider = conformalInnerRadiusSlider;
+    params.conformalZoomREd = conformalZoomREd;
+    params.conformalZoomSlider = conformalZoomSlider;
+    params.conformalPoleXREd = conformalPoleXREd;
+    params.conformalPoleXSlider = conformalPoleXSlider;
+    params.conformalPoleYREd = conformalPoleYREd;
+    params.conformalPoleYSlider = conformalPoleYSlider;
+    params.contourModeCmb = contourModeCmb;
+    params.contourLineColorCmb = contourLineColorCmb;
+    params.contourPaperCBx = contourPaperCBx;
+    params.contourExportSVGBtn = contourExportSVGBtn;
+    params.resetContourSettingsBtn = resetContourSettingsBtn;
+    params.contourLevelsREd = contourLevelsREd;
+    params.contourLevelsSlider = contourLevelsSlider;
+    params.contourSoftnessREd = contourSoftnessREd;
+    params.contourSoftnessSlider = contourSoftnessSlider;
+    params.contourThresholdREd = contourThresholdREd;
+    params.contourThresholdSlider = contourThresholdSlider;
+    params.contourLineWidthREd = contourLineWidthREd;
+    params.contourLineWidthSlider = contourLineWidthSlider;
+    params.resetReliefSettingsBtn = resetReliefSettingsBtn;
+    params.reliefDepthREd = reliefDepthREd;
+    params.reliefDepthSlider = reliefDepthSlider;
+    params.reliefSoftnessREd = reliefSoftnessREd;
+    params.reliefSoftnessSlider = reliefSoftnessSlider;
+    params.reliefAmbientREd = reliefAmbientREd;
+    params.reliefAmbientSlider = reliefAmbientSlider;
+    params.reliefAzimuthREd = reliefAzimuthREd;
+    params.reliefAzimuthSlider = reliefAzimuthSlider;
+    params.reliefElevationREd = reliefElevationREd;
+    params.reliefElevationSlider = reliefElevationSlider;
+    params.reliefSpecularREd = reliefSpecularREd;
+    params.reliefSpecularSlider = reliefSpecularSlider;
+    params.reliefShininessREd = reliefShininessREd;
+    params.reliefShininessSlider = reliefShininessSlider;
+    params.reliefTintREd = reliefTintREd;
+    params.reliefTintSlider = reliefTintSlider;
+    params.trailParam1Lbl = trailParam1Lbl;
+    params.trailParam2Lbl = trailParam2Lbl;
+    params.trailParam1REd = trailParam1REd;
+    params.trailParam1Slider = trailParam1Slider;
+    params.trailParam2REd = trailParam2REd;
+    params.trailParam2Slider = trailParam2Slider;
+    params.trailPointsCBx = trailPointsCBx;
+    params.resetTrailSettingsBtn = resetTrailSettingsBtn;
+    params.trailSamplesREd = trailSamplesREd;
+    params.trailSamplesSlider = trailSamplesSlider;
+    params.trailMaxLengthREd = trailMaxLengthREd;
+    params.trailMaxLengthSlider = trailMaxLengthSlider;
+    params.trailTailREd = trailTailREd;
+    params.trailTailSlider = trailTailSlider;
+    params.trailFadeREd = trailFadeREd;
+    params.trailFadeSlider = trailFadeSlider;
     tinaController = new TinaController(params);
     new MainEditorEvents(tinaController, params).setupEvents();
 
@@ -6156,6 +6269,9 @@ public class MainEditorFrame extends JFrame {
       getXFormColorTypeCmb().addItem(ColorType.TARGETG);
       getXFormColorTypeCmb().addItem(ColorType.DISTANCE);
       getXFormColorTypeCmb().addItem(ColorType.CYCLIC);
+      for (ColorType type : ColorType.getExtendedTypes()) {
+        getXFormColorTypeCmb().addItem(type);
+      }
 
       getTinaSolidRenderingMaterialDiffuseResponseCmb().removeAllItems();
       getTinaSolidRenderingMaterialDiffuseResponseCmb().addItem(LightDiffFuncPreset.COSA);
@@ -6481,10 +6597,10 @@ public class MainEditorFrame extends JFrame {
 
   private void initPostSymmetryTypeCmb(JComboBox pCmb) {
     pCmb.removeAllItems();
-    pCmb.addItem(PostSymmetryType.NONE);
-    pCmb.addItem(PostSymmetryType.X_AXIS);
-    pCmb.addItem(PostSymmetryType.Y_AXIS);
-    pCmb.addItem(PostSymmetryType.POINT);
+    // the families; the groups of a family are chosen in the box next to it (postSymmetryMemberCmb)
+    for (PostSymmetryFamily family : PostSymmetryFamily.values()) {
+      pCmb.addItem(family);
+    }
   }
 
   private void initFilterTypeCmb(JComboBox pCmb) {
@@ -11240,6 +11356,7 @@ public class MainEditorFrame extends JFrame {
   private JLabel keyframesFrameCountLbl;
   private JPanel panel_34;
   private JComboBox postSymmetryTypeCmb;
+  private JComboBox postSymmetryMemberCmb;
   private JWFNumberField postSymmetryDistanceREd;
   private JSlider postSymmetryDistanceSlider;
   private JWFNumberField postSymmetryRotationREd;
@@ -11250,6 +11367,113 @@ public class MainEditorFrame extends JFrame {
   private JSlider postSymmetryCentreXSlider;
   private JWFNumberField postSymmetryCentreYREd;
   private JSlider postSymmetryCentreYSlider;
+  private JPanel trailPanel;
+  private JPanel reliefPanel;
+  private JPanel contourPanel;
+  private JPanel conformalPanel;
+  private JComboBox conformalTypeCmb;
+  private JCheckBox conformalCutCBx;
+  private JCheckBox conformalEvenCBx;
+  private JButton resetConformalSettingsBtn;
+  private JWFNumberField conformalCentreXREd;
+  private JSlider conformalCentreXSlider;
+  private JWFNumberField conformalCentreYREd;
+  private JSlider conformalCentreYSlider;
+  private JWFNumberField conformalScaleREd;
+  private JSlider conformalScaleSlider;
+  private JWFNumberField conformalRotationREd;
+  private JSlider conformalRotationSlider;
+  private JWFNumberField conformalTwistREd;
+  private JSlider conformalTwistSlider;
+  private JWFNumberField conformalRatioREd;
+  private JSlider conformalRatioSlider;
+  private JWFNumberField conformalInnerRadiusREd;
+  private JSlider conformalInnerRadiusSlider;
+  private JWFNumberField conformalZoomREd;
+  private JSlider conformalZoomSlider;
+  private JWFNumberField conformalPoleXREd;
+  private JSlider conformalPoleXSlider;
+  private JWFNumberField conformalPoleYREd;
+  private JSlider conformalPoleYSlider;
+  private JComboBox contourModeCmb;
+  private JComboBox contourLineColorCmb;
+  private JCheckBox contourPaperCBx;
+  private JButton contourExportSVGBtn;
+  private JButton resetContourSettingsBtn;
+  private JWFNumberField contourLevelsREd;
+  private JSlider contourLevelsSlider;
+  private JWFNumberField contourSoftnessREd;
+  private JSlider contourSoftnessSlider;
+  private JWFNumberField contourThresholdREd;
+  private JSlider contourThresholdSlider;
+  private JWFNumberField contourLineWidthREd;
+  private JSlider contourLineWidthSlider;
+  private JCheckBox reliefEnabledCBx;
+  private JButton resetReliefSettingsBtn;
+  private JWFNumberField reliefDepthREd;
+  private JSlider reliefDepthSlider;
+  private JWFNumberField reliefSoftnessREd;
+  private JSlider reliefSoftnessSlider;
+  private JWFNumberField reliefAmbientREd;
+  private JSlider reliefAmbientSlider;
+  private JWFNumberField reliefAzimuthREd;
+  private JSlider reliefAzimuthSlider;
+  private JWFNumberField reliefElevationREd;
+  private JSlider reliefElevationSlider;
+  private JWFNumberField reliefSpecularREd;
+  private JSlider reliefSpecularSlider;
+  private JWFNumberField reliefShininessREd;
+  private JSlider reliefShininessSlider;
+  private JWFNumberField reliefTintREd;
+  private JSlider reliefTintSlider;
+  private JLabel trailParam1Lbl;
+  private JLabel trailParam2Lbl;
+  private JWFNumberField trailParam1REd;
+  private JSlider trailParam1Slider;
+  private JWFNumberField trailParam2REd;
+  private JSlider trailParam2Slider;
+  private JComboBox trailModeCmb;
+  private JCheckBox trailPointsCBx;
+  private JButton resetTrailSettingsBtn;
+  private JWFNumberField trailSamplesREd;
+  private JSlider trailSamplesSlider;
+  private JWFNumberField trailMaxLengthREd;
+  private JSlider trailMaxLengthSlider;
+  private JWFNumberField trailTailREd;
+  private JSlider trailTailSlider;
+  private JWFNumberField trailFadeREd;
+  private JSlider trailFadeSlider;
+  private JWFNumberField postSymmetryAspectREd;
+  private JComboBox postSymmetryHyperViewCmb;
+  private JWFNumberField postSymmetryPanREd;
+  private JSlider postSymmetryPanSlider;
+  private JWFNumberField postSymmetryPanAngleREd;
+  private JSlider postSymmetryPanAngleSlider;
+  private JWFNumberField postSymmetryTiltREd;
+  private JSlider postSymmetryTiltSlider;
+  private JComboBox postSymmetrySpaceGroupCmb;
+  private JWFNumberField postSymmetryLayersREd;
+  private JSlider postSymmetryLayersSlider;
+  private JWFNumberField postSymmetryCRatioREd;
+  private JSlider postSymmetryCRatioSlider;
+  private JWFNumberField postSymmetryPhasonREd;
+  private JSlider postSymmetryPhasonSlider;
+  private JWFNumberField postSymmetryPhasonAngleREd;
+  private JSlider postSymmetryPhasonAngleSlider;
+  private JWFNumberField postSymmetryHyperPREd;
+  private JSlider postSymmetryHyperPSlider;
+  private JWFNumberField postSymmetryHyperQREd;
+  private JSlider postSymmetryHyperQSlider;
+  private JCheckBox postSymmetryCutCBx;
+  private JWFNumberField postSymmetryCutAngleREd;
+  private JSlider postSymmetryCutAngleSlider;
+  private JWFNumberField postSymmetryCutOffsetREd;
+  private JSlider postSymmetryCutOffsetSlider;
+  private JWFNumberField postSymmetryGapREd;
+  private JSlider postSymmetryGapSlider;
+  private JSlider postSymmetryAspectSlider;
+  private JWFNumberField postSymmetryAngleREd;
+  private JSlider postSymmetryAngleSlider;
   private JPanel panel_78;
   private JPanel panel_81;
   private JLabel lblSymmetry;
@@ -15106,6 +15330,2469 @@ public class MainEditorFrame extends JFrame {
     return affineMoveVertAmountREd;
   }
 
+  private JPanel getReliefPanel() {
+    if (reliefPanel == null) {
+      reliefPanel = new JPanel();
+      reliefPanel.setLayout(null);
+
+      reliefEnabledCBx = new JCheckBox("Relief");
+      reliefEnabledCBx.setToolTipText("Light the flame's density as a height map: embossed, engraved, clay or metal look (not used with solid rendering)");
+      reliefEnabledCBx.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefEnabledCBx.setBounds(6, 8, 194, 18);
+      reliefEnabledCBx.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefEnabledCBx_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefEnabledCBx);
+
+      JLabel reliefDepthLbl = new JLabel();
+      reliefDepthLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefDepthREd_reset();
+          }
+        }
+      });
+
+      reliefDepthLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefDepthLbl.setName("reliefDepthLbl");
+      reliefDepthLbl.setText("Depth");
+      reliefDepthLbl.setToolTipText("Height of the relief: how steep the slopes look. Negative = engraved instead of embossed.");
+      reliefDepthLbl.setSize(new Dimension(94, 22));
+      reliefDepthLbl.setPreferredSize(new Dimension(94, 22));
+      reliefDepthLbl.setLocation(new Point(488, 2));
+      reliefDepthLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefDepthLbl.setBounds(6, 31, 94, 22);
+      reliefPanel.add(reliefDepthLbl);
+
+      reliefDepthREd = new JWFNumberField();
+      reliefDepthREd.setLinkedLabelControlName("reliefDepthLbl");
+      reliefDepthREd.setValueStep(0.5);
+      reliefDepthREd.setText("");
+      reliefDepthREd.setSize(new Dimension(100, 24));
+      reliefDepthREd.setPreferredSize(new Dimension(100, 24));
+      reliefDepthREd.setLocation(new Point(584, 2));
+      reliefDepthREd.setLinkedMotionControlName("reliefDepthSlider");
+      reliefDepthREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefDepthREd.setEditable(true);
+      reliefDepthREd.setBounds(102, 31, 100, 24);
+      reliefDepthREd.setMotionPropertyName("reliefDepth");
+      reliefDepthREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefDepthREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefDepthREd.isMouseAdjusting() || reliefDepthREd.getMouseChangeCount() == 0) {
+              if (!reliefDepthSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefDepthREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefDepthREd);
+
+      reliefDepthSlider = new JSlider();
+      reliefDepthSlider.setValue(0);
+      reliefDepthSlider.setSize(new Dimension(220, 19));
+      reliefDepthSlider.setPreferredSize(new Dimension(220, 19));
+      reliefDepthSlider.setName("reliefDepthSlider");
+      reliefDepthSlider.setMinimum(-150000);
+      reliefDepthSlider.setMaximum(150000);
+      reliefDepthSlider.setLocation(new Point(686, 2));
+      reliefDepthSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefDepthSlider.setBounds(204, 31, 220, 24);
+      reliefDepthSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefDepthSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefDepthSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefDepthSlider);
+
+      JLabel reliefSoftnessLbl = new JLabel();
+      reliefSoftnessLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefSoftnessREd_reset();
+          }
+        }
+      });
+
+      reliefSoftnessLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefSoftnessLbl.setName("reliefSoftnessLbl");
+      reliefSoftnessLbl.setText("Softness");
+      reliefSoftnessLbl.setToolTipText("Smoothing of the height map in pixels: higher = rounder, softer forms, less grain");
+      reliefSoftnessLbl.setSize(new Dimension(94, 22));
+      reliefSoftnessLbl.setPreferredSize(new Dimension(94, 22));
+      reliefSoftnessLbl.setLocation(new Point(488, 2));
+      reliefSoftnessLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefSoftnessLbl.setBounds(6, 56, 94, 22);
+      reliefPanel.add(reliefSoftnessLbl);
+
+      reliefSoftnessREd = new JWFNumberField();
+      reliefSoftnessREd.setLinkedLabelControlName("reliefSoftnessLbl");
+      reliefSoftnessREd.setValueStep(0.25);
+      reliefSoftnessREd.setText("");
+      reliefSoftnessREd.setSize(new Dimension(100, 24));
+      reliefSoftnessREd.setPreferredSize(new Dimension(100, 24));
+      reliefSoftnessREd.setLocation(new Point(584, 2));
+      reliefSoftnessREd.setLinkedMotionControlName("reliefSoftnessSlider");
+      reliefSoftnessREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefSoftnessREd.setEditable(true);
+      reliefSoftnessREd.setBounds(102, 56, 100, 24);
+      reliefSoftnessREd.setMotionPropertyName("reliefSoftness");
+      reliefSoftnessREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefSoftnessREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefSoftnessREd.isMouseAdjusting() || reliefSoftnessREd.getMouseChangeCount() == 0) {
+              if (!reliefSoftnessSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefSoftnessREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefSoftnessREd);
+
+      reliefSoftnessSlider = new JSlider();
+      reliefSoftnessSlider.setValue(0);
+      reliefSoftnessSlider.setSize(new Dimension(220, 19));
+      reliefSoftnessSlider.setPreferredSize(new Dimension(220, 19));
+      reliefSoftnessSlider.setName("reliefSoftnessSlider");
+      reliefSoftnessSlider.setMinimum(0);
+      reliefSoftnessSlider.setMaximum(50000);
+      reliefSoftnessSlider.setLocation(new Point(686, 2));
+      reliefSoftnessSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefSoftnessSlider.setBounds(204, 56, 220, 24);
+      reliefSoftnessSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefSoftnessSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefSoftnessSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefSoftnessSlider);
+
+      JLabel reliefAmbientLbl = new JLabel();
+      reliefAmbientLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefAmbientREd_reset();
+          }
+        }
+      });
+
+      reliefAmbientLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefAmbientLbl.setName("reliefAmbientLbl");
+      reliefAmbientLbl.setText("Ambient");
+      reliefAmbientLbl.setToolTipText("Light that reaches every slope, also those turned away (0..1)");
+      reliefAmbientLbl.setSize(new Dimension(94, 22));
+      reliefAmbientLbl.setPreferredSize(new Dimension(94, 22));
+      reliefAmbientLbl.setLocation(new Point(488, 2));
+      reliefAmbientLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefAmbientLbl.setBounds(6, 81, 94, 22);
+      reliefPanel.add(reliefAmbientLbl);
+
+      reliefAmbientREd = new JWFNumberField();
+      reliefAmbientREd.setLinkedLabelControlName("reliefAmbientLbl");
+      reliefAmbientREd.setValueStep(0.05);
+      reliefAmbientREd.setText("");
+      reliefAmbientREd.setSize(new Dimension(100, 24));
+      reliefAmbientREd.setPreferredSize(new Dimension(100, 24));
+      reliefAmbientREd.setLocation(new Point(584, 2));
+      reliefAmbientREd.setLinkedMotionControlName("reliefAmbientSlider");
+      reliefAmbientREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefAmbientREd.setEditable(true);
+      reliefAmbientREd.setBounds(102, 81, 100, 24);
+      reliefAmbientREd.setMotionPropertyName("reliefAmbient");
+      reliefAmbientREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefAmbientREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefAmbientREd.isMouseAdjusting() || reliefAmbientREd.getMouseChangeCount() == 0) {
+              if (!reliefAmbientSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefAmbientREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefAmbientREd);
+
+      reliefAmbientSlider = new JSlider();
+      reliefAmbientSlider.setValue(0);
+      reliefAmbientSlider.setSize(new Dimension(220, 19));
+      reliefAmbientSlider.setPreferredSize(new Dimension(220, 19));
+      reliefAmbientSlider.setName("reliefAmbientSlider");
+      reliefAmbientSlider.setMinimum(0);
+      reliefAmbientSlider.setMaximum(100);
+      reliefAmbientSlider.setLocation(new Point(686, 2));
+      reliefAmbientSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefAmbientSlider.setBounds(204, 81, 220, 24);
+      reliefAmbientSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefAmbientSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefAmbientSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefAmbientSlider);
+
+      JLabel reliefAzimuthLbl = new JLabel();
+      reliefAzimuthLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefAzimuthREd_reset();
+          }
+        }
+      });
+
+      reliefAzimuthLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefAzimuthLbl.setName("reliefAzimuthLbl");
+      reliefAzimuthLbl.setText("Light direction");
+      reliefAzimuthLbl.setToolTipText("Direction the light comes from, in degrees counter-clockwise from the right (135 = top left)");
+      reliefAzimuthLbl.setSize(new Dimension(94, 22));
+      reliefAzimuthLbl.setPreferredSize(new Dimension(94, 22));
+      reliefAzimuthLbl.setLocation(new Point(488, 2));
+      reliefAzimuthLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefAzimuthLbl.setBounds(436, 6, 94, 22);
+      reliefPanel.add(reliefAzimuthLbl);
+
+      reliefAzimuthREd = new JWFNumberField();
+      reliefAzimuthREd.setLinkedLabelControlName("reliefAzimuthLbl");
+      reliefAzimuthREd.setValueStep(5.0);
+      reliefAzimuthREd.setText("");
+      reliefAzimuthREd.setSize(new Dimension(100, 24));
+      reliefAzimuthREd.setPreferredSize(new Dimension(100, 24));
+      reliefAzimuthREd.setLocation(new Point(584, 2));
+      reliefAzimuthREd.setLinkedMotionControlName("reliefAzimuthSlider");
+      reliefAzimuthREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefAzimuthREd.setEditable(true);
+      reliefAzimuthREd.setBounds(532, 6, 100, 24);
+      reliefAzimuthREd.setMotionPropertyName("reliefAzimuth");
+      reliefAzimuthREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefAzimuthREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefAzimuthREd.isMouseAdjusting() || reliefAzimuthREd.getMouseChangeCount() == 0) {
+              if (!reliefAzimuthSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefAzimuthREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefAzimuthREd);
+
+      reliefAzimuthSlider = new JSlider();
+      reliefAzimuthSlider.setValue(0);
+      reliefAzimuthSlider.setSize(new Dimension(220, 19));
+      reliefAzimuthSlider.setPreferredSize(new Dimension(220, 19));
+      reliefAzimuthSlider.setName("reliefAzimuthSlider");
+      reliefAzimuthSlider.setMinimum(0);
+      reliefAzimuthSlider.setMaximum(360);
+      reliefAzimuthSlider.setLocation(new Point(686, 2));
+      reliefAzimuthSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefAzimuthSlider.setBounds(634, 6, 220, 24);
+      reliefAzimuthSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefAzimuthSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefAzimuthSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefAzimuthSlider);
+
+      JLabel reliefElevationLbl = new JLabel();
+      reliefElevationLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefElevationREd_reset();
+          }
+        }
+      });
+
+      reliefElevationLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefElevationLbl.setName("reliefElevationLbl");
+      reliefElevationLbl.setText("Light height");
+      reliefElevationLbl.setToolTipText("Height of the light above the image in degrees: low = long, dramatic shading, 90 = from the front");
+      reliefElevationLbl.setSize(new Dimension(94, 22));
+      reliefElevationLbl.setPreferredSize(new Dimension(94, 22));
+      reliefElevationLbl.setLocation(new Point(488, 2));
+      reliefElevationLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefElevationLbl.setBounds(436, 31, 94, 22);
+      reliefPanel.add(reliefElevationLbl);
+
+      reliefElevationREd = new JWFNumberField();
+      reliefElevationREd.setLinkedLabelControlName("reliefElevationLbl");
+      reliefElevationREd.setValueStep(5.0);
+      reliefElevationREd.setText("");
+      reliefElevationREd.setSize(new Dimension(100, 24));
+      reliefElevationREd.setPreferredSize(new Dimension(100, 24));
+      reliefElevationREd.setLocation(new Point(584, 2));
+      reliefElevationREd.setLinkedMotionControlName("reliefElevationSlider");
+      reliefElevationREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefElevationREd.setEditable(true);
+      reliefElevationREd.setBounds(532, 31, 100, 24);
+      reliefElevationREd.setMotionPropertyName("reliefElevation");
+      reliefElevationREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefElevationREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefElevationREd.isMouseAdjusting() || reliefElevationREd.getMouseChangeCount() == 0) {
+              if (!reliefElevationSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefElevationREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefElevationREd);
+
+      reliefElevationSlider = new JSlider();
+      reliefElevationSlider.setValue(1);
+      reliefElevationSlider.setSize(new Dimension(220, 19));
+      reliefElevationSlider.setPreferredSize(new Dimension(220, 19));
+      reliefElevationSlider.setName("reliefElevationSlider");
+      reliefElevationSlider.setMinimum(1);
+      reliefElevationSlider.setMaximum(90);
+      reliefElevationSlider.setLocation(new Point(686, 2));
+      reliefElevationSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefElevationSlider.setBounds(634, 31, 220, 24);
+      reliefElevationSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefElevationSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefElevationSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefElevationSlider);
+
+      JLabel reliefSpecularLbl = new JLabel();
+      reliefSpecularLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefSpecularREd_reset();
+          }
+        }
+      });
+
+      reliefSpecularLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefSpecularLbl.setName("reliefSpecularLbl");
+      reliefSpecularLbl.setText("Highlights");
+      reliefSpecularLbl.setToolTipText("Strength of the shiny highlights");
+      reliefSpecularLbl.setSize(new Dimension(94, 22));
+      reliefSpecularLbl.setPreferredSize(new Dimension(94, 22));
+      reliefSpecularLbl.setLocation(new Point(488, 2));
+      reliefSpecularLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefSpecularLbl.setBounds(436, 56, 94, 22);
+      reliefPanel.add(reliefSpecularLbl);
+
+      reliefSpecularREd = new JWFNumberField();
+      reliefSpecularREd.setLinkedLabelControlName("reliefSpecularLbl");
+      reliefSpecularREd.setValueStep(0.05);
+      reliefSpecularREd.setText("");
+      reliefSpecularREd.setSize(new Dimension(100, 24));
+      reliefSpecularREd.setPreferredSize(new Dimension(100, 24));
+      reliefSpecularREd.setLocation(new Point(584, 2));
+      reliefSpecularREd.setLinkedMotionControlName("reliefSpecularSlider");
+      reliefSpecularREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefSpecularREd.setEditable(true);
+      reliefSpecularREd.setBounds(532, 56, 100, 24);
+      reliefSpecularREd.setMotionPropertyName("reliefSpecular");
+      reliefSpecularREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefSpecularREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefSpecularREd.isMouseAdjusting() || reliefSpecularREd.getMouseChangeCount() == 0) {
+              if (!reliefSpecularSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefSpecularREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefSpecularREd);
+
+      reliefSpecularSlider = new JSlider();
+      reliefSpecularSlider.setValue(0);
+      reliefSpecularSlider.setSize(new Dimension(220, 19));
+      reliefSpecularSlider.setPreferredSize(new Dimension(220, 19));
+      reliefSpecularSlider.setName("reliefSpecularSlider");
+      reliefSpecularSlider.setMinimum(0);
+      reliefSpecularSlider.setMaximum(200);
+      reliefSpecularSlider.setLocation(new Point(686, 2));
+      reliefSpecularSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefSpecularSlider.setBounds(634, 56, 220, 24);
+      reliefSpecularSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefSpecularSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefSpecularSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefSpecularSlider);
+
+      JLabel reliefShininessLbl = new JLabel();
+      reliefShininessLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefShininessREd_reset();
+          }
+        }
+      });
+
+      reliefShininessLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefShininessLbl.setName("reliefShininessLbl");
+      reliefShininessLbl.setText("Shininess");
+      reliefShininessLbl.setToolTipText("Size of the highlights: higher = smaller and sharper (metal), lower = broad (satin)");
+      reliefShininessLbl.setSize(new Dimension(94, 22));
+      reliefShininessLbl.setPreferredSize(new Dimension(94, 22));
+      reliefShininessLbl.setLocation(new Point(488, 2));
+      reliefShininessLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefShininessLbl.setBounds(436, 81, 94, 22);
+      reliefPanel.add(reliefShininessLbl);
+
+      reliefShininessREd = new JWFNumberField();
+      reliefShininessREd.setLinkedLabelControlName("reliefShininessLbl");
+      reliefShininessREd.setValueStep(5.0);
+      reliefShininessREd.setText("");
+      reliefShininessREd.setSize(new Dimension(100, 24));
+      reliefShininessREd.setPreferredSize(new Dimension(100, 24));
+      reliefShininessREd.setLocation(new Point(584, 2));
+      reliefShininessREd.setLinkedMotionControlName("reliefShininessSlider");
+      reliefShininessREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefShininessREd.setEditable(true);
+      reliefShininessREd.setBounds(532, 81, 100, 24);
+      reliefShininessREd.setMotionPropertyName("reliefShininess");
+      reliefShininessREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefShininessREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefShininessREd.isMouseAdjusting() || reliefShininessREd.getMouseChangeCount() == 0) {
+              if (!reliefShininessSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefShininessREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefShininessREd);
+
+      reliefShininessSlider = new JSlider();
+      reliefShininessSlider.setValue(1);
+      reliefShininessSlider.setSize(new Dimension(220, 19));
+      reliefShininessSlider.setPreferredSize(new Dimension(220, 19));
+      reliefShininessSlider.setName("reliefShininessSlider");
+      reliefShininessSlider.setMinimum(1);
+      reliefShininessSlider.setMaximum(200);
+      reliefShininessSlider.setLocation(new Point(686, 2));
+      reliefShininessSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefShininessSlider.setBounds(634, 81, 220, 24);
+      reliefShininessSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefShininessSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefShininessSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefShininessSlider);
+
+      JLabel reliefTintLbl = new JLabel();
+      reliefTintLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().reliefTintREd_reset();
+          }
+        }
+      });
+
+      reliefTintLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      reliefTintLbl.setName("reliefTintLbl");
+      reliefTintLbl.setText("Tint");
+      reliefTintLbl.setToolTipText("0 = flame colours, 1 = neutral grey (clay, stone, metal)");
+      reliefTintLbl.setSize(new Dimension(94, 22));
+      reliefTintLbl.setPreferredSize(new Dimension(94, 22));
+      reliefTintLbl.setLocation(new Point(488, 2));
+      reliefTintLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefTintLbl.setBounds(436, 106, 94, 22);
+      reliefPanel.add(reliefTintLbl);
+
+      reliefTintREd = new JWFNumberField();
+      reliefTintREd.setLinkedLabelControlName("reliefTintLbl");
+      reliefTintREd.setValueStep(0.05);
+      reliefTintREd.setText("");
+      reliefTintREd.setSize(new Dimension(100, 24));
+      reliefTintREd.setPreferredSize(new Dimension(100, 24));
+      reliefTintREd.setLocation(new Point(584, 2));
+      reliefTintREd.setLinkedMotionControlName("reliefTintSlider");
+      reliefTintREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      reliefTintREd.setEditable(true);
+      reliefTintREd.setBounds(532, 106, 100, 24);
+      reliefTintREd.setMotionPropertyName("reliefTint");
+      reliefTintREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      reliefTintREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!reliefTintREd.isMouseAdjusting() || reliefTintREd.getMouseChangeCount() == 0) {
+              if (!reliefTintSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().reliefTintREd_changed();
+          }
+        }
+      });
+      reliefPanel.add(reliefTintREd);
+
+      reliefTintSlider = new JSlider();
+      reliefTintSlider.setValue(0);
+      reliefTintSlider.setSize(new Dimension(220, 19));
+      reliefTintSlider.setPreferredSize(new Dimension(220, 19));
+      reliefTintSlider.setName("reliefTintSlider");
+      reliefTintSlider.setMinimum(0);
+      reliefTintSlider.setMaximum(100);
+      reliefTintSlider.setLocation(new Point(686, 2));
+      reliefTintSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      reliefTintSlider.setBounds(634, 106, 220, 24);
+      reliefTintSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      reliefTintSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().reliefTintSlider_changed(e);
+          }
+        }
+      });
+      reliefPanel.add(reliefTintSlider);
+
+      resetReliefSettingsBtn = new JButton();
+      resetReliefSettingsBtn.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.resetReliefSettings();
+        }
+      });
+      resetReliefSettingsBtn.setToolTipText("Reset the relief options to the defaults (relief off)");
+      resetReliefSettingsBtn.setText("Reset");
+      resetReliefSettingsBtn.setIconTextGap(2);
+      resetReliefSettingsBtn.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      resetReliefSettingsBtn.setBounds(102, 106, 100, 24);
+      resetReliefSettingsBtn.setIcon(new ImageIcon(getClass().getResource("/org/jwildfire/swing/icons/new/edit-undo-6.png")));
+      reliefPanel.add(resetReliefSettingsBtn);
+    }
+    return reliefPanel;
+  }
+
+  private JPanel getConformalPanel() {
+    if (conformalPanel == null) {
+      conformalPanel = new JPanel();
+      conformalPanel.setLayout(null);
+
+      JLabel conformalTypeLbl = new JLabel();
+      conformalTypeLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalTypeCmb_reset();
+          }
+        }
+      });
+      conformalTypeLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalTypeLbl.setText("Conformal map");
+      conformalTypeLbl.setToolTipText("A conformal (angle-keeping) map applied to the whole picture, after the post symmetry: DROSTE = Escher's Print Gallery spiral / Droste effect, LOG = log z (rings to lines), EXP = exp z (lines to rings), MOBIUS = a Moebius map, INVERSION = inversion in a circle");
+      conformalTypeLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalTypeLbl.setBounds(6, 6, 94, 22);
+      conformalPanel.add(conformalTypeLbl);
+
+      conformalTypeCmb = new JComboBox();
+      conformalTypeCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalTypeCmb.setBounds(102, 6, 100, 24);
+      for (ConformalMapType value : ConformalMapType.values()) {
+        conformalTypeCmb.addItem(value);
+      }
+      conformalTypeCmb.addItemListener(new ItemListener() {
+        public void itemStateChanged(ItemEvent e) {
+          if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
+            tinaController.getFlameControls().conformalTypeCmb_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalTypeCmb);
+
+      conformalCutCBx = new JCheckBox("Cut (Droste source annulus only)");
+      conformalCutCBx.setToolTipText("Droste: use only the part of the flame in the annulus Inner radius .. Inner radius x Ratio, so the copies fit together without overlapping (a true Droste picture). Off: the whole flame is repeated at every scale and the copies overlap");
+      conformalCutCBx.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalCutCBx.setBounds(866, 58, 300, 18);
+      conformalCutCBx.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalCutCBx_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalCutCBx);
+
+      conformalEvenCBx = new JCheckBox("Even brightness");
+      conformalEvenCBx.setToolTipText("Plot each copy with the probability of its stretch so the mapped picture keeps the flame's own brightness everywhere, like transforming an image (Droste: cheap; log, exp, Moebius, inversion: slow, most points are thrown away). Off: the brightness follows the stretch of the map, the usual flame look");
+      conformalEvenCBx.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalEvenCBx.setBounds(866, 81, 300, 18);
+      conformalEvenCBx.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalEvenCBx_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalEvenCBx);
+
+      JLabel conformalCentreXLbl = new JLabel();
+      conformalCentreXLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalCentreXREd_reset();
+          }
+        }
+      });
+
+      conformalCentreXLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalCentreXLbl.setName("conformalCentreXLbl");
+      conformalCentreXLbl.setText("Centre X");
+      conformalCentreXLbl.setToolTipText("Centre of the map (the Droste spiral, the pole of log, the circle of inversion), in flame coordinates");
+      conformalCentreXLbl.setSize(new Dimension(94, 22));
+      conformalCentreXLbl.setPreferredSize(new Dimension(94, 22));
+      conformalCentreXLbl.setLocation(new Point(488, 2));
+      conformalCentreXLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalCentreXLbl.setBounds(6, 31, 94, 22);
+      conformalPanel.add(conformalCentreXLbl);
+
+      conformalCentreXREd = new JWFNumberField();
+      conformalCentreXREd.setLinkedLabelControlName("conformalCentreXLbl");
+      conformalCentreXREd.setValueStep(0.05);
+      conformalCentreXREd.setText("");
+      conformalCentreXREd.setSize(new Dimension(100, 24));
+      conformalCentreXREd.setPreferredSize(new Dimension(100, 24));
+      conformalCentreXREd.setLocation(new Point(584, 2));
+      conformalCentreXREd.setLinkedMotionControlName("conformalCentreXSlider");
+      conformalCentreXREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalCentreXREd.setEditable(true);
+      conformalCentreXREd.setBounds(102, 31, 100, 24);
+      conformalCentreXREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalCentreXREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalCentreXREd.isMouseAdjusting() || conformalCentreXREd.getMouseChangeCount() == 0) {
+              if (!conformalCentreXSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalCentreXREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalCentreXREd);
+
+      conformalCentreXSlider = new JSlider();
+      conformalCentreXSlider.setValue(0);
+      conformalCentreXSlider.setSize(new Dimension(220, 19));
+      conformalCentreXSlider.setPreferredSize(new Dimension(220, 19));
+      conformalCentreXSlider.setName("conformalCentreXSlider");
+      conformalCentreXSlider.setMinimum(-500);
+      conformalCentreXSlider.setMaximum(500);
+      conformalCentreXSlider.setLocation(new Point(686, 2));
+      conformalCentreXSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalCentreXSlider.setBounds(204, 31, 220, 24);
+      conformalCentreXSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalCentreXSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalCentreXSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalCentreXSlider);
+
+      JLabel conformalCentreYLbl = new JLabel();
+      conformalCentreYLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalCentreYREd_reset();
+          }
+        }
+      });
+
+      conformalCentreYLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalCentreYLbl.setName("conformalCentreYLbl");
+      conformalCentreYLbl.setText("Centre Y");
+      conformalCentreYLbl.setToolTipText("Centre of the map, in flame coordinates");
+      conformalCentreYLbl.setSize(new Dimension(94, 22));
+      conformalCentreYLbl.setPreferredSize(new Dimension(94, 22));
+      conformalCentreYLbl.setLocation(new Point(488, 2));
+      conformalCentreYLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalCentreYLbl.setBounds(6, 56, 94, 22);
+      conformalPanel.add(conformalCentreYLbl);
+
+      conformalCentreYREd = new JWFNumberField();
+      conformalCentreYREd.setLinkedLabelControlName("conformalCentreYLbl");
+      conformalCentreYREd.setValueStep(0.05);
+      conformalCentreYREd.setText("");
+      conformalCentreYREd.setSize(new Dimension(100, 24));
+      conformalCentreYREd.setPreferredSize(new Dimension(100, 24));
+      conformalCentreYREd.setLocation(new Point(584, 2));
+      conformalCentreYREd.setLinkedMotionControlName("conformalCentreYSlider");
+      conformalCentreYREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalCentreYREd.setEditable(true);
+      conformalCentreYREd.setBounds(102, 56, 100, 24);
+      conformalCentreYREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalCentreYREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalCentreYREd.isMouseAdjusting() || conformalCentreYREd.getMouseChangeCount() == 0) {
+              if (!conformalCentreYSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalCentreYREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalCentreYREd);
+
+      conformalCentreYSlider = new JSlider();
+      conformalCentreYSlider.setValue(0);
+      conformalCentreYSlider.setSize(new Dimension(220, 19));
+      conformalCentreYSlider.setPreferredSize(new Dimension(220, 19));
+      conformalCentreYSlider.setName("conformalCentreYSlider");
+      conformalCentreYSlider.setMinimum(-500);
+      conformalCentreYSlider.setMaximum(500);
+      conformalCentreYSlider.setLocation(new Point(686, 2));
+      conformalCentreYSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalCentreYSlider.setBounds(204, 56, 220, 24);
+      conformalCentreYSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalCentreYSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalCentreYSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalCentreYSlider);
+
+      JLabel conformalScaleLbl = new JLabel();
+      conformalScaleLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalScaleREd_reset();
+          }
+        }
+      });
+
+      conformalScaleLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalScaleLbl.setName("conformalScaleLbl");
+      conformalScaleLbl.setText("Scale");
+      conformalScaleLbl.setToolTipText("Unit of the map: z = (p - centre) / Scale before the map, Scale x f(z) after it (log, exp: the size of the 2 pi period; inversion: the radius of the circle that stays fixed)");
+      conformalScaleLbl.setSize(new Dimension(94, 22));
+      conformalScaleLbl.setPreferredSize(new Dimension(94, 22));
+      conformalScaleLbl.setLocation(new Point(488, 2));
+      conformalScaleLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalScaleLbl.setBounds(6, 81, 94, 22);
+      conformalPanel.add(conformalScaleLbl);
+
+      conformalScaleREd = new JWFNumberField();
+      conformalScaleREd.setLinkedLabelControlName("conformalScaleLbl");
+      conformalScaleREd.setValueStep(0.05);
+      conformalScaleREd.setText("");
+      conformalScaleREd.setSize(new Dimension(100, 24));
+      conformalScaleREd.setPreferredSize(new Dimension(100, 24));
+      conformalScaleREd.setLocation(new Point(584, 2));
+      conformalScaleREd.setLinkedMotionControlName("conformalScaleSlider");
+      conformalScaleREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalScaleREd.setEditable(true);
+      conformalScaleREd.setBounds(102, 81, 100, 24);
+      conformalScaleREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalScaleREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalScaleREd.isMouseAdjusting() || conformalScaleREd.getMouseChangeCount() == 0) {
+              if (!conformalScaleSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalScaleREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalScaleREd);
+
+      conformalScaleSlider = new JSlider();
+      conformalScaleSlider.setValue(100);
+      conformalScaleSlider.setSize(new Dimension(220, 19));
+      conformalScaleSlider.setPreferredSize(new Dimension(220, 19));
+      conformalScaleSlider.setName("conformalScaleSlider");
+      conformalScaleSlider.setMinimum(1);
+      conformalScaleSlider.setMaximum(1000);
+      conformalScaleSlider.setLocation(new Point(686, 2));
+      conformalScaleSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalScaleSlider.setBounds(204, 81, 220, 24);
+      conformalScaleSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalScaleSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalScaleSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalScaleSlider);
+
+      JLabel conformalRotationLbl = new JLabel();
+      conformalRotationLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalRotationREd_reset();
+          }
+        }
+      });
+
+      conformalRotationLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalRotationLbl.setName("conformalRotationLbl");
+      conformalRotationLbl.setText("Rotation");
+      conformalRotationLbl.setToolTipText("Turns the mapped picture around the centre (degrees)");
+      conformalRotationLbl.setSize(new Dimension(94, 22));
+      conformalRotationLbl.setPreferredSize(new Dimension(94, 22));
+      conformalRotationLbl.setLocation(new Point(488, 2));
+      conformalRotationLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalRotationLbl.setBounds(6, 106, 94, 22);
+      conformalPanel.add(conformalRotationLbl);
+
+      conformalRotationREd = new JWFNumberField();
+      conformalRotationREd.setLinkedLabelControlName("conformalRotationLbl");
+      conformalRotationREd.setValueStep(1.0);
+      conformalRotationREd.setText("");
+      conformalRotationREd.setSize(new Dimension(100, 24));
+      conformalRotationREd.setPreferredSize(new Dimension(100, 24));
+      conformalRotationREd.setLocation(new Point(584, 2));
+      conformalRotationREd.setLinkedMotionControlName("conformalRotationSlider");
+      conformalRotationREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalRotationREd.setEditable(true);
+      conformalRotationREd.setBounds(102, 106, 100, 24);
+      conformalRotationREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalRotationREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalRotationREd.isMouseAdjusting() || conformalRotationREd.getMouseChangeCount() == 0) {
+              if (!conformalRotationSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalRotationREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalRotationREd);
+
+      conformalRotationSlider = new JSlider();
+      conformalRotationSlider.setValue(0);
+      conformalRotationSlider.setSize(new Dimension(220, 19));
+      conformalRotationSlider.setPreferredSize(new Dimension(220, 19));
+      conformalRotationSlider.setName("conformalRotationSlider");
+      conformalRotationSlider.setMinimum(-180);
+      conformalRotationSlider.setMaximum(180);
+      conformalRotationSlider.setLocation(new Point(686, 2));
+      conformalRotationSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalRotationSlider.setBounds(204, 106, 220, 24);
+      conformalRotationSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalRotationSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalRotationSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalRotationSlider);
+
+      JLabel conformalTwistLbl = new JLabel();
+      conformalTwistLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalTwistREd_reset();
+          }
+        }
+      });
+
+      conformalTwistLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalTwistLbl.setName("conformalTwistLbl");
+      conformalTwistLbl.setText("Twist");
+      conformalTwistLbl.setToolTipText("Droste: steps of Ratio inwards per turn around the centre. 0 = the plain Droste effect (nested copies), 1 = Escher's Print Gallery spiral, -1 = the other way, 2 = a two-armed spiral");
+      conformalTwistLbl.setSize(new Dimension(94, 22));
+      conformalTwistLbl.setPreferredSize(new Dimension(94, 22));
+      conformalTwistLbl.setLocation(new Point(488, 2));
+      conformalTwistLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalTwistLbl.setBounds(436, 6, 94, 22);
+      conformalPanel.add(conformalTwistLbl);
+
+      conformalTwistREd = new JWFNumberField();
+      conformalTwistREd.setLinkedLabelControlName("conformalTwistLbl");
+      conformalTwistREd.setValueStep(1.0);
+      conformalTwistREd.setText("");
+      conformalTwistREd.setSize(new Dimension(100, 24));
+      conformalTwistREd.setPreferredSize(new Dimension(100, 24));
+      conformalTwistREd.setLocation(new Point(584, 2));
+      conformalTwistREd.setLinkedMotionControlName("conformalTwistSlider");
+      conformalTwistREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalTwistREd.setEditable(true);
+      conformalTwistREd.setBounds(532, 6, 100, 24);
+      conformalTwistREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalTwistREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalTwistREd.isMouseAdjusting() || conformalTwistREd.getMouseChangeCount() == 0) {
+              if (!conformalTwistSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalTwistREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalTwistREd);
+
+      conformalTwistSlider = new JSlider();
+      conformalTwistSlider.setValue(1);
+      conformalTwistSlider.setSize(new Dimension(220, 19));
+      conformalTwistSlider.setPreferredSize(new Dimension(220, 19));
+      conformalTwistSlider.setName("conformalTwistSlider");
+      conformalTwistSlider.setMinimum(-6);
+      conformalTwistSlider.setMaximum(6);
+      conformalTwistSlider.setLocation(new Point(686, 2));
+      conformalTwistSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalTwistSlider.setBounds(634, 6, 220, 24);
+      conformalTwistSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalTwistSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalTwistSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalTwistSlider);
+
+      JLabel conformalRatioLbl = new JLabel();
+      conformalRatioLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalRatioREd_reset();
+          }
+        }
+      });
+
+      conformalRatioLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalRatioLbl.setName("conformalRatioLbl");
+      conformalRatioLbl.setText("Ratio");
+      conformalRatioLbl.setToolTipText("Droste: scale factor between one copy and the next (the outer radius of the source annulus is Inner radius x Ratio)");
+      conformalRatioLbl.setSize(new Dimension(94, 22));
+      conformalRatioLbl.setPreferredSize(new Dimension(94, 22));
+      conformalRatioLbl.setLocation(new Point(488, 2));
+      conformalRatioLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalRatioLbl.setBounds(436, 31, 94, 22);
+      conformalPanel.add(conformalRatioLbl);
+
+      conformalRatioREd = new JWFNumberField();
+      conformalRatioREd.setLinkedLabelControlName("conformalRatioLbl");
+      conformalRatioREd.setValueStep(0.25);
+      conformalRatioREd.setText("");
+      conformalRatioREd.setSize(new Dimension(100, 24));
+      conformalRatioREd.setPreferredSize(new Dimension(100, 24));
+      conformalRatioREd.setLocation(new Point(584, 2));
+      conformalRatioREd.setLinkedMotionControlName("conformalRatioSlider");
+      conformalRatioREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalRatioREd.setEditable(true);
+      conformalRatioREd.setBounds(532, 31, 100, 24);
+      conformalRatioREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalRatioREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalRatioREd.isMouseAdjusting() || conformalRatioREd.getMouseChangeCount() == 0) {
+              if (!conformalRatioSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalRatioREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalRatioREd);
+
+      conformalRatioSlider = new JSlider();
+      conformalRatioSlider.setValue(400);
+      conformalRatioSlider.setSize(new Dimension(220, 19));
+      conformalRatioSlider.setPreferredSize(new Dimension(220, 19));
+      conformalRatioSlider.setName("conformalRatioSlider");
+      conformalRatioSlider.setMinimum(110);
+      conformalRatioSlider.setMaximum(2000);
+      conformalRatioSlider.setLocation(new Point(686, 2));
+      conformalRatioSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalRatioSlider.setBounds(634, 31, 220, 24);
+      conformalRatioSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalRatioSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalRatioSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalRatioSlider);
+
+      JLabel conformalInnerRadiusLbl = new JLabel();
+      conformalInnerRadiusLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalInnerRadiusREd_reset();
+          }
+        }
+      });
+
+      conformalInnerRadiusLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalInnerRadiusLbl.setName("conformalInnerRadiusLbl");
+      conformalInnerRadiusLbl.setText("Inner radius");
+      conformalInnerRadiusLbl.setToolTipText("Droste: inner radius of the source annulus, in flame coordinates around the centre. For a clean Droste picture the flame should fill the annulus Inner radius .. Inner radius x Ratio");
+      conformalInnerRadiusLbl.setSize(new Dimension(94, 22));
+      conformalInnerRadiusLbl.setPreferredSize(new Dimension(94, 22));
+      conformalInnerRadiusLbl.setLocation(new Point(488, 2));
+      conformalInnerRadiusLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalInnerRadiusLbl.setBounds(436, 56, 94, 22);
+      conformalPanel.add(conformalInnerRadiusLbl);
+
+      conformalInnerRadiusREd = new JWFNumberField();
+      conformalInnerRadiusREd.setLinkedLabelControlName("conformalInnerRadiusLbl");
+      conformalInnerRadiusREd.setValueStep(0.05);
+      conformalInnerRadiusREd.setText("");
+      conformalInnerRadiusREd.setSize(new Dimension(100, 24));
+      conformalInnerRadiusREd.setPreferredSize(new Dimension(100, 24));
+      conformalInnerRadiusREd.setLocation(new Point(584, 2));
+      conformalInnerRadiusREd.setLinkedMotionControlName("conformalInnerRadiusSlider");
+      conformalInnerRadiusREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalInnerRadiusREd.setEditable(true);
+      conformalInnerRadiusREd.setBounds(532, 56, 100, 24);
+      conformalInnerRadiusREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalInnerRadiusREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalInnerRadiusREd.isMouseAdjusting() || conformalInnerRadiusREd.getMouseChangeCount() == 0) {
+              if (!conformalInnerRadiusSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalInnerRadiusREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalInnerRadiusREd);
+
+      conformalInnerRadiusSlider = new JSlider();
+      conformalInnerRadiusSlider.setValue(50);
+      conformalInnerRadiusSlider.setSize(new Dimension(220, 19));
+      conformalInnerRadiusSlider.setPreferredSize(new Dimension(220, 19));
+      conformalInnerRadiusSlider.setName("conformalInnerRadiusSlider");
+      conformalInnerRadiusSlider.setMinimum(1);
+      conformalInnerRadiusSlider.setMaximum(500);
+      conformalInnerRadiusSlider.setLocation(new Point(686, 2));
+      conformalInnerRadiusSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalInnerRadiusSlider.setBounds(634, 56, 220, 24);
+      conformalInnerRadiusSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalInnerRadiusSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalInnerRadiusSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalInnerRadiusSlider);
+
+      JLabel conformalZoomLbl = new JLabel();
+      conformalZoomLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalZoomREd_reset();
+          }
+        }
+      });
+
+      conformalZoomLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalZoomLbl.setName("conformalZoomLbl");
+      conformalZoomLbl.setText("Zoom");
+      conformalZoomLbl.setToolTipText("Droste: zooms through the copies; 1 = one copy (Ratio) further in, so animating it from 0 to 1 gives a seamless endless zoom loop");
+      conformalZoomLbl.setSize(new Dimension(94, 22));
+      conformalZoomLbl.setPreferredSize(new Dimension(94, 22));
+      conformalZoomLbl.setLocation(new Point(488, 2));
+      conformalZoomLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalZoomLbl.setBounds(436, 81, 94, 22);
+      conformalPanel.add(conformalZoomLbl);
+
+      conformalZoomREd = new JWFNumberField();
+      conformalZoomREd.setLinkedLabelControlName("conformalZoomLbl");
+      conformalZoomREd.setValueStep(0.05);
+      conformalZoomREd.setText("");
+      conformalZoomREd.setSize(new Dimension(100, 24));
+      conformalZoomREd.setPreferredSize(new Dimension(100, 24));
+      conformalZoomREd.setLocation(new Point(584, 2));
+      conformalZoomREd.setLinkedMotionControlName("conformalZoomSlider");
+      conformalZoomREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalZoomREd.setEditable(true);
+      conformalZoomREd.setBounds(532, 81, 100, 24);
+      conformalZoomREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalZoomREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalZoomREd.isMouseAdjusting() || conformalZoomREd.getMouseChangeCount() == 0) {
+              if (!conformalZoomSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalZoomREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalZoomREd);
+
+      conformalZoomSlider = new JSlider();
+      conformalZoomSlider.setValue(0);
+      conformalZoomSlider.setSize(new Dimension(220, 19));
+      conformalZoomSlider.setPreferredSize(new Dimension(220, 19));
+      conformalZoomSlider.setName("conformalZoomSlider");
+      conformalZoomSlider.setMinimum(-200);
+      conformalZoomSlider.setMaximum(200);
+      conformalZoomSlider.setLocation(new Point(686, 2));
+      conformalZoomSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalZoomSlider.setBounds(634, 81, 220, 24);
+      conformalZoomSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalZoomSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalZoomSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalZoomSlider);
+
+      JLabel conformalPoleXLbl = new JLabel();
+      conformalPoleXLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalPoleXREd_reset();
+          }
+        }
+      });
+
+      conformalPoleXLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalPoleXLbl.setName("conformalPoleXLbl");
+      conformalPoleXLbl.setText("Pole X");
+      conformalPoleXLbl.setToolTipText("Moebius: the point (relative to the centre, in flame coordinates) that is sent to infinity; circles through it become lines");
+      conformalPoleXLbl.setSize(new Dimension(94, 22));
+      conformalPoleXLbl.setPreferredSize(new Dimension(94, 22));
+      conformalPoleXLbl.setLocation(new Point(488, 2));
+      conformalPoleXLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalPoleXLbl.setBounds(866, 6, 94, 22);
+      conformalPanel.add(conformalPoleXLbl);
+
+      conformalPoleXREd = new JWFNumberField();
+      conformalPoleXREd.setLinkedLabelControlName("conformalPoleXLbl");
+      conformalPoleXREd.setValueStep(0.1);
+      conformalPoleXREd.setText("");
+      conformalPoleXREd.setSize(new Dimension(100, 24));
+      conformalPoleXREd.setPreferredSize(new Dimension(100, 24));
+      conformalPoleXREd.setLocation(new Point(584, 2));
+      conformalPoleXREd.setLinkedMotionControlName("conformalPoleXSlider");
+      conformalPoleXREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalPoleXREd.setEditable(true);
+      conformalPoleXREd.setBounds(962, 6, 100, 24);
+      conformalPoleXREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalPoleXREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalPoleXREd.isMouseAdjusting() || conformalPoleXREd.getMouseChangeCount() == 0) {
+              if (!conformalPoleXSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalPoleXREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalPoleXREd);
+
+      conformalPoleXSlider = new JSlider();
+      conformalPoleXSlider.setValue(200);
+      conformalPoleXSlider.setSize(new Dimension(220, 19));
+      conformalPoleXSlider.setPreferredSize(new Dimension(220, 19));
+      conformalPoleXSlider.setName("conformalPoleXSlider");
+      conformalPoleXSlider.setMinimum(-500);
+      conformalPoleXSlider.setMaximum(500);
+      conformalPoleXSlider.setLocation(new Point(686, 2));
+      conformalPoleXSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalPoleXSlider.setBounds(1064, 6, 220, 24);
+      conformalPoleXSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalPoleXSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalPoleXSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalPoleXSlider);
+
+      JLabel conformalPoleYLbl = new JLabel();
+      conformalPoleYLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().conformalPoleYREd_reset();
+          }
+        }
+      });
+
+      conformalPoleYLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      conformalPoleYLbl.setName("conformalPoleYLbl");
+      conformalPoleYLbl.setText("Pole Y");
+      conformalPoleYLbl.setToolTipText("Moebius: the point that is sent to infinity, y coordinate");
+      conformalPoleYLbl.setSize(new Dimension(94, 22));
+      conformalPoleYLbl.setPreferredSize(new Dimension(94, 22));
+      conformalPoleYLbl.setLocation(new Point(488, 2));
+      conformalPoleYLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalPoleYLbl.setBounds(866, 31, 94, 22);
+      conformalPanel.add(conformalPoleYLbl);
+
+      conformalPoleYREd = new JWFNumberField();
+      conformalPoleYREd.setLinkedLabelControlName("conformalPoleYLbl");
+      conformalPoleYREd.setValueStep(0.1);
+      conformalPoleYREd.setText("");
+      conformalPoleYREd.setSize(new Dimension(100, 24));
+      conformalPoleYREd.setPreferredSize(new Dimension(100, 24));
+      conformalPoleYREd.setLocation(new Point(584, 2));
+      conformalPoleYREd.setLinkedMotionControlName("conformalPoleYSlider");
+      conformalPoleYREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      conformalPoleYREd.setEditable(true);
+      conformalPoleYREd.setBounds(962, 31, 100, 24);
+      conformalPoleYREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      conformalPoleYREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!conformalPoleYREd.isMouseAdjusting() || conformalPoleYREd.getMouseChangeCount() == 0) {
+              if (!conformalPoleYSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().conformalPoleYREd_changed();
+          }
+        }
+      });
+      conformalPanel.add(conformalPoleYREd);
+
+      conformalPoleYSlider = new JSlider();
+      conformalPoleYSlider.setValue(0);
+      conformalPoleYSlider.setSize(new Dimension(220, 19));
+      conformalPoleYSlider.setPreferredSize(new Dimension(220, 19));
+      conformalPoleYSlider.setName("conformalPoleYSlider");
+      conformalPoleYSlider.setMinimum(-500);
+      conformalPoleYSlider.setMaximum(500);
+      conformalPoleYSlider.setLocation(new Point(686, 2));
+      conformalPoleYSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      conformalPoleYSlider.setBounds(1064, 31, 220, 24);
+      conformalPoleYSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      conformalPoleYSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().conformalPoleYSlider_changed(e);
+          }
+        }
+      });
+      conformalPanel.add(conformalPoleYSlider);
+
+      resetConformalSettingsBtn = new JButton();
+      resetConformalSettingsBtn.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.resetConformalSettings();
+        }
+      });
+      resetConformalSettingsBtn.setToolTipText("Reset the conformal map to the defaults (map off)");
+      resetConformalSettingsBtn.setText("Reset");
+      resetConformalSettingsBtn.setIconTextGap(2);
+      resetConformalSettingsBtn.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      resetConformalSettingsBtn.setBounds(962, 106, 100, 24);
+      resetConformalSettingsBtn.setIcon(new ImageIcon(getClass().getResource("/org/jwildfire/swing/icons/new/edit-undo-6.png")));
+      conformalPanel.add(resetConformalSettingsBtn);
+    }
+    return conformalPanel;
+  }
+
+  private JPanel getContourPanel() {
+    if (contourPanel == null) {
+      contourPanel = new JPanel();
+      contourPanel.setLayout(null);
+
+      JLabel contourModeLbl = new JLabel();
+      contourModeLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().contourModeCmb_reset();
+          }
+        }
+      });
+      contourModeLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      contourModeLbl.setText("Contour");
+      contourModeLbl.setToolTipText("Trace lines of equal density, like a topographic map: LINES = the lines only (line art), OVERLAY = the lines over the flame (not used with solid rendering)");
+      contourModeLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourModeLbl.setBounds(6, 6, 94, 22);
+      contourPanel.add(contourModeLbl);
+
+      contourModeCmb = new JComboBox();
+      contourModeCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourModeCmb.setBounds(102, 6, 100, 24);
+      for (ContourMode value : ContourMode.values()) {
+        contourModeCmb.addItem(value);
+      }
+      contourModeCmb.addItemListener(new ItemListener() {
+        public void itemStateChanged(ItemEvent e) {
+          if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
+            tinaController.getFlameControls().contourModeCmb_changed();
+          }
+        }
+      });
+      contourPanel.add(contourModeCmb);
+
+      JLabel contourLineColorLbl = new JLabel();
+      contourLineColorLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().contourLineColorCmb_reset();
+          }
+        }
+      });
+      contourLineColorLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      contourLineColorLbl.setText("Line colour");
+      contourLineColorLbl.setToolTipText("Colour of the lines: GRADIENT = low levels from the start of the gradient, high levels from its end; or all BLACK or all WHITE");
+      contourLineColorLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourLineColorLbl.setBounds(436, 6, 94, 22);
+      contourPanel.add(contourLineColorLbl);
+
+      contourLineColorCmb = new JComboBox();
+      contourLineColorCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourLineColorCmb.setBounds(532, 6, 100, 24);
+      for (ContourLineColor value : ContourLineColor.values()) {
+        contourLineColorCmb.addItem(value);
+      }
+      contourLineColorCmb.addItemListener(new ItemListener() {
+        public void itemStateChanged(ItemEvent e) {
+          if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
+            tinaController.getFlameControls().contourLineColorCmb_changed();
+          }
+        }
+      });
+      contourPanel.add(contourLineColorCmb);
+
+      contourPaperCBx = new JCheckBox("Paper (white background)");
+      contourPaperCBx.setToolTipText("LINES mode: draw the lines on white instead of black, like ink on paper (combine with BLACK or GRADIENT lines)");
+      contourPaperCBx.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourPaperCBx.setBounds(436, 58, 288, 18);
+      contourPaperCBx.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().contourPaperCBx_changed();
+          }
+        }
+      });
+      contourPanel.add(contourPaperCBx);
+
+      JLabel contourLevelsLbl = new JLabel();
+      contourLevelsLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().contourLevelsREd_reset();
+          }
+        }
+      });
+
+      contourLevelsLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      contourLevelsLbl.setName("contourLevelsLbl");
+      contourLevelsLbl.setText("Levels");
+      contourLevelsLbl.setToolTipText("Number of contour lines (1-200), spread evenly between the lowest level and the top of the density range");
+      contourLevelsLbl.setSize(new Dimension(94, 22));
+      contourLevelsLbl.setPreferredSize(new Dimension(94, 22));
+      contourLevelsLbl.setLocation(new Point(488, 2));
+      contourLevelsLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourLevelsLbl.setBounds(6, 31, 94, 22);
+      contourPanel.add(contourLevelsLbl);
+
+      contourLevelsREd = new JWFNumberField();
+      contourLevelsREd.setLinkedLabelControlName("contourLevelsLbl");
+      contourLevelsREd.setValueStep(1.0);
+      contourLevelsREd.setText("");
+      contourLevelsREd.setSize(new Dimension(100, 24));
+      contourLevelsREd.setPreferredSize(new Dimension(100, 24));
+      contourLevelsREd.setLocation(new Point(584, 2));
+      contourLevelsREd.setLinkedMotionControlName("contourLevelsSlider");
+      contourLevelsREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      contourLevelsREd.setEditable(true);
+      contourLevelsREd.setBounds(102, 31, 100, 24);
+      contourLevelsREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      contourLevelsREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!contourLevelsREd.isMouseAdjusting() || contourLevelsREd.getMouseChangeCount() == 0) {
+              if (!contourLevelsSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().contourLevelsREd_changed();
+          }
+        }
+      });
+      contourPanel.add(contourLevelsREd);
+
+      contourLevelsSlider = new JSlider();
+      contourLevelsSlider.setValue(1);
+      contourLevelsSlider.setSize(new Dimension(220, 19));
+      contourLevelsSlider.setPreferredSize(new Dimension(220, 19));
+      contourLevelsSlider.setName("contourLevelsSlider");
+      contourLevelsSlider.setMinimum(1);
+      contourLevelsSlider.setMaximum(60);
+      contourLevelsSlider.setLocation(new Point(686, 2));
+      contourLevelsSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourLevelsSlider.setBounds(204, 31, 220, 24);
+      contourLevelsSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      contourLevelsSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().contourLevelsSlider_changed(e);
+          }
+        }
+      });
+      contourPanel.add(contourLevelsSlider);
+
+      JLabel contourSoftnessLbl = new JLabel();
+      contourSoftnessLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().contourSoftnessREd_reset();
+          }
+        }
+      });
+
+      contourSoftnessLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      contourSoftnessLbl.setName("contourSoftnessLbl");
+      contourSoftnessLbl.setText("Softness");
+      contourSoftnessLbl.setToolTipText("Smoothing of the density in pixels before tracing: higher = smoother, rounder lines and fewer small rings");
+      contourSoftnessLbl.setSize(new Dimension(94, 22));
+      contourSoftnessLbl.setPreferredSize(new Dimension(94, 22));
+      contourSoftnessLbl.setLocation(new Point(488, 2));
+      contourSoftnessLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourSoftnessLbl.setBounds(6, 56, 94, 22);
+      contourPanel.add(contourSoftnessLbl);
+
+      contourSoftnessREd = new JWFNumberField();
+      contourSoftnessREd.setLinkedLabelControlName("contourSoftnessLbl");
+      contourSoftnessREd.setValueStep(0.5);
+      contourSoftnessREd.setText("");
+      contourSoftnessREd.setSize(new Dimension(100, 24));
+      contourSoftnessREd.setPreferredSize(new Dimension(100, 24));
+      contourSoftnessREd.setLocation(new Point(584, 2));
+      contourSoftnessREd.setLinkedMotionControlName("contourSoftnessSlider");
+      contourSoftnessREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      contourSoftnessREd.setEditable(true);
+      contourSoftnessREd.setBounds(102, 56, 100, 24);
+      contourSoftnessREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      contourSoftnessREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!contourSoftnessREd.isMouseAdjusting() || contourSoftnessREd.getMouseChangeCount() == 0) {
+              if (!contourSoftnessSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().contourSoftnessREd_changed();
+          }
+        }
+      });
+      contourPanel.add(contourSoftnessREd);
+
+      contourSoftnessSlider = new JSlider();
+      contourSoftnessSlider.setValue(0);
+      contourSoftnessSlider.setSize(new Dimension(220, 19));
+      contourSoftnessSlider.setPreferredSize(new Dimension(220, 19));
+      contourSoftnessSlider.setName("contourSoftnessSlider");
+      contourSoftnessSlider.setMinimum(0);
+      contourSoftnessSlider.setMaximum(300);
+      contourSoftnessSlider.setLocation(new Point(686, 2));
+      contourSoftnessSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourSoftnessSlider.setBounds(204, 56, 220, 24);
+      contourSoftnessSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      contourSoftnessSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().contourSoftnessSlider_changed(e);
+          }
+        }
+      });
+      contourPanel.add(contourSoftnessSlider);
+
+      JLabel contourThresholdLbl = new JLabel();
+      contourThresholdLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().contourThresholdREd_reset();
+          }
+        }
+      });
+
+      contourThresholdLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      contourThresholdLbl.setName("contourThresholdLbl");
+      contourThresholdLbl.setText("Lowest level");
+      contourThresholdLbl.setToolTipText("Height of the lowest line, 0..1 of the density range: higher leaves out the faint outer parts");
+      contourThresholdLbl.setSize(new Dimension(94, 22));
+      contourThresholdLbl.setPreferredSize(new Dimension(94, 22));
+      contourThresholdLbl.setLocation(new Point(488, 2));
+      contourThresholdLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourThresholdLbl.setBounds(6, 81, 94, 22);
+      contourPanel.add(contourThresholdLbl);
+
+      contourThresholdREd = new JWFNumberField();
+      contourThresholdREd.setLinkedLabelControlName("contourThresholdLbl");
+      contourThresholdREd.setValueStep(0.01);
+      contourThresholdREd.setText("");
+      contourThresholdREd.setSize(new Dimension(100, 24));
+      contourThresholdREd.setPreferredSize(new Dimension(100, 24));
+      contourThresholdREd.setLocation(new Point(584, 2));
+      contourThresholdREd.setLinkedMotionControlName("contourThresholdSlider");
+      contourThresholdREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      contourThresholdREd.setEditable(true);
+      contourThresholdREd.setBounds(102, 81, 100, 24);
+      contourThresholdREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      contourThresholdREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!contourThresholdREd.isMouseAdjusting() || contourThresholdREd.getMouseChangeCount() == 0) {
+              if (!contourThresholdSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().contourThresholdREd_changed();
+          }
+        }
+      });
+      contourPanel.add(contourThresholdREd);
+
+      contourThresholdSlider = new JSlider();
+      contourThresholdSlider.setValue(0);
+      contourThresholdSlider.setSize(new Dimension(220, 19));
+      contourThresholdSlider.setPreferredSize(new Dimension(220, 19));
+      contourThresholdSlider.setName("contourThresholdSlider");
+      contourThresholdSlider.setMinimum(0);
+      contourThresholdSlider.setMaximum(99);
+      contourThresholdSlider.setLocation(new Point(686, 2));
+      contourThresholdSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourThresholdSlider.setBounds(204, 81, 220, 24);
+      contourThresholdSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      contourThresholdSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().contourThresholdSlider_changed(e);
+          }
+        }
+      });
+      contourPanel.add(contourThresholdSlider);
+
+      JLabel contourLineWidthLbl = new JLabel();
+      contourLineWidthLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().contourLineWidthREd_reset();
+          }
+        }
+      });
+
+      contourLineWidthLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      contourLineWidthLbl.setName("contourLineWidthLbl");
+      contourLineWidthLbl.setText("Line width");
+      contourLineWidthLbl.setToolTipText("Width of the lines in pixels (also the stroke width in the SVG)");
+      contourLineWidthLbl.setSize(new Dimension(94, 22));
+      contourLineWidthLbl.setPreferredSize(new Dimension(94, 22));
+      contourLineWidthLbl.setLocation(new Point(488, 2));
+      contourLineWidthLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourLineWidthLbl.setBounds(436, 31, 94, 22);
+      contourPanel.add(contourLineWidthLbl);
+
+      contourLineWidthREd = new JWFNumberField();
+      contourLineWidthREd.setLinkedLabelControlName("contourLineWidthLbl");
+      contourLineWidthREd.setValueStep(0.25);
+      contourLineWidthREd.setText("");
+      contourLineWidthREd.setSize(new Dimension(100, 24));
+      contourLineWidthREd.setPreferredSize(new Dimension(100, 24));
+      contourLineWidthREd.setLocation(new Point(584, 2));
+      contourLineWidthREd.setLinkedMotionControlName("contourLineWidthSlider");
+      contourLineWidthREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      contourLineWidthREd.setEditable(true);
+      contourLineWidthREd.setBounds(532, 31, 100, 24);
+      contourLineWidthREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      contourLineWidthREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!contourLineWidthREd.isMouseAdjusting() || contourLineWidthREd.getMouseChangeCount() == 0) {
+              if (!contourLineWidthSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().contourLineWidthREd_changed();
+          }
+        }
+      });
+      contourPanel.add(contourLineWidthREd);
+
+      contourLineWidthSlider = new JSlider();
+      contourLineWidthSlider.setValue(1);
+      contourLineWidthSlider.setSize(new Dimension(220, 19));
+      contourLineWidthSlider.setPreferredSize(new Dimension(220, 19));
+      contourLineWidthSlider.setName("contourLineWidthSlider");
+      contourLineWidthSlider.setMinimum(1);
+      contourLineWidthSlider.setMaximum(100);
+      contourLineWidthSlider.setLocation(new Point(686, 2));
+      contourLineWidthSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourLineWidthSlider.setBounds(634, 31, 220, 24);
+      contourLineWidthSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      contourLineWidthSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().contourLineWidthSlider_changed(e);
+          }
+        }
+      });
+      contourPanel.add(contourLineWidthSlider);
+
+      contourExportSVGBtn = new JButton();
+      contourExportSVGBtn.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.exportContourSVG();
+        }
+      });
+      contourExportSVGBtn.setToolTipText("Render the flame at the size and quality chosen for rendering and save its contour lines as SVG (one layer per level, no fills): for pen plotters, laser cutters, Inkscape, Illustrator");
+      contourExportSVGBtn.setText("Export SVG...");
+      contourExportSVGBtn.setIconTextGap(2);
+      contourExportSVGBtn.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      contourExportSVGBtn.setBounds(532, 81, 140, 24);
+      contourPanel.add(contourExportSVGBtn);
+
+      resetContourSettingsBtn = new JButton();
+      resetContourSettingsBtn.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.resetContourSettings();
+        }
+      });
+      resetContourSettingsBtn.setToolTipText("Reset the contour options to the defaults (contour off)");
+      resetContourSettingsBtn.setText("Reset");
+      resetContourSettingsBtn.setIconTextGap(2);
+      resetContourSettingsBtn.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      resetContourSettingsBtn.setBounds(102, 106, 100, 24);
+      resetContourSettingsBtn.setIcon(new ImageIcon(getClass().getResource("/org/jwildfire/swing/icons/new/edit-undo-6.png")));
+      contourPanel.add(resetContourSettingsBtn);
+    }
+    return contourPanel;
+  }
+
+  private JPanel getTrailPanel() {
+    if (trailPanel == null) {
+      trailPanel = new JPanel();
+      trailPanel.setLayout(null);
+
+      JLabel trailModeLbl = new JLabel();
+      trailModeLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().trailModeCmb_reset();
+          }
+        }
+      });
+      trailModeLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      trailModeLbl.setText("Trail mode");
+      trailModeLbl.setToolTipText("Draw lines between the points of the chaos game: LINES straight, CURVES smooth, ARCS bowed, CHORDS to the point N steps back, RAYS from an anchor, RIBBONS with width, MOTION along the xform's own path");
+      trailModeLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailModeLbl.setBounds(6, 6, 94, 22);
+      trailPanel.add(trailModeLbl);
+
+      trailModeCmb = new JComboBox();
+      trailModeCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailModeCmb.setBounds(102, 6, 100, 24);
+      for (TrailMode mode : TrailMode.values()) {
+        trailModeCmb.addItem(mode);
+      }
+      trailModeCmb.addItemListener(new ItemListener() {
+        public void itemStateChanged(ItemEvent e) {
+          if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
+            tinaController.getFlameControls().trailModeCmb_changed();
+          }
+        }
+      });
+      trailPanel.add(trailModeCmb);
+
+      trailPointsCBx = new JCheckBox("Draw points");
+      trailPointsCBx.setToolTipText("Also draw the points themselves, as in normal rendering");
+      trailPointsCBx.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailPointsCBx.setBounds(436, 8, 197, 18);
+      trailPointsCBx.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().trailPointsCBx_changed();
+          }
+        }
+      });
+      trailPanel.add(trailPointsCBx);
+
+      JLabel trailSamplesLbl = new JLabel();
+      trailSamplesLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().trailSamplesREd_reset();
+          }
+        }
+      });
+
+      trailSamplesLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      trailSamplesLbl.setName("trailSamplesLbl");
+      trailSamplesLbl.setText("Samples");
+      trailSamplesLbl.setToolTipText("Points drawn along each line per step of the chaos game (1-256). More = smoother lines, slower.");
+      trailSamplesLbl.setSize(new Dimension(94, 22));
+      trailSamplesLbl.setPreferredSize(new Dimension(94, 22));
+      trailSamplesLbl.setLocation(new Point(488, 2));
+      trailSamplesLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailSamplesLbl.setBounds(6, 31, 94, 22);
+      trailPanel.add(trailSamplesLbl);
+
+      trailSamplesREd = new JWFNumberField();
+      trailSamplesREd.setLinkedLabelControlName("trailSamplesLbl");
+      trailSamplesREd.setValueStep(1.0);
+      trailSamplesREd.setText("");
+      trailSamplesREd.setSize(new Dimension(100, 24));
+      trailSamplesREd.setPreferredSize(new Dimension(100, 24));
+      trailSamplesREd.setLocation(new Point(584, 2));
+      trailSamplesREd.setLinkedMotionControlName("trailSamplesSlider");
+      trailSamplesREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      trailSamplesREd.setEditable(true);
+      trailSamplesREd.setBounds(102, 31, 100, 24);
+      trailSamplesREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      trailSamplesREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!trailSamplesREd.isMouseAdjusting() || trailSamplesREd.getMouseChangeCount() == 0) {
+              if (!trailSamplesSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().trailSamplesREd_changed();
+          }
+        }
+      });
+      trailPanel.add(trailSamplesREd);
+
+      trailSamplesSlider = new JSlider();
+      trailSamplesSlider.setValue(1);
+      trailSamplesSlider.setSize(new Dimension(220, 19));
+      trailSamplesSlider.setPreferredSize(new Dimension(220, 19));
+      trailSamplesSlider.setName("trailSamplesSlider");
+      trailSamplesSlider.setMinimum(1);
+      trailSamplesSlider.setMaximum(64);
+      trailSamplesSlider.setLocation(new Point(686, 2));
+      trailSamplesSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailSamplesSlider.setBounds(204, 31, 220, 24);
+      trailSamplesSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      trailSamplesSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().trailSamplesSlider_changed(e);
+          }
+        }
+      });
+      trailPanel.add(trailSamplesSlider);
+
+      JLabel trailMaxLengthLbl = new JLabel();
+      trailMaxLengthLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().trailMaxLengthREd_reset();
+          }
+        }
+      });
+
+      trailMaxLengthLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      trailMaxLengthLbl.setName("trailMaxLengthLbl");
+      trailMaxLengthLbl.setText("Max length");
+      trailMaxLengthLbl.setToolTipText("Lines longer than this (in flame units) are not drawn; 0 = no limit. Removes the long jumps across the flame.");
+      trailMaxLengthLbl.setSize(new Dimension(94, 22));
+      trailMaxLengthLbl.setPreferredSize(new Dimension(94, 22));
+      trailMaxLengthLbl.setLocation(new Point(488, 2));
+      trailMaxLengthLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailMaxLengthLbl.setBounds(436, 31, 94, 22);
+      trailPanel.add(trailMaxLengthLbl);
+
+      trailMaxLengthREd = new JWFNumberField();
+      trailMaxLengthREd.setLinkedLabelControlName("trailMaxLengthLbl");
+      trailMaxLengthREd.setValueStep(0.05);
+      trailMaxLengthREd.setText("");
+      trailMaxLengthREd.setSize(new Dimension(100, 24));
+      trailMaxLengthREd.setPreferredSize(new Dimension(100, 24));
+      trailMaxLengthREd.setLocation(new Point(584, 2));
+      trailMaxLengthREd.setLinkedMotionControlName("trailMaxLengthSlider");
+      trailMaxLengthREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      trailMaxLengthREd.setEditable(true);
+      trailMaxLengthREd.setBounds(532, 31, 100, 24);
+      trailMaxLengthREd.setMotionPropertyName("trailMaxLength");
+      trailMaxLengthREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      trailMaxLengthREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!trailMaxLengthREd.isMouseAdjusting() || trailMaxLengthREd.getMouseChangeCount() == 0) {
+              if (!trailMaxLengthSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().trailMaxLengthREd_changed();
+          }
+        }
+      });
+      trailPanel.add(trailMaxLengthREd);
+
+      trailMaxLengthSlider = new JSlider();
+      trailMaxLengthSlider.setValue(0);
+      trailMaxLengthSlider.setSize(new Dimension(220, 19));
+      trailMaxLengthSlider.setPreferredSize(new Dimension(220, 19));
+      trailMaxLengthSlider.setName("trailMaxLengthSlider");
+      trailMaxLengthSlider.setMinimum(0);
+      trailMaxLengthSlider.setMaximum(50000);
+      trailMaxLengthSlider.setLocation(new Point(686, 2));
+      trailMaxLengthSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailMaxLengthSlider.setBounds(634, 31, 220, 24);
+      trailMaxLengthSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      trailMaxLengthSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().trailMaxLengthSlider_changed(e);
+          }
+        }
+      });
+      trailPanel.add(trailMaxLengthSlider);
+
+      JLabel trailTailLbl = new JLabel();
+      trailTailLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().trailTailREd_reset();
+          }
+        }
+      });
+
+      trailTailLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      trailTailLbl.setName("trailTailLbl");
+      trailTailLbl.setText("Tail");
+      trailTailLbl.setToolTipText("Part of each line that is drawn, measured back from the new point: 1 = whole line, 0.2 = short comet tails");
+      trailTailLbl.setSize(new Dimension(94, 22));
+      trailTailLbl.setPreferredSize(new Dimension(94, 22));
+      trailTailLbl.setLocation(new Point(488, 2));
+      trailTailLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailTailLbl.setBounds(6, 56, 94, 22);
+      trailPanel.add(trailTailLbl);
+
+      trailTailREd = new JWFNumberField();
+      trailTailREd.setLinkedLabelControlName("trailTailLbl");
+      trailTailREd.setValueStep(0.05);
+      trailTailREd.setText("");
+      trailTailREd.setSize(new Dimension(100, 24));
+      trailTailREd.setPreferredSize(new Dimension(100, 24));
+      trailTailREd.setLocation(new Point(584, 2));
+      trailTailREd.setLinkedMotionControlName("trailTailSlider");
+      trailTailREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      trailTailREd.setEditable(true);
+      trailTailREd.setBounds(102, 56, 100, 24);
+      trailTailREd.setMotionPropertyName("trailTail");
+      trailTailREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      trailTailREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!trailTailREd.isMouseAdjusting() || trailTailREd.getMouseChangeCount() == 0) {
+              if (!trailTailSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().trailTailREd_changed();
+          }
+        }
+      });
+      trailPanel.add(trailTailREd);
+
+      trailTailSlider = new JSlider();
+      trailTailSlider.setValue(0);
+      trailTailSlider.setSize(new Dimension(220, 19));
+      trailTailSlider.setPreferredSize(new Dimension(220, 19));
+      trailTailSlider.setName("trailTailSlider");
+      trailTailSlider.setMinimum(0);
+      trailTailSlider.setMaximum(100);
+      trailTailSlider.setLocation(new Point(686, 2));
+      trailTailSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailTailSlider.setBounds(204, 56, 220, 24);
+      trailTailSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      trailTailSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().trailTailSlider_changed(e);
+          }
+        }
+      });
+      trailPanel.add(trailTailSlider);
+
+      JLabel trailFadeLbl = new JLabel();
+      trailFadeLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().trailFadeREd_reset();
+          }
+        }
+      });
+
+      trailFadeLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      trailFadeLbl.setName("trailFadeLbl");
+      trailFadeLbl.setText("Fade");
+      trailFadeLbl.setToolTipText("0 = lines evenly bright; 1 = lines fade out completely towards their start");
+      trailFadeLbl.setSize(new Dimension(94, 22));
+      trailFadeLbl.setPreferredSize(new Dimension(94, 22));
+      trailFadeLbl.setLocation(new Point(488, 2));
+      trailFadeLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailFadeLbl.setBounds(436, 56, 94, 22);
+      trailPanel.add(trailFadeLbl);
+
+      trailFadeREd = new JWFNumberField();
+      trailFadeREd.setLinkedLabelControlName("trailFadeLbl");
+      trailFadeREd.setValueStep(0.05);
+      trailFadeREd.setText("");
+      trailFadeREd.setSize(new Dimension(100, 24));
+      trailFadeREd.setPreferredSize(new Dimension(100, 24));
+      trailFadeREd.setLocation(new Point(584, 2));
+      trailFadeREd.setLinkedMotionControlName("trailFadeSlider");
+      trailFadeREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      trailFadeREd.setEditable(true);
+      trailFadeREd.setBounds(532, 56, 100, 24);
+      trailFadeREd.setMotionPropertyName("trailFade");
+      trailFadeREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      trailFadeREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!trailFadeREd.isMouseAdjusting() || trailFadeREd.getMouseChangeCount() == 0) {
+              if (!trailFadeSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().trailFadeREd_changed();
+          }
+        }
+      });
+      trailPanel.add(trailFadeREd);
+
+      trailFadeSlider = new JSlider();
+      trailFadeSlider.setValue(0);
+      trailFadeSlider.setSize(new Dimension(220, 19));
+      trailFadeSlider.setPreferredSize(new Dimension(220, 19));
+      trailFadeSlider.setName("trailFadeSlider");
+      trailFadeSlider.setMinimum(0);
+      trailFadeSlider.setMaximum(100);
+      trailFadeSlider.setLocation(new Point(686, 2));
+      trailFadeSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailFadeSlider.setBounds(634, 56, 220, 24);
+      trailFadeSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      trailFadeSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().trailFadeSlider_changed(e);
+          }
+        }
+      });
+      trailPanel.add(trailFadeSlider);
+
+      trailParam1Lbl = new JLabel();
+      trailParam1Lbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().trailParam1REd_reset();
+          }
+        }
+      });
+
+      trailParam1Lbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      trailParam1Lbl.setName("trailParam1Lbl");
+      trailParam1Lbl.setText("Param 1");
+      trailParam1Lbl.setToolTipText("Mode setting: CURVES tension (0 = round, 1 = straight), ARCS bend (bulge relative to length, sign = side), CHORDS step (N points back), RAYS anchor x, RIBBONS width (flame units)");
+      trailParam1Lbl.setSize(new Dimension(94, 22));
+      trailParam1Lbl.setPreferredSize(new Dimension(94, 22));
+      trailParam1Lbl.setLocation(new Point(488, 2));
+      trailParam1Lbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailParam1Lbl.setBounds(436, 81, 94, 22);
+      trailPanel.add(trailParam1Lbl);
+
+      trailParam1REd = new JWFNumberField();
+      trailParam1REd.setLinkedLabelControlName("trailParam1Lbl");
+      trailParam1REd.setValueStep(0.05);
+      trailParam1REd.setText("");
+      trailParam1REd.setSize(new Dimension(100, 24));
+      trailParam1REd.setPreferredSize(new Dimension(100, 24));
+      trailParam1REd.setLocation(new Point(584, 2));
+      trailParam1REd.setLinkedMotionControlName("trailParam1Slider");
+      trailParam1REd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      trailParam1REd.setEditable(true);
+      trailParam1REd.setBounds(532, 81, 100, 24);
+      trailParam1REd.setMotionPropertyName("trailParam1");
+      trailParam1REd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      trailParam1REd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!trailParam1REd.isMouseAdjusting() || trailParam1REd.getMouseChangeCount() == 0) {
+              if (!trailParam1Slider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().trailParam1REd_changed();
+          }
+        }
+      });
+      trailPanel.add(trailParam1REd);
+
+      trailParam1Slider = new JSlider();
+      trailParam1Slider.setValue(0);
+      trailParam1Slider.setSize(new Dimension(220, 19));
+      trailParam1Slider.setPreferredSize(new Dimension(220, 19));
+      trailParam1Slider.setName("trailParam1Slider");
+      trailParam1Slider.setMinimum(-50000);
+      trailParam1Slider.setMaximum(50000);
+      trailParam1Slider.setLocation(new Point(686, 2));
+      trailParam1Slider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailParam1Slider.setBounds(634, 81, 220, 24);
+      trailParam1Slider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      trailParam1Slider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().trailParam1Slider_changed(e);
+          }
+        }
+      });
+      trailPanel.add(trailParam1Slider);
+
+      trailParam2Lbl = new JLabel();
+      trailParam2Lbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().trailParam2REd_reset();
+          }
+        }
+      });
+
+      trailParam2Lbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      trailParam2Lbl.setName("trailParam2Lbl");
+      trailParam2Lbl.setText("Param 2");
+      trailParam2Lbl.setToolTipText("Mode setting: RAYS anchor y, RIBBONS taper (0 = even width, 1 = pointed ends)");
+      trailParam2Lbl.setSize(new Dimension(94, 22));
+      trailParam2Lbl.setPreferredSize(new Dimension(94, 22));
+      trailParam2Lbl.setLocation(new Point(488, 2));
+      trailParam2Lbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailParam2Lbl.setBounds(436, 106, 94, 22);
+      trailPanel.add(trailParam2Lbl);
+
+      trailParam2REd = new JWFNumberField();
+      trailParam2REd.setLinkedLabelControlName("trailParam2Lbl");
+      trailParam2REd.setValueStep(0.05);
+      trailParam2REd.setText("");
+      trailParam2REd.setSize(new Dimension(100, 24));
+      trailParam2REd.setPreferredSize(new Dimension(100, 24));
+      trailParam2REd.setLocation(new Point(584, 2));
+      trailParam2REd.setLinkedMotionControlName("trailParam2Slider");
+      trailParam2REd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      trailParam2REd.setEditable(true);
+      trailParam2REd.setBounds(532, 106, 100, 24);
+      trailParam2REd.setMotionPropertyName("trailParam2");
+      trailParam2REd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      trailParam2REd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!trailParam2REd.isMouseAdjusting() || trailParam2REd.getMouseChangeCount() == 0) {
+              if (!trailParam2Slider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().trailParam2REd_changed();
+          }
+        }
+      });
+      trailPanel.add(trailParam2REd);
+
+      trailParam2Slider = new JSlider();
+      trailParam2Slider.setValue(0);
+      trailParam2Slider.setSize(new Dimension(220, 19));
+      trailParam2Slider.setPreferredSize(new Dimension(220, 19));
+      trailParam2Slider.setName("trailParam2Slider");
+      trailParam2Slider.setMinimum(-50000);
+      trailParam2Slider.setMaximum(50000);
+      trailParam2Slider.setLocation(new Point(686, 2));
+      trailParam2Slider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      trailParam2Slider.setBounds(634, 106, 220, 24);
+      trailParam2Slider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      trailParam2Slider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().trailParam2Slider_changed(e);
+          }
+        }
+      });
+      trailPanel.add(trailParam2Slider);
+
+      resetTrailSettingsBtn = new JButton();
+      resetTrailSettingsBtn.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.resetTrailSettings();
+        }
+      });
+      resetTrailSettingsBtn.setToolTipText("Reset the trail options to the defaults (trails off)");
+      resetTrailSettingsBtn.setText("Reset");
+      resetTrailSettingsBtn.setIconTextGap(2);
+      resetTrailSettingsBtn.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      resetTrailSettingsBtn.setBounds(102, 81, 100, 24);
+      resetTrailSettingsBtn.setIcon(new ImageIcon(getClass().getResource("/org/jwildfire/swing/icons/new/edit-undo-6.png")));
+      trailPanel.add(resetTrailSettingsBtn);
+    }
+    return trailPanel;
+  }
+
   private JPanel getPanel_34() {
     if (panel_34 == null) {
       panel_34 = new JPanel();
@@ -15116,7 +17803,8 @@ public class MainEditorFrame extends JFrame {
       postSymmetryTypeCmb.setPreferredSize(new Dimension(125, 22));
       postSymmetryTypeCmb.setLocation(new Point(100, 4));
       postSymmetryTypeCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
-      postSymmetryTypeCmb.setBounds(102, 6, 100, 24);
+      postSymmetryTypeCmb.setBounds(102, 6, 150, 24);
+      postSymmetryTypeCmb.setMaximumRowCount(12);
       postSymmetryTypeCmb.addItemListener(new ItemListener() {
         public void itemStateChanged(ItemEvent e) {
           if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
@@ -15125,6 +17813,21 @@ public class MainEditorFrame extends JFrame {
         }
       });
       panel_34.add(postSymmetryTypeCmb);
+
+      postSymmetryMemberCmb = new JComboBox();
+      postSymmetryMemberCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryMemberCmb.setToolTipText("The group of the chosen family: wallpaper groups, frieze groups, quasiperiodic tilings, hyperbolic rotations or with mirrors, polyhedral groups");
+      postSymmetryMemberCmb.setBounds(256, 6, 170, 24);
+      postSymmetryMemberCmb.setMaximumRowCount(20);
+      postSymmetryMemberCmb.addItemListener(new ItemListener() {
+        public void itemStateChanged(ItemEvent e) {
+          if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
+            tinaController.getFlameControls().postSymmetryMemberCmb_changed();
+          }
+        }
+      });
+      postSymmetryMemberCmb.setVisible(false);
+      panel_34.add(postSymmetryMemberCmb);
 
       JLabel postSymmetryTypeLbl = new JLabel();
       postSymmetryTypeLbl.addMouseListener(new MouseAdapter() {
@@ -15139,7 +17842,7 @@ public class MainEditorFrame extends JFrame {
 
       postSymmetryTypeLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       postSymmetryTypeLbl.setText("Symmetry type");
-      postSymmetryTypeLbl.setToolTipText("Type of post symmetry to perform");
+      postSymmetryTypeLbl.setToolTipText("Type of post symmetry to perform. For the families with several groups (wallpaper, frieze, quasiperiodic, hyperbolic, space groups, polyhedral) the group is chosen in the box next to it");
       postSymmetryTypeLbl.setSize(new Dimension(94, 22));
       postSymmetryTypeLbl.setPreferredSize(new Dimension(94, 22));
       postSymmetryTypeLbl.setLocation(new Point(488, 2));
@@ -15192,7 +17895,7 @@ public class MainEditorFrame extends JFrame {
       postSymmetryDistanceLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       postSymmetryDistanceLbl.setName("postSymmetryDistanceLbl");
       postSymmetryDistanceLbl.setText("Distance");
-      postSymmetryDistanceLbl.setToolTipText("Distance to move flame before applying symmetry");
+      postSymmetryDistanceLbl.setToolTipText("Distance to move flame before applying symmetry (wallpaper groups: size of the lattice cell)");
       postSymmetryDistanceLbl.setSize(new Dimension(94, 22));
       postSymmetryDistanceLbl.setPreferredSize(new Dimension(94, 22));
       postSymmetryDistanceLbl.setLocation(new Point(488, 2));
@@ -15214,7 +17917,7 @@ public class MainEditorFrame extends JFrame {
       postSymmetryRotationLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       postSymmetryRotationLbl.setName("postSymmetryRotationLbl");
       postSymmetryRotationLbl.setText("Rotation");
-      postSymmetryRotationLbl.setToolTipText("Amount to rotate flame before applying symmetry");
+      postSymmetryRotationLbl.setToolTipText("Amount to rotate flame before applying symmetry (wallpaper groups: rotation of the lattice)");
       postSymmetryRotationLbl.setSize(new Dimension(94, 22));
       postSymmetryRotationLbl.setPreferredSize(new Dimension(94, 22));
       postSymmetryRotationLbl.setLocation(new Point(488, 2));
@@ -15352,7 +18055,7 @@ public class MainEditorFrame extends JFrame {
       postSymmetryOrderLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       postSymmetryOrderLbl.setName("postSymmetryOrderLbl");
       postSymmetryOrderLbl.setText("Symmetry order");
-      postSymmetryOrderLbl.setToolTipText("Number of repetitions for point symmetry (including the original)");
+      postSymmetryOrderLbl.setToolTipText("Number of repetitions for point symmetry (including the original); wallpaper groups: points plotted per iteration (more = smoother, slower)");
       postSymmetryOrderLbl.setSize(new Dimension(94, 22));
       postSymmetryOrderLbl.setPreferredSize(new Dimension(94, 22));
       postSymmetryOrderLbl.setLocation(new Point(488, 2));
@@ -15374,7 +18077,7 @@ public class MainEditorFrame extends JFrame {
       postSymmetryCentreXLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       postSymmetryCentreXLbl.setName("postSymmetryCentreXLbl");
       postSymmetryCentreXLbl.setText("Centre X");
-      postSymmetryCentreXLbl.setToolTipText("X coordinate of symmetry centre point");
+      postSymmetryCentreXLbl.setToolTipText("X coordinate of symmetry centre point (wallpaper groups: lattice origin)");
       postSymmetryCentreXLbl.setSize(new Dimension(94, 22));
       postSymmetryCentreXLbl.setPreferredSize(new Dimension(94, 22));
       postSymmetryCentreXLbl.setLocation(new Point(488, 2));
@@ -15477,7 +18180,7 @@ public class MainEditorFrame extends JFrame {
       postSymmetryCentreYLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
       postSymmetryCentreYLbl.setName("postSymmetryCentreYLbl");
       postSymmetryCentreYLbl.setText("Centre Y");
-      postSymmetryCentreYLbl.setToolTipText("Y coordinate of symmetry centre point");
+      postSymmetryCentreYLbl.setToolTipText("Y coordinate of symmetry centre point (wallpaper groups: lattice origin)");
       postSymmetryCentreYLbl.setSize(new Dimension(94, 22));
       postSymmetryCentreYLbl.setPreferredSize(new Dimension(94, 22));
       postSymmetryCentreYLbl.setLocation(new Point(488, 2));
@@ -15540,6 +18243,1179 @@ public class MainEditorFrame extends JFrame {
         }
       });
       panel_34.add(postSymmetryCentreYSlider);
+
+      JLabel postSymmetryAspectLbl = new JLabel();
+      postSymmetryAspectLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryAspectREd_reset();
+          }
+        }
+      });
+
+      postSymmetryAspectLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryAspectLbl.setName("postSymmetryAspectLbl");
+      postSymmetryAspectLbl.setText("Aspect");
+      postSymmetryAspectLbl.setToolTipText("Wallpaper groups: length of the second lattice vector relative to the first (oblique, rectangular and centred lattices)");
+      postSymmetryAspectLbl.setSize(new Dimension(94, 22));
+      postSymmetryAspectLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryAspectLbl.setLocation(new Point(488, 2));
+      postSymmetryAspectLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryAspectLbl.setBounds(436, 81, 94, 22);
+      panel_34.add(postSymmetryAspectLbl);
+
+      postSymmetryAspectREd = new JWFNumberField();
+      postSymmetryAspectREd.setLinkedLabelControlName("postSymmetryAspectLbl");
+      postSymmetryAspectREd.setValueStep(0.05);
+      postSymmetryAspectREd.setText("");
+      postSymmetryAspectREd.setSize(new Dimension(100, 24));
+      postSymmetryAspectREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryAspectREd.setLocation(new Point(584, 2));
+      postSymmetryAspectREd.setLinkedMotionControlName("postSymmetryAspectSlider");
+      postSymmetryAspectREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryAspectREd.setEditable(true);
+      postSymmetryAspectREd.setBounds(532, 81, 100, 24);
+      postSymmetryAspectREd.setMotionPropertyName("postSymmetryAspect");
+      postSymmetryAspectREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryAspectREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryAspectREd.isMouseAdjusting() || postSymmetryAspectREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryAspectSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryAspectREd_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryAspectREd);
+
+      postSymmetryAspectSlider = new JSlider();
+      postSymmetryAspectSlider.setValue(250);
+      postSymmetryAspectSlider.setSize(new Dimension(220, 19));
+      postSymmetryAspectSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryAspectSlider.setName("postSymmetryAspectSlider");
+      postSymmetryAspectSlider.setMinimum(250);
+      postSymmetryAspectSlider.setMaximum(50000);
+      postSymmetryAspectSlider.setLocation(new Point(686, 2));
+      postSymmetryAspectSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryAspectSlider.setBounds(634, 81, 220, 24);
+      postSymmetryAspectSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryAspectSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryAspectSlider_changed(e);
+          }
+        }
+      });
+      panel_34.add(postSymmetryAspectSlider);
+
+      JLabel postSymmetryPanLbl = new JLabel();
+      postSymmetryPanLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryPanREd_reset();
+          }
+        }
+      });
+
+      postSymmetryPanLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryPanLbl.setName("postSymmetryPanLbl");
+      postSymmetryPanLbl.setText("Pan");
+      postSymmetryPanLbl.setToolTipText("Hyperbolic tilings: Moebius pan, moves the whole tiling through the hyperbolic plane, in tile steps (1 = to the neighbouring tile). Animate it to scroll the tiling, Escher style.");
+      postSymmetryPanLbl.setSize(new Dimension(94, 22));
+      postSymmetryPanLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryPanLbl.setLocation(new Point(488, 2));
+      postSymmetryPanLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPanLbl.setBounds(436, 81, 94, 22);
+      postSymmetryPanLbl.setVisible(false);
+      panel_34.add(postSymmetryPanLbl);
+
+      postSymmetryPanREd = new JWFNumberField();
+      postSymmetryPanREd.setLinkedLabelControlName("postSymmetryPanLbl");
+      postSymmetryPanREd.setValueStep(0.05);
+      postSymmetryPanREd.setText("");
+      postSymmetryPanREd.setSize(new Dimension(100, 24));
+      postSymmetryPanREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryPanREd.setLocation(new Point(584, 2));
+      postSymmetryPanREd.setLinkedMotionControlName("postSymmetryPanSlider");
+      postSymmetryPanREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryPanREd.setEditable(true);
+      postSymmetryPanREd.setBounds(532, 81, 100, 24);
+      postSymmetryPanREd.setMotionPropertyName("postSymmetryPan");
+      postSymmetryPanREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryPanREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryPanREd.isMouseAdjusting() || postSymmetryPanREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryPanSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryPanREd_changed();
+          }
+        }
+      });
+      postSymmetryPanREd.setVisible(false);
+      panel_34.add(postSymmetryPanREd);
+
+      postSymmetryPanSlider = new JSlider();
+      postSymmetryPanSlider.setValue(0);
+      postSymmetryPanSlider.setSize(new Dimension(220, 19));
+      postSymmetryPanSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryPanSlider.setName("postSymmetryPanSlider");
+      postSymmetryPanSlider.setMinimum(-1000);
+      postSymmetryPanSlider.setMaximum(1000);
+      postSymmetryPanSlider.setLocation(new Point(686, 2));
+      postSymmetryPanSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPanSlider.setBounds(634, 81, 220, 24);
+      postSymmetryPanSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryPanSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryPanSlider_changed(e);
+          }
+        }
+      });
+      postSymmetryPanSlider.setVisible(false);
+      panel_34.add(postSymmetryPanSlider);
+
+      JLabel postSymmetryPanAngleLbl = new JLabel();
+      postSymmetryPanAngleLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryPanAngleREd_reset();
+          }
+        }
+      });
+
+      postSymmetryPanAngleLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryPanAngleLbl.setName("postSymmetryPanAngleLbl");
+      postSymmetryPanAngleLbl.setText("Pan angle");
+      postSymmetryPanAngleLbl.setToolTipText("Hyperbolic tilings: direction of the pan in degrees (0 = across the first edge of the central tile)");
+      postSymmetryPanAngleLbl.setSize(new Dimension(94, 22));
+      postSymmetryPanAngleLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryPanAngleLbl.setLocation(new Point(488, 2));
+      postSymmetryPanAngleLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPanAngleLbl.setBounds(436, 106, 94, 22);
+      postSymmetryPanAngleLbl.setVisible(false);
+      panel_34.add(postSymmetryPanAngleLbl);
+
+      postSymmetryPanAngleREd = new JWFNumberField();
+      postSymmetryPanAngleREd.setLinkedLabelControlName("postSymmetryPanAngleLbl");
+      postSymmetryPanAngleREd.setValueStep(5.0);
+      postSymmetryPanAngleREd.setText("");
+      postSymmetryPanAngleREd.setSize(new Dimension(100, 24));
+      postSymmetryPanAngleREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryPanAngleREd.setLocation(new Point(584, 2));
+      postSymmetryPanAngleREd.setLinkedMotionControlName("postSymmetryPanAngleSlider");
+      postSymmetryPanAngleREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryPanAngleREd.setEditable(true);
+      postSymmetryPanAngleREd.setBounds(532, 106, 100, 24);
+      postSymmetryPanAngleREd.setMotionPropertyName("postSymmetryPanAngle");
+      postSymmetryPanAngleREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryPanAngleREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryPanAngleREd.isMouseAdjusting() || postSymmetryPanAngleREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryPanAngleSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryPanAngleREd_changed();
+          }
+        }
+      });
+      postSymmetryPanAngleREd.setVisible(false);
+      panel_34.add(postSymmetryPanAngleREd);
+
+      postSymmetryPanAngleSlider = new JSlider();
+      postSymmetryPanAngleSlider.setValue(0);
+      postSymmetryPanAngleSlider.setSize(new Dimension(220, 19));
+      postSymmetryPanAngleSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryPanAngleSlider.setName("postSymmetryPanAngleSlider");
+      postSymmetryPanAngleSlider.setMinimum(-360);
+      postSymmetryPanAngleSlider.setMaximum(360);
+      postSymmetryPanAngleSlider.setLocation(new Point(686, 2));
+      postSymmetryPanAngleSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPanAngleSlider.setBounds(634, 106, 220, 24);
+      postSymmetryPanAngleSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryPanAngleSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryPanAngleSlider_changed(e);
+          }
+        }
+      });
+      postSymmetryPanAngleSlider.setVisible(false);
+      panel_34.add(postSymmetryPanAngleSlider);
+
+      JLabel postSymmetryTiltLbl = new JLabel();
+      postSymmetryTiltLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryTiltREd_reset();
+          }
+        }
+      });
+
+      postSymmetryTiltLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryTiltLbl.setName("postSymmetryTiltLbl");
+      postSymmetryTiltLbl.setText("Tilt");
+      postSymmetryTiltLbl.setToolTipText("Polyhedral symmetry: tilt of the polyhedron about the x axis in degrees, after the spin (Rotation) about z");
+      postSymmetryTiltLbl.setSize(new Dimension(94, 22));
+      postSymmetryTiltLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryTiltLbl.setLocation(new Point(488, 2));
+      postSymmetryTiltLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryTiltLbl.setBounds(436, 106, 94, 22);
+      postSymmetryTiltLbl.setVisible(false);
+      panel_34.add(postSymmetryTiltLbl);
+
+      postSymmetryTiltREd = new JWFNumberField();
+      postSymmetryTiltREd.setLinkedLabelControlName("postSymmetryTiltLbl");
+      postSymmetryTiltREd.setValueStep(1.0);
+      postSymmetryTiltREd.setText("");
+      postSymmetryTiltREd.setSize(new Dimension(100, 24));
+      postSymmetryTiltREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryTiltREd.setLocation(new Point(584, 2));
+      postSymmetryTiltREd.setLinkedMotionControlName("postSymmetryTiltSlider");
+      postSymmetryTiltREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryTiltREd.setEditable(true);
+      postSymmetryTiltREd.setBounds(532, 106, 100, 24);
+      postSymmetryTiltREd.setMotionPropertyName("postSymmetryTilt");
+      postSymmetryTiltREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryTiltREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryTiltREd.isMouseAdjusting() || postSymmetryTiltREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryTiltSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryTiltREd_changed();
+          }
+        }
+      });
+      postSymmetryTiltREd.setVisible(false);
+      panel_34.add(postSymmetryTiltREd);
+
+      postSymmetryTiltSlider = new JSlider();
+      postSymmetryTiltSlider.setValue(0);
+      postSymmetryTiltSlider.setSize(new Dimension(220, 19));
+      postSymmetryTiltSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryTiltSlider.setName("postSymmetryTiltSlider");
+      postSymmetryTiltSlider.setMinimum(-180);
+      postSymmetryTiltSlider.setMaximum(180);
+      postSymmetryTiltSlider.setLocation(new Point(686, 2));
+      postSymmetryTiltSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryTiltSlider.setBounds(634, 106, 220, 24);
+      postSymmetryTiltSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryTiltSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryTiltSlider_changed(e);
+          }
+        }
+      });
+      postSymmetryTiltSlider.setVisible(false);
+      panel_34.add(postSymmetryTiltSlider);
+
+      postSymmetryHyperViewCmb = new JComboBox();
+      postSymmetryHyperViewCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryHyperViewCmb.setToolTipText("Hyperbolic tilings: the model the tiling is shown in - Poincare disk, upper half-plane (boundary line below, tiles growing upwards) or band (an endless strip)");
+      postSymmetryHyperViewCmb.setBounds(256, 6, 170, 24);
+      postSymmetryHyperViewCmb.addItem(org.jwildfire.create.tina.base.HyperbolicView.DISK);
+      postSymmetryHyperViewCmb.addItem(org.jwildfire.create.tina.base.HyperbolicView.HALF_PLANE);
+      postSymmetryHyperViewCmb.addItem(org.jwildfire.create.tina.base.HyperbolicView.BAND);
+      postSymmetryHyperViewCmb.addItemListener(new ItemListener() {
+        public void itemStateChanged(ItemEvent e) {
+          if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
+            tinaController.getFlameControls().postSymmetryHyperViewCmb_changed();
+          }
+        }
+      });
+      postSymmetryHyperViewCmb.setVisible(false);
+      panel_34.add(postSymmetryHyperViewCmb);
+
+      JLabel postSymmetryLayersLbl = new JLabel();
+      postSymmetryLayersLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryLayersREd_reset();
+          }
+        }
+      });
+
+      postSymmetryLayersLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryLayersLbl.setName("postSymmetryLayersLbl");
+      postSymmetryLayersLbl.setText("Layers");
+      postSymmetryLayersLbl.setToolTipText("Space groups: number of cell layers along c (into the depth). 1 = one layer of cells; more for a thick crystal seen with a 3D camera.");
+      postSymmetryLayersLbl.setSize(new Dimension(94, 22));
+      postSymmetryLayersLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryLayersLbl.setLocation(new Point(488, 2));
+      postSymmetryLayersLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryLayersLbl.setBounds(6, 106, 94, 22);
+      postSymmetryLayersLbl.setVisible(false);
+      panel_34.add(postSymmetryLayersLbl);
+
+      postSymmetryLayersREd = new JWFNumberField();
+      postSymmetryLayersREd.setLinkedLabelControlName("postSymmetryLayersLbl");
+      postSymmetryLayersREd.setValueStep(1.0);
+      postSymmetryLayersREd.setOnlyIntegers(true);
+      postSymmetryLayersREd.setMinValue(1);
+      postSymmetryLayersREd.setHasMinValue(true);
+      postSymmetryLayersREd.setMaxValue(64);
+      postSymmetryLayersREd.setHasMaxValue(true);
+      postSymmetryLayersREd.setText("");
+      postSymmetryLayersREd.setSize(new Dimension(100, 24));
+      postSymmetryLayersREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryLayersREd.setLocation(new Point(584, 2));
+      postSymmetryLayersREd.setLinkedMotionControlName("postSymmetryLayersSlider");
+      postSymmetryLayersREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryLayersREd.setEditable(true);
+      postSymmetryLayersREd.setBounds(102, 106, 100, 24);
+      postSymmetryLayersREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryLayersREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryLayersREd.isMouseAdjusting() || postSymmetryLayersREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryLayersSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryLayersREd_changed();
+          }
+        }
+      });
+      postSymmetryLayersREd.setVisible(false);
+      panel_34.add(postSymmetryLayersREd);
+
+      postSymmetryLayersSlider = new JSlider();
+      postSymmetryLayersSlider.setValue(1);
+      postSymmetryLayersSlider.setSize(new Dimension(220, 19));
+      postSymmetryLayersSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryLayersSlider.setName("postSymmetryLayersSlider");
+      postSymmetryLayersSlider.setMinimum(1);
+      postSymmetryLayersSlider.setMaximum(16);
+      postSymmetryLayersSlider.setLocation(new Point(686, 2));
+      postSymmetryLayersSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryLayersSlider.setBounds(204, 106, 220, 24);
+      postSymmetryLayersSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryLayersSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryLayersSlider_changed(e);
+          }
+        }
+      });
+      postSymmetryLayersSlider.setVisible(false);
+      panel_34.add(postSymmetryLayersSlider);
+
+      JLabel postSymmetryCRatioLbl = new JLabel();
+      postSymmetryCRatioLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryCRatioREd_reset();
+          }
+        }
+      });
+
+      postSymmetryCRatioLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryCRatioLbl.setName("postSymmetryCRatioLbl");
+      postSymmetryCRatioLbl.setText("c / a");
+      postSymmetryCRatioLbl.setToolTipText("Space groups: length of the third cell edge relative to the first (not for cubic groups)");
+      postSymmetryCRatioLbl.setSize(new Dimension(94, 22));
+      postSymmetryCRatioLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryCRatioLbl.setLocation(new Point(488, 2));
+      postSymmetryCRatioLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryCRatioLbl.setBounds(866, 106, 94, 22);
+      postSymmetryCRatioLbl.setVisible(false);
+      panel_34.add(postSymmetryCRatioLbl);
+
+      postSymmetryCRatioREd = new JWFNumberField();
+      postSymmetryCRatioREd.setLinkedLabelControlName("postSymmetryCRatioLbl");
+      postSymmetryCRatioREd.setValueStep(0.05);
+      postSymmetryCRatioREd.setText("");
+      postSymmetryCRatioREd.setSize(new Dimension(100, 24));
+      postSymmetryCRatioREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryCRatioREd.setLocation(new Point(584, 2));
+      postSymmetryCRatioREd.setLinkedMotionControlName("postSymmetryCRatioSlider");
+      postSymmetryCRatioREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryCRatioREd.setEditable(true);
+      postSymmetryCRatioREd.setBounds(962, 106, 100, 24);
+      postSymmetryCRatioREd.setMotionPropertyName("postSymmetryCRatio");
+      postSymmetryCRatioREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryCRatioREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryCRatioREd.isMouseAdjusting() || postSymmetryCRatioREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryCRatioSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryCRatioREd_changed();
+          }
+        }
+      });
+      postSymmetryCRatioREd.setVisible(false);
+      panel_34.add(postSymmetryCRatioREd);
+
+      postSymmetryCRatioSlider = new JSlider();
+      postSymmetryCRatioSlider.setValue(250);
+      postSymmetryCRatioSlider.setSize(new Dimension(220, 19));
+      postSymmetryCRatioSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryCRatioSlider.setName("postSymmetryCRatioSlider");
+      postSymmetryCRatioSlider.setMinimum(250);
+      postSymmetryCRatioSlider.setMaximum(50000);
+      postSymmetryCRatioSlider.setLocation(new Point(686, 2));
+      postSymmetryCRatioSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryCRatioSlider.setBounds(1064, 106, 120, 24);
+      postSymmetryCRatioSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryCRatioSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryCRatioSlider_changed(e);
+          }
+        }
+      });
+      postSymmetryCRatioSlider.setVisible(false);
+      panel_34.add(postSymmetryCRatioSlider);
+
+      postSymmetrySpaceGroupCmb = new JComboBox();
+      postSymmetrySpaceGroupCmb.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetrySpaceGroupCmb.setToolTipText("Space groups: one of the 230 crystallographic space groups (number and short Hermann-Mauguin symbol), in the standard setting of the International Tables");
+      postSymmetrySpaceGroupCmb.setBounds(256, 6, 170, 24);
+      postSymmetrySpaceGroupCmb.setMaximumRowCount(24);
+      for (int i = 1; i <= 230; i++) {
+        postSymmetrySpaceGroupCmb.addItem(i + "  " + org.jwildfire.create.tina.render.SpaceGroupData.SYMBOLS[i - 1]);
+      }
+      postSymmetrySpaceGroupCmb.addItemListener(new ItemListener() {
+        public void itemStateChanged(ItemEvent e) {
+          if (e.getStateChange() == ItemEvent.SELECTED && tinaController != null) {
+            tinaController.getFlameControls().postSymmetrySpaceGroupCmb_changed();
+          }
+        }
+      });
+      postSymmetrySpaceGroupCmb.setVisible(false);
+      panel_34.add(postSymmetrySpaceGroupCmb);
+
+      JLabel postSymmetryPhasonLbl = new JLabel();
+      postSymmetryPhasonLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryPhasonREd_reset();
+          }
+        }
+      });
+
+      postSymmetryPhasonLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryPhasonLbl.setName("postSymmetryPhasonLbl");
+      postSymmetryPhasonLbl.setText("Phason");
+      postSymmetryPhasonLbl.setToolTipText("Quasiperiodic tilings: phason shift. 0 = the tiling symmetric about the centre; other values give other tilings of the same kind (period 1). Animate it for phason flips.");
+      postSymmetryPhasonLbl.setSize(new Dimension(94, 22));
+      postSymmetryPhasonLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryPhasonLbl.setLocation(new Point(488, 2));
+      postSymmetryPhasonLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPhasonLbl.setBounds(436, 81, 94, 22);
+      postSymmetryPhasonLbl.setVisible(false);
+      panel_34.add(postSymmetryPhasonLbl);
+
+      postSymmetryPhasonREd = new JWFNumberField();
+      postSymmetryPhasonREd.setLinkedLabelControlName("postSymmetryPhasonLbl");
+      postSymmetryPhasonREd.setValueStep(0.01);
+      postSymmetryPhasonREd.setText("");
+      postSymmetryPhasonREd.setSize(new Dimension(100, 24));
+      postSymmetryPhasonREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryPhasonREd.setLocation(new Point(584, 2));
+      postSymmetryPhasonREd.setLinkedMotionControlName("postSymmetryPhasonSlider");
+      postSymmetryPhasonREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryPhasonREd.setEditable(true);
+      postSymmetryPhasonREd.setBounds(532, 81, 100, 24);
+      postSymmetryPhasonREd.setMotionPropertyName("postSymmetryPhason");
+      postSymmetryPhasonREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryPhasonREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryPhasonREd.isMouseAdjusting() || postSymmetryPhasonREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryPhasonSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryPhasonREd_changed();
+          }
+        }
+      });
+      postSymmetryPhasonREd.setVisible(false);
+      panel_34.add(postSymmetryPhasonREd);
+
+      postSymmetryPhasonSlider = new JSlider();
+      postSymmetryPhasonSlider.setValue(0);
+      postSymmetryPhasonSlider.setSize(new Dimension(220, 19));
+      postSymmetryPhasonSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryPhasonSlider.setName("postSymmetryPhasonSlider");
+      postSymmetryPhasonSlider.setMinimum(-100);
+      postSymmetryPhasonSlider.setMaximum(100);
+      postSymmetryPhasonSlider.setLocation(new Point(686, 2));
+      postSymmetryPhasonSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPhasonSlider.setBounds(634, 81, 220, 24);
+      postSymmetryPhasonSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryPhasonSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryPhasonSlider_changed(e);
+          }
+        }
+      });
+      postSymmetryPhasonSlider.setVisible(false);
+      panel_34.add(postSymmetryPhasonSlider);
+
+      JLabel postSymmetryPhasonAngleLbl = new JLabel();
+      postSymmetryPhasonAngleLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryPhasonAngleREd_reset();
+          }
+        }
+      });
+
+      postSymmetryPhasonAngleLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryPhasonAngleLbl.setName("postSymmetryPhasonAngleLbl");
+      postSymmetryPhasonAngleLbl.setText("Phason angle");
+      postSymmetryPhasonAngleLbl.setToolTipText("Quasiperiodic tilings: direction of the phason shift, in degrees");
+      postSymmetryPhasonAngleLbl.setSize(new Dimension(94, 22));
+      postSymmetryPhasonAngleLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryPhasonAngleLbl.setLocation(new Point(488, 2));
+      postSymmetryPhasonAngleLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPhasonAngleLbl.setBounds(436, 106, 94, 22);
+      postSymmetryPhasonAngleLbl.setVisible(false);
+      panel_34.add(postSymmetryPhasonAngleLbl);
+
+      postSymmetryPhasonAngleREd = new JWFNumberField();
+      postSymmetryPhasonAngleREd.setLinkedLabelControlName("postSymmetryPhasonAngleLbl");
+      postSymmetryPhasonAngleREd.setValueStep(5.0);
+      postSymmetryPhasonAngleREd.setText("");
+      postSymmetryPhasonAngleREd.setSize(new Dimension(100, 24));
+      postSymmetryPhasonAngleREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryPhasonAngleREd.setLocation(new Point(584, 2));
+      postSymmetryPhasonAngleREd.setLinkedMotionControlName("postSymmetryPhasonAngleSlider");
+      postSymmetryPhasonAngleREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryPhasonAngleREd.setEditable(true);
+      postSymmetryPhasonAngleREd.setBounds(532, 106, 100, 24);
+      postSymmetryPhasonAngleREd.setMotionPropertyName("postSymmetryPhasonAngle");
+      postSymmetryPhasonAngleREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryPhasonAngleREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryPhasonAngleREd.isMouseAdjusting() || postSymmetryPhasonAngleREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryPhasonAngleSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryPhasonAngleREd_changed();
+          }
+        }
+      });
+      postSymmetryPhasonAngleREd.setVisible(false);
+      panel_34.add(postSymmetryPhasonAngleREd);
+
+      postSymmetryPhasonAngleSlider = new JSlider();
+      postSymmetryPhasonAngleSlider.setValue(0);
+      postSymmetryPhasonAngleSlider.setSize(new Dimension(220, 19));
+      postSymmetryPhasonAngleSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryPhasonAngleSlider.setName("postSymmetryPhasonAngleSlider");
+      postSymmetryPhasonAngleSlider.setMinimum(-180);
+      postSymmetryPhasonAngleSlider.setMaximum(180);
+      postSymmetryPhasonAngleSlider.setLocation(new Point(686, 2));
+      postSymmetryPhasonAngleSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryPhasonAngleSlider.setBounds(634, 106, 220, 24);
+      postSymmetryPhasonAngleSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryPhasonAngleSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryPhasonAngleSlider_changed(e);
+          }
+        }
+      });
+      postSymmetryPhasonAngleSlider.setVisible(false);
+      panel_34.add(postSymmetryPhasonAngleSlider);
+
+      JLabel postSymmetryHyperPLbl = new JLabel();
+      postSymmetryHyperPLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryHyperPREd_reset();
+          }
+        }
+      });
+
+      postSymmetryHyperPLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryHyperPLbl.setName("postSymmetryHyperPLbl");
+      postSymmetryHyperPLbl.setText("Tile sides p");
+      postSymmetryHyperPLbl.setToolTipText("Hyperbolic tilings {p, q}: sides of every tile (3-24). (p - 2)(q - 2) must exceed 4; q is raised if it does not.");
+      postSymmetryHyperPLbl.setSize(new Dimension(94, 22));
+      postSymmetryHyperPLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryHyperPLbl.setLocation(new Point(488, 2));
+      postSymmetryHyperPLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryHyperPLbl.setBounds(6, 106, 94, 22);
+      panel_34.add(postSymmetryHyperPLbl);
+
+      postSymmetryHyperPREd = new JWFNumberField();
+      postSymmetryHyperPREd.setLinkedLabelControlName("postSymmetryHyperPLbl");
+      postSymmetryHyperPREd.setValueStep(1.0);
+      postSymmetryHyperPREd.setOnlyIntegers(true);
+      postSymmetryHyperPREd.setMinValue(3);
+      postSymmetryHyperPREd.setHasMinValue(true);
+      postSymmetryHyperPREd.setMaxValue(24);
+      postSymmetryHyperPREd.setHasMaxValue(true);
+      postSymmetryHyperPREd.setText("");
+      postSymmetryHyperPREd.setSize(new Dimension(100, 24));
+      postSymmetryHyperPREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryHyperPREd.setLocation(new Point(584, 2));
+      postSymmetryHyperPREd.setLinkedMotionControlName("postSymmetryHyperPSlider");
+      postSymmetryHyperPREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryHyperPREd.setEditable(true);
+      postSymmetryHyperPREd.setBounds(102, 106, 100, 24);
+      postSymmetryHyperPREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryHyperPREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryHyperPREd.isMouseAdjusting() || postSymmetryHyperPREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryHyperPSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryHyperPREd_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryHyperPREd);
+
+      postSymmetryHyperPSlider = new JSlider();
+      postSymmetryHyperPSlider.setValue(3);
+      postSymmetryHyperPSlider.setSize(new Dimension(220, 19));
+      postSymmetryHyperPSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryHyperPSlider.setName("postSymmetryHyperPSlider");
+      postSymmetryHyperPSlider.setMinimum(3);
+      postSymmetryHyperPSlider.setMaximum(24);
+      postSymmetryHyperPSlider.setLocation(new Point(686, 2));
+      postSymmetryHyperPSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryHyperPSlider.setBounds(204, 106, 220, 24);
+      postSymmetryHyperPSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryHyperPSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryHyperPSlider_changed(e);
+          }
+        }
+      });
+      panel_34.add(postSymmetryHyperPSlider);
+
+      JLabel postSymmetryHyperQLbl = new JLabel();
+      postSymmetryHyperQLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryHyperQREd_reset();
+          }
+        }
+      });
+
+      postSymmetryHyperQLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryHyperQLbl.setName("postSymmetryHyperQLbl");
+      postSymmetryHyperQLbl.setText("Tiles at vertex q");
+      postSymmetryHyperQLbl.setToolTipText("Hyperbolic tilings {p, q}: tiles meeting at every vertex (3-24). Popular: {7,3}, {4,5}, {8,3}, {6,4}.");
+      postSymmetryHyperQLbl.setSize(new Dimension(94, 22));
+      postSymmetryHyperQLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryHyperQLbl.setLocation(new Point(488, 2));
+      postSymmetryHyperQLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryHyperQLbl.setBounds(866, 106, 94, 22);
+      panel_34.add(postSymmetryHyperQLbl);
+
+      postSymmetryHyperQREd = new JWFNumberField();
+      postSymmetryHyperQREd.setLinkedLabelControlName("postSymmetryHyperQLbl");
+      postSymmetryHyperQREd.setValueStep(1.0);
+      postSymmetryHyperQREd.setOnlyIntegers(true);
+      postSymmetryHyperQREd.setMinValue(3);
+      postSymmetryHyperQREd.setHasMinValue(true);
+      postSymmetryHyperQREd.setMaxValue(24);
+      postSymmetryHyperQREd.setHasMaxValue(true);
+      postSymmetryHyperQREd.setText("");
+      postSymmetryHyperQREd.setSize(new Dimension(100, 24));
+      postSymmetryHyperQREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryHyperQREd.setLocation(new Point(584, 2));
+      postSymmetryHyperQREd.setLinkedMotionControlName("postSymmetryHyperQSlider");
+      postSymmetryHyperQREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryHyperQREd.setEditable(true);
+      postSymmetryHyperQREd.setBounds(962, 106, 100, 24);
+      postSymmetryHyperQREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryHyperQREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryHyperQREd.isMouseAdjusting() || postSymmetryHyperQREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryHyperQSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryHyperQREd_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryHyperQREd);
+
+      postSymmetryHyperQSlider = new JSlider();
+      postSymmetryHyperQSlider.setValue(3);
+      postSymmetryHyperQSlider.setSize(new Dimension(220, 19));
+      postSymmetryHyperQSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryHyperQSlider.setName("postSymmetryHyperQSlider");
+      postSymmetryHyperQSlider.setMinimum(3);
+      postSymmetryHyperQSlider.setMaximum(24);
+      postSymmetryHyperQSlider.setLocation(new Point(686, 2));
+      postSymmetryHyperQSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryHyperQSlider.setBounds(1064, 106, 120, 24);
+      postSymmetryHyperQSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryHyperQSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryHyperQSlider_changed(e);
+          }
+        }
+      });
+      panel_34.add(postSymmetryHyperQSlider);
+
+      postSymmetryCutCBx = new JCheckBox("Cut (no overlap)");
+      postSymmetryCutCBx.setToolTipText("Cut the flame to one fundamental region before copying, so the copies fit edge to edge instead of overlapping (point, axis and wallpaper symmetry)");
+      postSymmetryCutCBx.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryCutCBx.setBounds(866, 8, 318, 18);
+      postSymmetryCutCBx.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryCutCBx_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryCutCBx);
+
+      JLabel postSymmetryCutAngleLbl = new JLabel();
+      postSymmetryCutAngleLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryCutAngleREd_reset();
+          }
+        }
+      });
+
+      postSymmetryCutAngleLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryCutAngleLbl.setName("postSymmetryCutAngleLbl");
+      postSymmetryCutAngleLbl.setText("Cut angle");
+      postSymmetryCutAngleLbl.setToolTipText("Cut: direction (degrees) of the region that is kept, seen from the symmetry centre. Turns the cut wedge or picks the cell of a mirror group.");
+      postSymmetryCutAngleLbl.setSize(new Dimension(94, 22));
+      postSymmetryCutAngleLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryCutAngleLbl.setLocation(new Point(488, 2));
+      postSymmetryCutAngleLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryCutAngleLbl.setBounds(866, 31, 94, 22);
+      panel_34.add(postSymmetryCutAngleLbl);
+
+      postSymmetryCutAngleREd = new JWFNumberField();
+      postSymmetryCutAngleREd.setLinkedLabelControlName("postSymmetryCutAngleLbl");
+      postSymmetryCutAngleREd.setValueStep(5.0);
+      postSymmetryCutAngleREd.setText("");
+      postSymmetryCutAngleREd.setSize(new Dimension(100, 24));
+      postSymmetryCutAngleREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryCutAngleREd.setLocation(new Point(584, 2));
+      postSymmetryCutAngleREd.setLinkedMotionControlName("postSymmetryCutAngleSlider");
+      postSymmetryCutAngleREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryCutAngleREd.setEditable(true);
+      postSymmetryCutAngleREd.setBounds(962, 31, 100, 24);
+      postSymmetryCutAngleREd.setMotionPropertyName("postSymmetryCutAngle");
+      postSymmetryCutAngleREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryCutAngleREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryCutAngleREd.isMouseAdjusting() || postSymmetryCutAngleREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryCutAngleSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryCutAngleREd_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryCutAngleREd);
+
+      postSymmetryCutAngleSlider = new JSlider();
+      postSymmetryCutAngleSlider.setValue(0);
+      postSymmetryCutAngleSlider.setSize(new Dimension(220, 19));
+      postSymmetryCutAngleSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryCutAngleSlider.setName("postSymmetryCutAngleSlider");
+      postSymmetryCutAngleSlider.setMinimum(-360);
+      postSymmetryCutAngleSlider.setMaximum(360);
+      postSymmetryCutAngleSlider.setLocation(new Point(686, 2));
+      postSymmetryCutAngleSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryCutAngleSlider.setBounds(1064, 31, 120, 24);
+      postSymmetryCutAngleSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryCutAngleSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryCutAngleSlider_changed(e);
+          }
+        }
+      });
+      panel_34.add(postSymmetryCutAngleSlider);
+
+      JLabel postSymmetryCutOffsetLbl = new JLabel();
+      postSymmetryCutOffsetLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryCutOffsetREd_reset();
+          }
+        }
+      });
+
+      postSymmetryCutOffsetLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryCutOffsetLbl.setName("postSymmetryCutOffsetLbl");
+      postSymmetryCutOffsetLbl.setText("Cut offset");
+      postSymmetryCutOffsetLbl.setToolTipText("Cut, wallpaper groups: distance of the kept region from the centre, in lattice cells (0..1). Changes the shape of the cells of rotation groups.");
+      postSymmetryCutOffsetLbl.setSize(new Dimension(94, 22));
+      postSymmetryCutOffsetLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryCutOffsetLbl.setLocation(new Point(488, 2));
+      postSymmetryCutOffsetLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryCutOffsetLbl.setBounds(866, 56, 94, 22);
+      panel_34.add(postSymmetryCutOffsetLbl);
+
+      postSymmetryCutOffsetREd = new JWFNumberField();
+      postSymmetryCutOffsetREd.setLinkedLabelControlName("postSymmetryCutOffsetLbl");
+      postSymmetryCutOffsetREd.setValueStep(0.05);
+      postSymmetryCutOffsetREd.setText("");
+      postSymmetryCutOffsetREd.setSize(new Dimension(100, 24));
+      postSymmetryCutOffsetREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryCutOffsetREd.setLocation(new Point(584, 2));
+      postSymmetryCutOffsetREd.setLinkedMotionControlName("postSymmetryCutOffsetSlider");
+      postSymmetryCutOffsetREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryCutOffsetREd.setEditable(true);
+      postSymmetryCutOffsetREd.setBounds(962, 56, 100, 24);
+      postSymmetryCutOffsetREd.setMotionPropertyName("postSymmetryCutOffset");
+      postSymmetryCutOffsetREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryCutOffsetREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryCutOffsetREd.isMouseAdjusting() || postSymmetryCutOffsetREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryCutOffsetSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryCutOffsetREd_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryCutOffsetREd);
+
+      postSymmetryCutOffsetSlider = new JSlider();
+      postSymmetryCutOffsetSlider.setValue(0);
+      postSymmetryCutOffsetSlider.setSize(new Dimension(220, 19));
+      postSymmetryCutOffsetSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryCutOffsetSlider.setName("postSymmetryCutOffsetSlider");
+      postSymmetryCutOffsetSlider.setMinimum(0);
+      postSymmetryCutOffsetSlider.setMaximum(100);
+      postSymmetryCutOffsetSlider.setLocation(new Point(686, 2));
+      postSymmetryCutOffsetSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryCutOffsetSlider.setBounds(1064, 56, 120, 24);
+      postSymmetryCutOffsetSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryCutOffsetSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryCutOffsetSlider_changed(e);
+          }
+        }
+      });
+      panel_34.add(postSymmetryCutOffsetSlider);
+
+      JLabel postSymmetryGapLbl = new JLabel();
+      postSymmetryGapLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryGapREd_reset();
+          }
+        }
+      });
+
+      postSymmetryGapLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryGapLbl.setName("postSymmetryGapLbl");
+      postSymmetryGapLbl.setText("Gap");
+      postSymmetryGapLbl.setToolTipText("Cut: width of the empty band left along every cut edge, like grout between tiles (flame units)");
+      postSymmetryGapLbl.setSize(new Dimension(94, 22));
+      postSymmetryGapLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryGapLbl.setLocation(new Point(488, 2));
+      postSymmetryGapLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryGapLbl.setBounds(866, 81, 94, 22);
+      panel_34.add(postSymmetryGapLbl);
+
+      postSymmetryGapREd = new JWFNumberField();
+      postSymmetryGapREd.setLinkedLabelControlName("postSymmetryGapLbl");
+      postSymmetryGapREd.setValueStep(0.01);
+      postSymmetryGapREd.setText("");
+      postSymmetryGapREd.setSize(new Dimension(100, 24));
+      postSymmetryGapREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryGapREd.setLocation(new Point(584, 2));
+      postSymmetryGapREd.setLinkedMotionControlName("postSymmetryGapSlider");
+      postSymmetryGapREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryGapREd.setEditable(true);
+      postSymmetryGapREd.setBounds(962, 81, 100, 24);
+      postSymmetryGapREd.setMotionPropertyName("postSymmetryGap");
+      postSymmetryGapREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryGapREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryGapREd.isMouseAdjusting() || postSymmetryGapREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryGapSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryGapREd_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryGapREd);
+
+      postSymmetryGapSlider = new JSlider();
+      postSymmetryGapSlider.setValue(0);
+      postSymmetryGapSlider.setSize(new Dimension(220, 19));
+      postSymmetryGapSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryGapSlider.setName("postSymmetryGapSlider");
+      postSymmetryGapSlider.setMinimum(0);
+      postSymmetryGapSlider.setMaximum(1000);
+      postSymmetryGapSlider.setLocation(new Point(686, 2));
+      postSymmetryGapSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryGapSlider.setBounds(1064, 81, 120, 24);
+      postSymmetryGapSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryGapSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryGapSlider_changed(e);
+          }
+        }
+      });
+      panel_34.add(postSymmetryGapSlider);
+
+      JLabel postSymmetryAngleLbl = new JLabel();
+      postSymmetryAngleLbl.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mouseClicked(MouseEvent e) {
+          if (e.getClickCount() == 2) {
+            tinaController.saveUndoPoint();
+            tinaController.getFlameControls().postSymmetryAngleREd_reset();
+          }
+        }
+      });
+
+      postSymmetryAngleLbl.setCursor(Cursor.getPredefinedCursor(Cursor.HAND_CURSOR));
+      postSymmetryAngleLbl.setName("postSymmetryAngleLbl");
+      postSymmetryAngleLbl.setText("Lattice angle");
+      postSymmetryAngleLbl.setToolTipText("Wallpaper groups p1 and p2: angle between the lattice vectors in degrees");
+      postSymmetryAngleLbl.setSize(new Dimension(94, 22));
+      postSymmetryAngleLbl.setPreferredSize(new Dimension(94, 22));
+      postSymmetryAngleLbl.setLocation(new Point(488, 2));
+      postSymmetryAngleLbl.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryAngleLbl.setBounds(436, 106, 94, 22);
+      panel_34.add(postSymmetryAngleLbl);
+
+      postSymmetryAngleREd = new JWFNumberField();
+      postSymmetryAngleREd.setLinkedLabelControlName("postSymmetryAngleLbl");
+      postSymmetryAngleREd.setValueStep(1.0);
+      postSymmetryAngleREd.setText("");
+      postSymmetryAngleREd.setSize(new Dimension(100, 24));
+      postSymmetryAngleREd.setPreferredSize(new Dimension(100, 24));
+      postSymmetryAngleREd.setLocation(new Point(584, 2));
+      postSymmetryAngleREd.setLinkedMotionControlName("postSymmetryAngleSlider");
+      postSymmetryAngleREd.setFont(Prefs.getPrefs().getFont("Dialog", Font.PLAIN, 10));
+      postSymmetryAngleREd.setEditable(true);
+      postSymmetryAngleREd.setBounds(532, 106, 100, 24);
+      postSymmetryAngleREd.setMotionPropertyName("postSymmetryAngle");
+      postSymmetryAngleREd.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          tinaController.getFlameControls().editMotionCurve(e);
+        }
+      });
+      postSymmetryAngleREd.addChangeListener(new ChangeListener() {
+        public void stateChanged(ChangeEvent e) {
+          if (tinaController != null) {
+            if (!postSymmetryAngleREd.isMouseAdjusting() || postSymmetryAngleREd.getMouseChangeCount() == 0) {
+              if (!postSymmetryAngleSlider.getValueIsAdjusting()) {
+                tinaController.saveUndoPoint();
+              }
+            }
+            tinaController.getFlameControls().postSymmetryAngleREd_changed();
+          }
+        }
+      });
+      panel_34.add(postSymmetryAngleREd);
+
+      postSymmetryAngleSlider = new JSlider();
+      postSymmetryAngleSlider.setValue(10);
+      postSymmetryAngleSlider.setSize(new Dimension(220, 19));
+      postSymmetryAngleSlider.setPreferredSize(new Dimension(220, 19));
+      postSymmetryAngleSlider.setName("postSymmetryAngleSlider");
+      postSymmetryAngleSlider.setMinimum(10);
+      postSymmetryAngleSlider.setMaximum(170);
+      postSymmetryAngleSlider.setLocation(new Point(686, 2));
+      postSymmetryAngleSlider.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      postSymmetryAngleSlider.setBounds(634, 106, 220, 24);
+      postSymmetryAngleSlider.addMouseListener(new MouseAdapter() {
+        @Override
+        public void mousePressed(MouseEvent e) {
+          tinaController.saveUndoPoint();
+        }
+      });
+      postSymmetryAngleSlider.addChangeListener(new javax.swing.event.ChangeListener() {
+        public void stateChanged(javax.swing.event.ChangeEvent e) {
+          if (tinaController != null) {
+            tinaController.getFlameControls().postSymmetryAngleSlider_changed(e);
+          }
+        }
+      });
+      panel_34.add(postSymmetryAngleSlider);
       panel_34.add(getResetPostSymmetrySettingsBtn());
     }
     return panel_34;
@@ -15587,6 +19463,22 @@ public class MainEditorFrame extends JFrame {
 
   public JSlider getPostSymmetryCentreYSlider() {
     return postSymmetryCentreYSlider;
+  }
+
+  public JWFNumberField getPostSymmetryAspectREd() {
+    return postSymmetryAspectREd;
+  }
+
+  public JSlider getPostSymmetryAspectSlider() {
+    return postSymmetryAspectSlider;
+  }
+
+  public JWFNumberField getPostSymmetryAngleREd() {
+    return postSymmetryAngleREd;
+  }
+
+  public JSlider getPostSymmetryAngleSlider() {
+    return postSymmetryAngleSlider;
   }
 
   private JPanel getPanel_78() {
@@ -19708,6 +23600,7 @@ public class MainEditorFrame extends JFrame {
       tinaSolidRenderingPane.addTab("Light settings", null, tinaSolidRenderingLightPnl, null);
       tinaSolidRenderingLightPnl.setLayout(null);
       tinaSolidRenderingLightPnl.add(getResetSolidRenderingMaterialsBtn());
+      tinaSolidRenderingLightPnl.add(getLightGlobesBtn());
 
       tinaSolidRenderingAddLightBtn = new JButton();
       tinaSolidRenderingAddLightBtn.addActionListener(new ActionListener() {
@@ -20745,6 +24638,37 @@ public class MainEditorFrame extends JFrame {
       resetSolidRenderingLightsBtn.setIcon(new ImageIcon(getClass().getResource("/org/jwildfire/swing/icons/new/edit-undo-6.png")));
     }
     return resetSolidRenderingLightsBtn;
+  }
+
+  // light globes: point lights in the scene (LightGlobesDialog)
+  private JButton lightGlobesBtn;
+  private LightGlobesDialog lightGlobesDialog;
+
+  private JButton getLightGlobesBtn() {
+    if (lightGlobesBtn == null) {
+      lightGlobesBtn = new JButton();
+      lightGlobesBtn.addActionListener(new ActionListener() {
+        public void actionPerformed(ActionEvent e) {
+          if (tinaController != null) {
+            if (lightGlobesDialog == null) {
+              lightGlobesDialog = new LightGlobesDialog(MainEditorFrame.this, tinaController);
+            }
+            else {
+              lightGlobesDialog.refreshList(0);
+            }
+            lightGlobesDialog.setVisible(true);
+          }
+        }
+      });
+      lightGlobesBtn.setToolTipText("Light globes: point lights in the scene, with a visible glow and shadows");
+      lightGlobesBtn.setText("Globes...");
+      lightGlobesBtn.setPreferredSize(new Dimension(125, 24));
+      lightGlobesBtn.setMinimumSize(new Dimension(100, 24));
+      lightGlobesBtn.setMaximumSize(new Dimension(32000, 24));
+      lightGlobesBtn.setFont(Prefs.getPrefs().getFont("Dialog", Font.BOLD, 10));
+      lightGlobesBtn.setBounds(948, 37, 100, 24);
+    }
+    return lightGlobesBtn;
   }
 
   public JComboBox getTinaSolidRenderingSelectedLightCmb() {

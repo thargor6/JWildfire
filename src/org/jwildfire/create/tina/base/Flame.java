@@ -257,6 +257,133 @@ public class Flame implements Assignable<Flame>, Serializable {
   @AnimAware
   private double postSymmetryRotation;
   private final MotionCurve postSymmetryRotationCurve = new MotionCurve();
+  private boolean reliefEnabled;
+  @AnimAware
+  private double reliefDepth;
+  private final MotionCurve reliefDepthCurve = new MotionCurve();
+  @AnimAware
+  private double reliefSoftness;
+  private final MotionCurve reliefSoftnessCurve = new MotionCurve();
+  @AnimAware
+  private double reliefAzimuth;
+  private final MotionCurve reliefAzimuthCurve = new MotionCurve();
+  @AnimAware
+  private double reliefElevation;
+  private final MotionCurve reliefElevationCurve = new MotionCurve();
+  @AnimAware
+  private double reliefAmbient;
+  private final MotionCurve reliefAmbientCurve = new MotionCurve();
+  @AnimAware
+  private double reliefSpecular;
+  private final MotionCurve reliefSpecularCurve = new MotionCurve();
+  @AnimAware
+  private double reliefShininess;
+  private final MotionCurve reliefShininessCurve = new MotionCurve();
+  @AnimAware
+  private double reliefTint;
+  private final MotionCurve reliefTintCurve = new MotionCurve();
+  private ConformalMapType conformalType;
+  private int conformalTwist;
+  private boolean conformalCut;
+  private boolean conformalEven;
+  @AnimAware
+  private double conformalCentreX;
+  private final MotionCurve conformalCentreXCurve = new MotionCurve();
+  @AnimAware
+  private double conformalCentreY;
+  private final MotionCurve conformalCentreYCurve = new MotionCurve();
+  @AnimAware
+  private double conformalScale;
+  private final MotionCurve conformalScaleCurve = new MotionCurve();
+  @AnimAware
+  private double conformalRotation;
+  private final MotionCurve conformalRotationCurve = new MotionCurve();
+  @AnimAware
+  private double conformalRatio;
+  private final MotionCurve conformalRatioCurve = new MotionCurve();
+  @AnimAware
+  private double conformalInnerRadius;
+  private final MotionCurve conformalInnerRadiusCurve = new MotionCurve();
+  @AnimAware
+  private double conformalZoom;
+  private final MotionCurve conformalZoomCurve = new MotionCurve();
+  @AnimAware
+  private double conformalPoleX;
+  private final MotionCurve conformalPoleXCurve = new MotionCurve();
+  @AnimAware
+  private double conformalPoleY;
+  private final MotionCurve conformalPoleYCurve = new MotionCurve();
+  private ContourMode contourMode;
+  private ContourLineColor contourLineColor;
+  private boolean contourPaper;
+  private int contourLevels;
+  @AnimAware
+  private double contourSoftness;
+  private final MotionCurve contourSoftnessCurve = new MotionCurve();
+  @AnimAware
+  private double contourThreshold;
+  private final MotionCurve contourThresholdCurve = new MotionCurve();
+  @AnimAware
+  private double contourLineWidth;
+  private final MotionCurve contourLineWidthCurve = new MotionCurve();
+  private TrailMode trailMode;
+  private int trailSamples;
+  @AnimAware
+  private double trailMaxLength;
+  private final MotionCurve trailMaxLengthCurve = new MotionCurve();
+  @AnimAware
+  private double trailTail;
+  private final MotionCurve trailTailCurve = new MotionCurve();
+  @AnimAware
+  private double trailFade;
+  private final MotionCurve trailFadeCurve = new MotionCurve();
+  private boolean trailPoints;
+  @AnimAware
+  private double trailParam1;
+  private final MotionCurve trailParam1Curve = new MotionCurve();
+  @AnimAware
+  private double trailParam2;
+  private final MotionCurve trailParam2Curve = new MotionCurve();
+
+  @AnimAware
+  private double postSymmetryAspect;
+  private final MotionCurve postSymmetryAspectCurve = new MotionCurve();
+  @AnimAware
+  private double postSymmetryAngle;
+  private final MotionCurve postSymmetryAngleCurve = new MotionCurve();
+  private boolean postSymmetryCut;
+  private int postSymmetryHyperP;
+  private int postSymmetrySpaceGroup;
+  private int postSymmetryLayers;
+  @AnimAware
+  private double postSymmetryCRatio;
+  private final MotionCurve postSymmetryCRatioCurve = new MotionCurve();
+  private HyperbolicView postSymmetryHyperView;
+  @AnimAware
+  private double postSymmetryTilt;
+  private final MotionCurve postSymmetryTiltCurve = new MotionCurve();
+  @AnimAware
+  private double postSymmetryPan;
+  private final MotionCurve postSymmetryPanCurve = new MotionCurve();
+  @AnimAware
+  private double postSymmetryPanAngle;
+  private final MotionCurve postSymmetryPanAngleCurve = new MotionCurve();
+  @AnimAware
+  private double postSymmetryPhason;
+  private final MotionCurve postSymmetryPhasonCurve = new MotionCurve();
+  @AnimAware
+  private double postSymmetryPhasonAngle;
+  private final MotionCurve postSymmetryPhasonAngleCurve = new MotionCurve();
+  private int postSymmetryHyperQ;
+  @AnimAware
+  private double postSymmetryCutAngle;
+  private final MotionCurve postSymmetryCutAngleCurve = new MotionCurve();
+  @AnimAware
+  private double postSymmetryCutOffset;
+  private final MotionCurve postSymmetryCutOffsetCurve = new MotionCurve();
+  @AnimAware
+  private double postSymmetryGap;
+  private final MotionCurve postSymmetryGapCurve = new MotionCurve();
 
   private Stereo3dMode stereo3dMode;
   private double stereo3dAngle;
@@ -303,6 +430,10 @@ public class Flame implements Assignable<Flame>, Serializable {
     resetPostBlurSettings();
     resetStereo3DSettings();
     resetPostSymmetrySettings();
+    resetTrailSettings();
+    resetReliefSettings();
+    resetContourSettings();
+    resetConformalSettings();
     resetMotionBlurSettings();
     resetSolidRenderSettings();
     channelMixerMode = ChannelMixerMode.OFF;
@@ -320,6 +451,56 @@ public class Flame implements Assignable<Flame>, Serializable {
     fps = Prefs.getPrefs().getTinaDefaultFPS();
   }
 
+  /** conformal post-map: off, defaults */
+  public void resetConformalSettings() {
+    conformalType = ConformalMapType.NONE;
+    conformalTwist = 1;
+    conformalCut = true;
+    conformalEven = true;
+    conformalCentreX = 0.0;
+    conformalCentreY = 0.0;
+    conformalScale = 1.0;
+    conformalRotation = 0.0;
+    conformalRatio = 4.0;
+    conformalInnerRadius = 0.5;
+    conformalZoom = 0.0;
+    conformalPoleX = 2.0;
+    conformalPoleY = 0.0;
+  }
+
+  public void resetContourSettings() {
+    contourMode = ContourMode.OFF;
+    contourLineColor = ContourLineColor.GRADIENT;
+    contourPaper = false;
+    contourLevels = 12;
+    contourSoftness = 4.0;
+    contourThreshold = 0.05;
+    contourLineWidth = 1.0;
+  }
+
+  public void resetReliefSettings() {
+    reliefEnabled = false;
+    reliefDepth = 10.0;
+    reliefSoftness = 2.0;
+    reliefAzimuth = 135.0;
+    reliefElevation = 45.0;
+    reliefAmbient = 0.3;
+    reliefSpecular = 0.4;
+    reliefShininess = 24.0;
+    reliefTint = 0.0;
+  }
+
+  public void resetTrailSettings() {
+    trailMode = TrailMode.OFF;
+    trailSamples = 8;
+    trailMaxLength = 0.0;
+    trailTail = 1.0;
+    trailFade = 0.0;
+    trailPoints = true;
+    trailParam1 = 0.0;
+    trailParam2 = 0.0;
+  }
+
   public void resetPostSymmetrySettings() {
     postSymmetryType = PostSymmetryType.NONE;
     postSymmetryOrder = 3;
@@ -327,6 +508,23 @@ public class Flame implements Assignable<Flame>, Serializable {
     postSymmetryCentreY = 0.0;
     postSymmetryDistance = 1.25;
     postSymmetryRotation = 6.0;
+    postSymmetryAspect = 1.0;
+    postSymmetryAngle = 75.0;
+    postSymmetryCut = false;
+    postSymmetryHyperP = 7;
+    postSymmetrySpaceGroup = 225;
+    postSymmetryLayers = 1;
+    postSymmetryCRatio = 1.0;
+    postSymmetryPhason = 0.0;
+    postSymmetryHyperView = HyperbolicView.DISK;
+    postSymmetryTilt = 0.0;
+    postSymmetryPan = 0.0;
+    postSymmetryPanAngle = 0.0;
+    postSymmetryPhasonAngle = 0.0;
+    postSymmetryHyperQ = 3;
+    postSymmetryCutAngle = 20.0;
+    postSymmetryCutOffset = 0.25;
+    postSymmetryGap = 0.0;
   }
 
   public void resetStereo3DSettings() {
@@ -895,6 +1093,96 @@ public class Flame implements Assignable<Flame>, Serializable {
     postSymmetryDistanceCurve.assign(pFlame.postSymmetryDistanceCurve);
     postSymmetryRotation = pFlame.postSymmetryRotation;
     postSymmetryRotationCurve.assign(pFlame.postSymmetryRotationCurve);
+    postSymmetryAspect = pFlame.postSymmetryAspect;
+    postSymmetryAspectCurve.assign(pFlame.postSymmetryAspectCurve);
+    postSymmetryAngle = pFlame.postSymmetryAngle;
+    postSymmetryAngleCurve.assign(pFlame.postSymmetryAngleCurve);
+    postSymmetryCut = pFlame.postSymmetryCut;
+    postSymmetryHyperP = pFlame.postSymmetryHyperP;
+    postSymmetrySpaceGroup = pFlame.postSymmetrySpaceGroup;
+    postSymmetryLayers = pFlame.postSymmetryLayers;
+    postSymmetryCRatio = pFlame.postSymmetryCRatio;
+    postSymmetryCRatioCurve.assign(pFlame.postSymmetryCRatioCurve);
+    postSymmetryPhason = pFlame.postSymmetryPhason;
+    postSymmetryHyperView = pFlame.postSymmetryHyperView;
+    postSymmetryTilt = pFlame.postSymmetryTilt;
+    postSymmetryTiltCurve.assign(pFlame.postSymmetryTiltCurve);
+    postSymmetryPan = pFlame.postSymmetryPan;
+    postSymmetryPanCurve.assign(pFlame.postSymmetryPanCurve);
+    postSymmetryPanAngle = pFlame.postSymmetryPanAngle;
+    postSymmetryPanAngleCurve.assign(pFlame.postSymmetryPanAngleCurve);
+    postSymmetryPhasonCurve.assign(pFlame.postSymmetryPhasonCurve);
+    postSymmetryPhasonAngle = pFlame.postSymmetryPhasonAngle;
+    postSymmetryPhasonAngleCurve.assign(pFlame.postSymmetryPhasonAngleCurve);
+    postSymmetryHyperQ = pFlame.postSymmetryHyperQ;
+    postSymmetryCutAngle = pFlame.postSymmetryCutAngle;
+    postSymmetryCutAngleCurve.assign(pFlame.postSymmetryCutAngleCurve);
+    postSymmetryCutOffset = pFlame.postSymmetryCutOffset;
+    postSymmetryCutOffsetCurve.assign(pFlame.postSymmetryCutOffsetCurve);
+    postSymmetryGap = pFlame.postSymmetryGap;
+    postSymmetryGapCurve.assign(pFlame.postSymmetryGapCurve);
+    reliefEnabled = pFlame.reliefEnabled;
+    reliefDepth = pFlame.reliefDepth;
+    reliefDepthCurve.assign(pFlame.reliefDepthCurve);
+    reliefSoftness = pFlame.reliefSoftness;
+    reliefSoftnessCurve.assign(pFlame.reliefSoftnessCurve);
+    reliefAzimuth = pFlame.reliefAzimuth;
+    reliefAzimuthCurve.assign(pFlame.reliefAzimuthCurve);
+    reliefElevation = pFlame.reliefElevation;
+    reliefElevationCurve.assign(pFlame.reliefElevationCurve);
+    reliefAmbient = pFlame.reliefAmbient;
+    reliefAmbientCurve.assign(pFlame.reliefAmbientCurve);
+    reliefSpecular = pFlame.reliefSpecular;
+    reliefSpecularCurve.assign(pFlame.reliefSpecularCurve);
+    reliefShininess = pFlame.reliefShininess;
+    reliefShininessCurve.assign(pFlame.reliefShininessCurve);
+    reliefTint = pFlame.reliefTint;
+    reliefTintCurve.assign(pFlame.reliefTintCurve);
+    conformalType = pFlame.conformalType;
+    conformalTwist = pFlame.conformalTwist;
+    conformalCut = pFlame.conformalCut;
+    conformalEven = pFlame.conformalEven;
+    conformalCentreX = pFlame.conformalCentreX;
+    conformalCentreXCurve.assign(pFlame.conformalCentreXCurve);
+    conformalCentreY = pFlame.conformalCentreY;
+    conformalCentreYCurve.assign(pFlame.conformalCentreYCurve);
+    conformalScale = pFlame.conformalScale;
+    conformalScaleCurve.assign(pFlame.conformalScaleCurve);
+    conformalRotation = pFlame.conformalRotation;
+    conformalRotationCurve.assign(pFlame.conformalRotationCurve);
+    conformalRatio = pFlame.conformalRatio;
+    conformalRatioCurve.assign(pFlame.conformalRatioCurve);
+    conformalInnerRadius = pFlame.conformalInnerRadius;
+    conformalInnerRadiusCurve.assign(pFlame.conformalInnerRadiusCurve);
+    conformalZoom = pFlame.conformalZoom;
+    conformalZoomCurve.assign(pFlame.conformalZoomCurve);
+    conformalPoleX = pFlame.conformalPoleX;
+    conformalPoleXCurve.assign(pFlame.conformalPoleXCurve);
+    conformalPoleY = pFlame.conformalPoleY;
+    conformalPoleYCurve.assign(pFlame.conformalPoleYCurve);
+    contourMode = pFlame.contourMode;
+    contourLineColor = pFlame.contourLineColor;
+    contourPaper = pFlame.contourPaper;
+    contourLevels = pFlame.contourLevels;
+    contourSoftness = pFlame.contourSoftness;
+    contourSoftnessCurve.assign(pFlame.contourSoftnessCurve);
+    contourThreshold = pFlame.contourThreshold;
+    contourThresholdCurve.assign(pFlame.contourThresholdCurve);
+    contourLineWidth = pFlame.contourLineWidth;
+    contourLineWidthCurve.assign(pFlame.contourLineWidthCurve);
+    trailMode = pFlame.trailMode;
+    trailSamples = pFlame.trailSamples;
+    trailMaxLength = pFlame.trailMaxLength;
+    trailMaxLengthCurve.assign(pFlame.trailMaxLengthCurve);
+    trailTail = pFlame.trailTail;
+    trailTailCurve.assign(pFlame.trailTailCurve);
+    trailFade = pFlame.trailFade;
+    trailFadeCurve.assign(pFlame.trailFadeCurve);
+    trailPoints = pFlame.trailPoints;
+    trailParam1 = pFlame.trailParam1;
+    trailParam1Curve.assign(pFlame.trailParam1Curve);
+    trailParam2 = pFlame.trailParam2;
+    trailParam2Curve.assign(pFlame.trailParam2Curve);
 
     stereo3dMode = pFlame.stereo3dMode;
     stereo3dAngle = pFlame.stereo3dAngle;
@@ -1025,6 +1313,50 @@ public class Flame implements Assignable<Flame>, Serializable {
         (fabs(postSymmetryCentreY - pFlame.postSymmetryCentreY) > EPSILON) || !postSymmetryCentreYCurve.isEqual(pFlame.postSymmetryCentreYCurve) ||
         (fabs(postSymmetryDistance - pFlame.postSymmetryDistance) > EPSILON) || !postSymmetryDistanceCurve.isEqual(pFlame.postSymmetryDistanceCurve) ||
         (fabs(postSymmetryRotation - pFlame.postSymmetryRotation) > EPSILON) || !postSymmetryRotationCurve.isEqual(pFlame.postSymmetryRotationCurve) ||
+        (fabs(postSymmetryAspect - pFlame.postSymmetryAspect) > EPSILON) || !postSymmetryAspectCurve.isEqual(pFlame.postSymmetryAspectCurve) ||
+        (fabs(postSymmetryAngle - pFlame.postSymmetryAngle) > EPSILON) || !postSymmetryAngleCurve.isEqual(pFlame.postSymmetryAngleCurve) ||
+        (postSymmetryCut != pFlame.postSymmetryCut) || (postSymmetryHyperP != pFlame.postSymmetryHyperP) ||
+        (postSymmetrySpaceGroup != pFlame.postSymmetrySpaceGroup) || (postSymmetryLayers != pFlame.postSymmetryLayers) ||
+        (fabs(postSymmetryCRatio - pFlame.postSymmetryCRatio) > EPSILON) || !postSymmetryCRatioCurve.isEqual(pFlame.postSymmetryCRatioCurve) ||
+        (fabs(postSymmetryPhason - pFlame.postSymmetryPhason) > EPSILON) || !postSymmetryPhasonCurve.isEqual(pFlame.postSymmetryPhasonCurve) ||
+        (postSymmetryHyperView != pFlame.postSymmetryHyperView) ||
+        (fabs(postSymmetryTilt - pFlame.postSymmetryTilt) > EPSILON) || !postSymmetryTiltCurve.isEqual(pFlame.postSymmetryTiltCurve) ||
+        (fabs(postSymmetryPan - pFlame.postSymmetryPan) > EPSILON) || !postSymmetryPanCurve.isEqual(pFlame.postSymmetryPanCurve) ||
+        (fabs(postSymmetryPanAngle - pFlame.postSymmetryPanAngle) > EPSILON) || !postSymmetryPanAngleCurve.isEqual(pFlame.postSymmetryPanAngleCurve) ||
+        (fabs(postSymmetryPhasonAngle - pFlame.postSymmetryPhasonAngle) > EPSILON) || !postSymmetryPhasonAngleCurve.isEqual(pFlame.postSymmetryPhasonAngleCurve) ||
+ (postSymmetryHyperQ != pFlame.postSymmetryHyperQ) ||
+        (fabs(postSymmetryCutAngle - pFlame.postSymmetryCutAngle) > EPSILON) || !postSymmetryCutAngleCurve.isEqual(pFlame.postSymmetryCutAngleCurve) ||
+        (fabs(postSymmetryCutOffset - pFlame.postSymmetryCutOffset) > EPSILON) || !postSymmetryCutOffsetCurve.isEqual(pFlame.postSymmetryCutOffsetCurve) ||
+        (fabs(postSymmetryGap - pFlame.postSymmetryGap) > EPSILON) || !postSymmetryGapCurve.isEqual(pFlame.postSymmetryGapCurve) ||
+        (reliefEnabled != pFlame.reliefEnabled) ||
+        (fabs(reliefDepth - pFlame.reliefDepth) > EPSILON) || !reliefDepthCurve.isEqual(pFlame.reliefDepthCurve) ||
+        (fabs(reliefSoftness - pFlame.reliefSoftness) > EPSILON) || !reliefSoftnessCurve.isEqual(pFlame.reliefSoftnessCurve) ||
+        (fabs(reliefAzimuth - pFlame.reliefAzimuth) > EPSILON) || !reliefAzimuthCurve.isEqual(pFlame.reliefAzimuthCurve) ||
+        (fabs(reliefElevation - pFlame.reliefElevation) > EPSILON) || !reliefElevationCurve.isEqual(pFlame.reliefElevationCurve) ||
+        (fabs(reliefAmbient - pFlame.reliefAmbient) > EPSILON) || !reliefAmbientCurve.isEqual(pFlame.reliefAmbientCurve) ||
+        (fabs(reliefSpecular - pFlame.reliefSpecular) > EPSILON) || !reliefSpecularCurve.isEqual(pFlame.reliefSpecularCurve) ||
+        (fabs(reliefShininess - pFlame.reliefShininess) > EPSILON) || !reliefShininessCurve.isEqual(pFlame.reliefShininessCurve) ||
+        (fabs(reliefTint - pFlame.reliefTint) > EPSILON) || !reliefTintCurve.isEqual(pFlame.reliefTintCurve) ||
+        (conformalType != pFlame.conformalType) || (conformalTwist != pFlame.conformalTwist) || (conformalCut != pFlame.conformalCut) || (conformalEven != pFlame.conformalEven) ||
+        (fabs(conformalCentreX - pFlame.conformalCentreX) > EPSILON) || !conformalCentreXCurve.isEqual(pFlame.conformalCentreXCurve) ||
+        (fabs(conformalCentreY - pFlame.conformalCentreY) > EPSILON) || !conformalCentreYCurve.isEqual(pFlame.conformalCentreYCurve) ||
+        (fabs(conformalScale - pFlame.conformalScale) > EPSILON) || !conformalScaleCurve.isEqual(pFlame.conformalScaleCurve) ||
+        (fabs(conformalRotation - pFlame.conformalRotation) > EPSILON) || !conformalRotationCurve.isEqual(pFlame.conformalRotationCurve) ||
+        (fabs(conformalRatio - pFlame.conformalRatio) > EPSILON) || !conformalRatioCurve.isEqual(pFlame.conformalRatioCurve) ||
+        (fabs(conformalInnerRadius - pFlame.conformalInnerRadius) > EPSILON) || !conformalInnerRadiusCurve.isEqual(pFlame.conformalInnerRadiusCurve) ||
+        (fabs(conformalZoom - pFlame.conformalZoom) > EPSILON) || !conformalZoomCurve.isEqual(pFlame.conformalZoomCurve) ||
+        (fabs(conformalPoleX - pFlame.conformalPoleX) > EPSILON) || !conformalPoleXCurve.isEqual(pFlame.conformalPoleXCurve) ||
+        (fabs(conformalPoleY - pFlame.conformalPoleY) > EPSILON) || !conformalPoleYCurve.isEqual(pFlame.conformalPoleYCurve) ||
+        (contourMode != pFlame.contourMode) || (contourLineColor != pFlame.contourLineColor) || (contourPaper != pFlame.contourPaper) || (contourLevels != pFlame.contourLevels) ||
+        (fabs(contourSoftness - pFlame.contourSoftness) > EPSILON) || !contourSoftnessCurve.isEqual(pFlame.contourSoftnessCurve) ||
+        (fabs(contourThreshold - pFlame.contourThreshold) > EPSILON) || !contourThresholdCurve.isEqual(pFlame.contourThresholdCurve) ||
+        (fabs(contourLineWidth - pFlame.contourLineWidth) > EPSILON) || !contourLineWidthCurve.isEqual(pFlame.contourLineWidthCurve) ||
+        (trailMode != pFlame.trailMode) || (trailSamples != pFlame.trailSamples) || (trailPoints != pFlame.trailPoints) ||
+        (fabs(trailMaxLength - pFlame.trailMaxLength) > EPSILON) || !trailMaxLengthCurve.isEqual(pFlame.trailMaxLengthCurve) ||
+        (fabs(trailTail - pFlame.trailTail) > EPSILON) || !trailTailCurve.isEqual(pFlame.trailTailCurve) ||
+        (fabs(trailFade - pFlame.trailFade) > EPSILON) || !trailFadeCurve.isEqual(pFlame.trailFadeCurve) ||
+        (fabs(trailParam1 - pFlame.trailParam1) > EPSILON) || !trailParam1Curve.isEqual(pFlame.trailParam1Curve) ||
+        (fabs(trailParam2 - pFlame.trailParam2) > EPSILON) || !trailParam2Curve.isEqual(pFlame.trailParam2Curve) ||
         (stereo3dMode != pFlame.stereo3dMode) || (fabs(stereo3dAngle - pFlame.stereo3dAngle) > EPSILON) ||
         (fabs(stereo3dEyeDist - pFlame.stereo3dEyeDist) > EPSILON) || (stereo3dLeftEyeColor != pFlame.stereo3dLeftEyeColor) ||
         (stereo3dRightEyeColor != pFlame.stereo3dRightEyeColor) || (stereo3dInterpolatedImageCount != pFlame.stereo3dInterpolatedImageCount) ||
@@ -1314,6 +1646,504 @@ public class Flame implements Assignable<Flame>, Serializable {
 
   public void setPostSymmetryRotation(double postSymmetryRotation) {
     this.postSymmetryRotation = postSymmetryRotation;
+  }
+
+  /** conformal post-map applied to the whole picture (after the post symmetry) */
+  public ConformalMapType getConformalType() {
+    return conformalType;
+  }
+
+  public void setConformalType(ConformalMapType conformalType) {
+    this.conformalType = conformalType != null ? conformalType : ConformalMapType.NONE;
+  }
+
+  /** conformal map, Droste: scale steps per turn of the spiral (0 = plain Droste, 1 = Escher, negative = other way) */
+  public int getConformalTwist() {
+    return conformalTwist;
+  }
+
+  public void setConformalTwist(int conformalTwist) {
+    this.conformalTwist = conformalTwist;
+  }
+
+  /** conformal map, Droste: use only the source annulus, so the copies fit together */
+  public boolean isConformalCut() {
+    return conformalCut;
+  }
+
+  public void setConformalCut(boolean conformalCut) {
+    this.conformalCut = conformalCut;
+  }
+
+  /** conformal map: even brightness (the picture keeps the source's density where the map stretches it) */
+  public boolean isConformalEven() {
+    return conformalEven;
+  }
+
+  public void setConformalEven(boolean conformalEven) {
+    this.conformalEven = conformalEven;
+  }
+
+  /** conformal map: centre x */
+  public double getConformalCentreX() {
+    return conformalCentreX;
+  }
+
+  public void setConformalCentreX(double conformalCentreX) {
+    this.conformalCentreX = conformalCentreX;
+  }
+
+  /** conformal map: centre y */
+  public double getConformalCentreY() {
+    return conformalCentreY;
+  }
+
+  public void setConformalCentreY(double conformalCentreY) {
+    this.conformalCentreY = conformalCentreY;
+  }
+
+  /** conformal map: unit length S (the map works on (p - centre) / S; inversion radius) */
+  public double getConformalScale() {
+    return conformalScale;
+  }
+
+  public void setConformalScale(double conformalScale) {
+    this.conformalScale = conformalScale;
+  }
+
+  /** conformal map: rotation of the result about the centre, degrees */
+  public double getConformalRotation() {
+    return conformalRotation;
+  }
+
+  public void setConformalRotation(double conformalRotation) {
+    this.conformalRotation = conformalRotation;
+  }
+
+  /** conformal map, Droste: scale between neighbouring copies (> 1) */
+  public double getConformalRatio() {
+    return conformalRatio;
+  }
+
+  public void setConformalRatio(double conformalRatio) {
+    this.conformalRatio = conformalRatio;
+  }
+
+  /** conformal map, Droste: inner radius of the source annulus (outer = inner x ratio) */
+  public double getConformalInnerRadius() {
+    return conformalInnerRadius;
+  }
+
+  public void setConformalInnerRadius(double conformalInnerRadius) {
+    this.conformalInnerRadius = conformalInnerRadius;
+  }
+
+  /** conformal map, Droste: zoom into the spiral in steps of Ratio (period 1, animate for an endless zoom) */
+  public double getConformalZoom() {
+    return conformalZoom;
+  }
+
+  public void setConformalZoom(double conformalZoom) {
+    this.conformalZoom = conformalZoom;
+  }
+
+  /** conformal map, Moebius: pole (sent to infinity), relative to the centre, x */
+  public double getConformalPoleX() {
+    return conformalPoleX;
+  }
+
+  public void setConformalPoleX(double conformalPoleX) {
+    this.conformalPoleX = conformalPoleX;
+  }
+
+  /** conformal map, Moebius: pole, relative to the centre, y */
+  public double getConformalPoleY() {
+    return conformalPoleY;
+  }
+
+  public void setConformalPoleY(double conformalPoleY) {
+    this.conformalPoleY = conformalPoleY;
+  }
+
+  /** contour rendering: lines of equal density */
+  public ContourMode getContourMode() {
+    return contourMode;
+  }
+
+  public void setContourMode(ContourMode contourMode) {
+    this.contourMode = contourMode != null ? contourMode : ContourMode.OFF;
+  }
+
+  /** contour: colour of the lines */
+  public ContourLineColor getContourLineColor() {
+    return contourLineColor;
+  }
+
+  public void setContourLineColor(ContourLineColor contourLineColor) {
+    this.contourLineColor = contourLineColor != null ? contourLineColor : ContourLineColor.GRADIENT;
+  }
+
+  /** contour: white background (paper) instead of black in LINES mode and in the SVG */
+  public boolean isContourPaper() {
+    return contourPaper;
+  }
+
+  public void setContourPaper(boolean contourPaper) {
+    this.contourPaper = contourPaper;
+  }
+
+  /** contour: number of lines (levels), 1..200 */
+  public int getContourLevels() {
+    return contourLevels;
+  }
+
+  public void setContourLevels(int contourLevels) {
+    this.contourLevels = contourLevels;
+  }
+
+  /** contour: smoothing of the height map in pixels (higher = smoother, fewer small rings) */
+  public double getContourSoftness() {
+    return contourSoftness;
+  }
+
+  public void setContourSoftness(double contourSoftness) {
+    this.contourSoftness = contourSoftness;
+  }
+
+  /** contour: height of the lowest level (0..1 of the height range); levels are spread evenly above it */
+  public double getContourThreshold() {
+    return contourThreshold;
+  }
+
+  public void setContourThreshold(double contourThreshold) {
+    this.contourThreshold = contourThreshold;
+  }
+
+  /** contour: width of the lines in pixels */
+  public double getContourLineWidth() {
+    return contourLineWidth;
+  }
+
+  public void setContourLineWidth(double contourLineWidth) {
+    this.contourLineWidth = contourLineWidth;
+  }
+
+  /** relief rendering: the density is lit as a height map */
+  public boolean isReliefEnabled() {
+    return reliefEnabled;
+  }
+
+  public void setReliefEnabled(boolean reliefEnabled) {
+    this.reliefEnabled = reliefEnabled;
+  }
+
+  /** relief: height of the relief (slope strength); negative = engraved instead of embossed */
+  public double getReliefDepth() {
+    return reliefDepth;
+  }
+
+  public void setReliefDepth(double reliefDepth) {
+    this.reliefDepth = reliefDepth;
+  }
+
+  /** relief: smoothing of the height map in pixels */
+  public double getReliefSoftness() {
+    return reliefSoftness;
+  }
+
+  public void setReliefSoftness(double reliefSoftness) {
+    this.reliefSoftness = reliefSoftness;
+  }
+
+  /** relief: direction the light comes from, degrees counter-clockwise from the right */
+  public double getReliefAzimuth() {
+    return reliefAzimuth;
+  }
+
+  public void setReliefAzimuth(double reliefAzimuth) {
+    this.reliefAzimuth = reliefAzimuth;
+  }
+
+  /** relief: height of the light above the image plane in degrees (90 = straight on) */
+  public double getReliefElevation() {
+    return reliefElevation;
+  }
+
+  public void setReliefElevation(double reliefElevation) {
+    this.reliefElevation = reliefElevation;
+  }
+
+  /** relief: light that reaches every slope (0..1) */
+  public double getReliefAmbient() {
+    return reliefAmbient;
+  }
+
+  public void setReliefAmbient(double reliefAmbient) {
+    this.reliefAmbient = reliefAmbient;
+  }
+
+  /** relief: strength of the highlights */
+  public double getReliefSpecular() {
+    return reliefSpecular;
+  }
+
+  public void setReliefSpecular(double reliefSpecular) {
+    this.reliefSpecular = reliefSpecular;
+  }
+
+  /** relief: size of the highlights (higher = smaller, sharper) */
+  public double getReliefShininess() {
+    return reliefShininess;
+  }
+
+  public void setReliefShininess(double reliefShininess) {
+    this.reliefShininess = reliefShininess;
+  }
+
+  /** relief: 0 = flame colours, 1 = neutral grey (clay, metal) */
+  public double getReliefTint() {
+    return reliefTint;
+  }
+
+  public void setReliefTint(double reliefTint) {
+    this.reliefTint = reliefTint;
+  }
+
+  /** trail rendering (lines between consecutive points of the chaos game) */
+  public TrailMode getTrailMode() {
+    return trailMode;
+  }
+
+  public void setTrailMode(TrailMode trailMode) {
+    this.trailMode = trailMode != null ? trailMode : TrailMode.OFF;
+  }
+
+  /** points plotted along each line */
+  public int getTrailSamples() {
+    return trailSamples;
+  }
+
+  public void setTrailSamples(int trailSamples) {
+    this.trailSamples = trailSamples;
+  }
+
+  /** lines longer than this (flame units) are not drawn; 0 = no limit */
+  public double getTrailMaxLength() {
+    return trailMaxLength;
+  }
+
+  public void setTrailMaxLength(double trailMaxLength) {
+    this.trailMaxLength = trailMaxLength;
+  }
+
+  /** share of each line drawn, measured back from the new point: 1 = whole line, 0.2 = short comet tails */
+  public double getTrailTail() {
+    return trailTail;
+  }
+
+  public void setTrailTail(double trailTail) {
+    this.trailTail = trailTail;
+  }
+
+  /** 0 = lines evenly bright, 1 = lines fade out completely towards their start */
+  public double getTrailFade() {
+    return trailFade;
+  }
+
+  public void setTrailFade(double trailFade) {
+    this.trailFade = trailFade;
+  }
+
+  /** also plot the points themselves */
+  public boolean isTrailPoints() {
+    return trailPoints;
+  }
+
+  public void setTrailPoints(boolean trailPoints) {
+    this.trailPoints = trailPoints;
+  }
+
+  /** first parameter of the trail mode (meaning: TrailMode.getParam1Name()) */
+  public double getTrailParam1() {
+    return trailParam1;
+  }
+
+  public void setTrailParam1(double trailParam1) {
+    this.trailParam1 = trailParam1;
+  }
+
+  /** second parameter of the trail mode (meaning: TrailMode.getParam2Name()) */
+  public double getTrailParam2() {
+    return trailParam2;
+  }
+
+  public void setTrailParam2(double trailParam2) {
+    this.trailParam2 = trailParam2;
+  }
+
+  /** points plotted per iteration of the chaos game in trail mode */
+  public int getTrailPlotsPerIteration() {
+    if (trailMode == null || trailMode == TrailMode.OFF) {
+      return 1;
+    }
+    return clampTrailSamples(trailSamples) + (trailPoints ? 1 : 0);
+  }
+
+  public static int clampTrailSamples(int pSamples) {
+    return pSamples < 1 ? 1 : (pSamples > 256 ? 256 : pSamples);
+  }
+
+  /** wallpaper groups: length ratio of the second lattice vector to the first (oblique, rectangular, centred lattices) */
+  public double getPostSymmetryAspect() {
+    return postSymmetryAspect;
+  }
+
+  public void setPostSymmetryAspect(double postSymmetryAspect) {
+    this.postSymmetryAspect = postSymmetryAspect;
+  }
+
+  /** wallpaper groups: angle between the lattice vectors in degrees (oblique lattices) */
+  public double getPostSymmetryAngle() {
+    return postSymmetryAngle;
+  }
+
+  public void setPostSymmetryAngle(double postSymmetryAngle) {
+    this.postSymmetryAngle = postSymmetryAngle;
+  }
+
+  /** post symmetry: cut the flame to one fundamental region before copying, so the copies do not overlap */
+  public boolean isPostSymmetryCut() {
+    return postSymmetryCut;
+  }
+
+  public void setPostSymmetryCut(boolean postSymmetryCut) {
+    this.postSymmetryCut = postSymmetryCut;
+  }
+
+  /** polyhedral post symmetry: tilt of the polyhedron about the x axis in degrees (after the spin = Rotation about z) */
+  public double getPostSymmetryTilt() {
+    return postSymmetryTilt;
+  }
+
+  public void setPostSymmetryTilt(double postSymmetryTilt) {
+    this.postSymmetryTilt = postSymmetryTilt;
+  }
+
+  /** hyperbolic post symmetry: the model the tiling is shown in (Poincare disk, upper half-plane, band) */
+  public HyperbolicView getPostSymmetryHyperView() {
+    return postSymmetryHyperView;
+  }
+
+  public void setPostSymmetryHyperView(HyperbolicView postSymmetryHyperView) {
+    this.postSymmetryHyperView = postSymmetryHyperView != null ? postSymmetryHyperView : HyperbolicView.DISK;
+  }
+
+  /** hyperbolic post symmetry: Moebius pan, a hyperbolic translation of the whole tiling, in tile steps (1 = the distance between neighbouring tile centres) */
+  public double getPostSymmetryPan() {
+    return postSymmetryPan;
+  }
+
+  public void setPostSymmetryPan(double postSymmetryPan) {
+    this.postSymmetryPan = postSymmetryPan;
+  }
+
+  /** hyperbolic post symmetry: direction of the Moebius pan in degrees (0 = towards the first edge of the central tile) */
+  public double getPostSymmetryPanAngle() {
+    return postSymmetryPanAngle;
+  }
+
+  public void setPostSymmetryPanAngle(double postSymmetryPanAngle) {
+    this.postSymmetryPanAngle = postSymmetryPanAngle;
+  }
+
+  /** quasiperiodic post symmetry: phason shift (0 = the tiling symmetric about the centre; period 1) */
+  public double getPostSymmetryPhason() {
+    return postSymmetryPhason;
+  }
+
+  public void setPostSymmetryPhason(double postSymmetryPhason) {
+    this.postSymmetryPhason = postSymmetryPhason;
+  }
+
+  /** quasiperiodic post symmetry: direction of the phason shift in degrees */
+  public double getPostSymmetryPhasonAngle() {
+    return postSymmetryPhasonAngle;
+  }
+
+  public void setPostSymmetryPhasonAngle(double postSymmetryPhasonAngle) {
+    this.postSymmetryPhasonAngle = postSymmetryPhasonAngle;
+  }
+
+  /** space group post symmetry: the number of the space group, 1..230 */
+  public int getPostSymmetrySpaceGroup() {
+    return postSymmetrySpaceGroup;
+  }
+
+  public void setPostSymmetrySpaceGroup(int postSymmetrySpaceGroup) {
+    this.postSymmetrySpaceGroup = postSymmetrySpaceGroup;
+  }
+
+  /** space group post symmetry: number of cell layers along c (depth) */
+  public int getPostSymmetryLayers() {
+    return postSymmetryLayers;
+  }
+
+  public void setPostSymmetryLayers(int postSymmetryLayers) {
+    this.postSymmetryLayers = postSymmetryLayers;
+  }
+
+  /** space group post symmetry: length of the third cell edge relative to the first */
+  public double getPostSymmetryCRatio() {
+    return postSymmetryCRatio;
+  }
+
+  public void setPostSymmetryCRatio(double postSymmetryCRatio) {
+    this.postSymmetryCRatio = postSymmetryCRatio;
+  }
+
+  /** hyperbolic post symmetry {p, q}: sides of each tile */
+  public int getPostSymmetryHyperP() {
+    return postSymmetryHyperP;
+  }
+
+  public void setPostSymmetryHyperP(int postSymmetryHyperP) {
+    this.postSymmetryHyperP = postSymmetryHyperP;
+  }
+
+  /** hyperbolic post symmetry {p, q}: tiles meeting at each vertex */
+  public int getPostSymmetryHyperQ() {
+    return postSymmetryHyperQ;
+  }
+
+  public void setPostSymmetryHyperQ(int postSymmetryHyperQ) {
+    this.postSymmetryHyperQ = postSymmetryHyperQ;
+  }
+
+  /** post symmetry cut: direction (degrees) of the cut region's reference point from the symmetry centre */
+  public double getPostSymmetryCutAngle() {
+    return postSymmetryCutAngle;
+  }
+
+  public void setPostSymmetryCutAngle(double postSymmetryCutAngle) {
+    this.postSymmetryCutAngle = postSymmetryCutAngle;
+  }
+
+  /** post symmetry cut, wallpaper groups: distance of the reference point from the centre, in lattice cells */
+  public double getPostSymmetryCutOffset() {
+    return postSymmetryCutOffset;
+  }
+
+  public void setPostSymmetryCutOffset(double postSymmetryCutOffset) {
+    this.postSymmetryCutOffset = postSymmetryCutOffset;
+  }
+
+  /** post symmetry cut: width of the empty band left along every cut edge, in flame units */
+  public double getPostSymmetryGap() {
+    return postSymmetryGap;
+  }
+
+  public void setPostSymmetryGap(double postSymmetryGap) {
+    this.postSymmetryGap = postSymmetryGap;
   }
 
   public Stereo3dMode getAnaglyph3dMode() {
@@ -1782,6 +2612,11 @@ public class Flame implements Assignable<Flame>, Serializable {
   }
 
   public boolean isWithShadows() {
+    return isWithLightShadows() || isWithGlobeShadows();
+  }
+
+  /** shadows from the distant lights (a light that casts them, ShadowType FAST or SMOOTH) */
+  public boolean isWithLightShadows() {
     boolean res = getSolidRenderSettings().isSolidRenderingEnabled() && ShadowType.areShadowsEnabled(getSolidRenderSettings().getShadowType());
     if (res) {
       res = false;
@@ -1793,6 +2628,11 @@ public class Flame implements Assignable<Flame>, Serializable {
       }
     }
     return res;
+  }
+
+  /** shadows from the light globes (a globe that casts them, ShadowType FAST or SMOOTH) */
+  public boolean isWithGlobeShadows() {
+    return getSolidRenderSettings().isSolidRenderingEnabled() && ShadowType.areShadowsEnabled(getSolidRenderSettings().getShadowType()) && getSolidRenderSettings().hasGlobeShadows();
   }
 
   public int getActiveLightCount() {

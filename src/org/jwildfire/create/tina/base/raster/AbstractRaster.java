@@ -45,6 +45,10 @@ public interface AbstractRaster {
 
   void addShadowMapSamples(int pShadowMapIdx, PlotSample[] pPlotBuffer, int pCount);
 
+  /** the light globes' shadow maps (x, y, z of the samples: the points in the flame's own coordinates) */
+  default void addGlobeShadowSamples(PlotSample[] pPlotBuffer, int pCount) {
+  }
+
   void notifyInit(LightViewCalculator lightViewCalculator);
 
   void readZBuffer(int pX, int pY, ZBufferSample pDest);

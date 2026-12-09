@@ -37,7 +37,12 @@ import org.jwildfire.base.mathlib.MathLib;
 import org.jwildfire.create.tina.animate.AnimationService;
 import org.jwildfire.create.tina.base.BGColorType;
 import org.jwildfire.create.tina.base.Flame;
+import org.jwildfire.create.tina.base.PostSymmetryFamily;
 import org.jwildfire.create.tina.base.PostSymmetryType;
+import org.jwildfire.create.tina.base.ConformalMapType;
+import org.jwildfire.create.tina.base.ContourLineColor;
+import org.jwildfire.create.tina.base.ContourMode;
+import org.jwildfire.create.tina.base.TrailMode;
 import org.jwildfire.create.tina.base.Stereo3dColor;
 import org.jwildfire.create.tina.base.Stereo3dMode;
 import org.jwildfire.create.tina.base.Stereo3dPreview;
@@ -190,6 +195,46 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
     res.add(data.postSymmetryRotationREd);
     res.add(data.postSymmetryCentreXREd);
     res.add(data.postSymmetryCentreYREd);
+    res.add(data.postSymmetryAspectREd);
+    res.add(data.postSymmetryPanREd);
+    res.add(data.postSymmetryPanAngleREd);
+    res.add(data.postSymmetryTiltREd);
+    res.add(data.postSymmetryCRatioREd);
+    res.add(data.postSymmetryLayersREd);
+    res.add(data.postSymmetryPhasonREd);
+    res.add(data.postSymmetryPhasonAngleREd);
+    res.add(data.postSymmetryCutAngleREd);
+    res.add(data.postSymmetryCutOffsetREd);
+    res.add(data.postSymmetryGapREd);
+    res.add(data.postSymmetryAngleREd);
+    res.add(data.trailSamplesREd);
+    res.add(data.trailMaxLengthREd);
+    res.add(data.trailTailREd);
+    res.add(data.trailFadeREd);
+    res.add(data.trailParam1REd);
+    res.add(data.reliefDepthREd);
+    res.add(data.reliefSoftnessREd);
+    res.add(data.reliefAmbientREd);
+    res.add(data.reliefAzimuthREd);
+    res.add(data.reliefElevationREd);
+    res.add(data.reliefSpecularREd);
+    res.add(data.reliefShininessREd);
+    res.add(data.reliefTintREd);
+    res.add(data.contourLevelsREd);
+    res.add(data.contourSoftnessREd);
+    res.add(data.contourThresholdREd);
+    res.add(data.contourLineWidthREd);
+    res.add(data.conformalCentreXREd);
+    res.add(data.conformalCentreYREd);
+    res.add(data.conformalScaleREd);
+    res.add(data.conformalRotationREd);
+    res.add(data.conformalTwistREd);
+    res.add(data.conformalRatioREd);
+    res.add(data.conformalInnerRadiusREd);
+    res.add(data.conformalZoomREd);
+    res.add(data.conformalPoleXREd);
+    res.add(data.conformalPoleYREd);
+    res.add(data.trailParam2REd);
     return res;
   }
 
@@ -242,6 +287,10 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
 
     enableStereo3dUI();
     enableFilterUI();
+    enableContourUI();
+    enableConformalUI();
+    enableReliefUI();
+    enableTrailUI();
     enablePostSymmetryUI();
     enableDOFUI();
 
@@ -709,16 +758,305 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
     data.dimZDistanceSlider.setEnabled(getCurrFlame() != null);
   }
 
+  public void postSymmetryCutAngleREd_changed() {
+    flameTextFieldChanged(data.postSymmetryCutAngleSlider, data.postSymmetryCutAngleREd, "postSymmetryCutAngle", 1.0, false);
+  }
+
+  public void postSymmetryCutAngleSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryCutAngleSlider, data.postSymmetryCutAngleREd, "postSymmetryCutAngle", 1.0, false);
+  }
+
+  public void postSymmetryCutAngleREd_reset() {
+    flameTextFieldReset(data.postSymmetryCutAngleSlider, data.postSymmetryCutAngleREd, "postSymmetryCutAngle", 1.0, false);
+  }
+
+  public void postSymmetryCutOffsetREd_changed() {
+    flameTextFieldChanged(data.postSymmetryCutOffsetSlider, data.postSymmetryCutOffsetREd, "postSymmetryCutOffset", 100.0, false);
+  }
+
+  public void postSymmetryCutOffsetSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryCutOffsetSlider, data.postSymmetryCutOffsetREd, "postSymmetryCutOffset", 100.0, false);
+  }
+
+  public void postSymmetryCutOffsetREd_reset() {
+    flameTextFieldReset(data.postSymmetryCutOffsetSlider, data.postSymmetryCutOffsetREd, "postSymmetryCutOffset", 100.0, false);
+  }
+
+  public void postSymmetryGapREd_changed() {
+    flameTextFieldChanged(data.postSymmetryGapSlider, data.postSymmetryGapREd, "postSymmetryGap", 1000.0, false);
+  }
+
+  public void postSymmetryGapSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryGapSlider, data.postSymmetryGapREd, "postSymmetryGap", 1000.0, false);
+  }
+
+  public void postSymmetryGapREd_reset() {
+    flameTextFieldReset(data.postSymmetryGapSlider, data.postSymmetryGapREd, "postSymmetryGap", 1000.0, false);
+  }
+
+  public void postSymmetryCutCBx_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && flame.isPostSymmetryCut() != data.postSymmetryCutCBx.isSelected()) {
+        owner.saveUndoPoint();
+        flame.setPostSymmetryCut(data.postSymmetryCutCBx.isSelected());
+        enablePostSymmetryUI();
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void postSymmetryHyperPREd_changed() {
+    flameTextFieldChanged(data.postSymmetryHyperPSlider, data.postSymmetryHyperPREd, "postSymmetryHyperP", 1.0, false);
+  }
+
+  public void postSymmetryHyperPSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryHyperPSlider, data.postSymmetryHyperPREd, "postSymmetryHyperP", 1.0, false);
+  }
+
+  public void postSymmetryHyperPREd_reset() {
+    flameTextFieldReset(data.postSymmetryHyperPSlider, data.postSymmetryHyperPREd, "postSymmetryHyperP", 1.0, false);
+  }
+
+  public void postSymmetryHyperQREd_changed() {
+    flameTextFieldChanged(data.postSymmetryHyperQSlider, data.postSymmetryHyperQREd, "postSymmetryHyperQ", 1.0, false);
+  }
+
+  public void postSymmetryHyperQSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryHyperQSlider, data.postSymmetryHyperQREd, "postSymmetryHyperQ", 1.0, false);
+  }
+
+  public void postSymmetryHyperQREd_reset() {
+    flameTextFieldReset(data.postSymmetryHyperQSlider, data.postSymmetryHyperQREd, "postSymmetryHyperQ", 1.0, false);
+  }
+
+  public void postSymmetryPhasonREd_changed() {
+    flameTextFieldChanged(data.postSymmetryPhasonSlider, data.postSymmetryPhasonREd, "postSymmetryPhason", 100.0, false);
+  }
+
+  public void postSymmetryPhasonSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryPhasonSlider, data.postSymmetryPhasonREd, "postSymmetryPhason", 100.0, false);
+  }
+
+  public void postSymmetryPhasonREd_reset() {
+    flameTextFieldReset(data.postSymmetryPhasonSlider, data.postSymmetryPhasonREd, "postSymmetryPhason", 100.0, false);
+  }
+
+  public void postSymmetryPhasonAngleREd_changed() {
+    flameTextFieldChanged(data.postSymmetryPhasonAngleSlider, data.postSymmetryPhasonAngleREd, "postSymmetryPhasonAngle", 1.0, false);
+  }
+
+  public void postSymmetryPhasonAngleSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryPhasonAngleSlider, data.postSymmetryPhasonAngleREd, "postSymmetryPhasonAngle", 1.0, false);
+  }
+
+  public void postSymmetryPhasonAngleREd_reset() {
+    flameTextFieldReset(data.postSymmetryPhasonAngleSlider, data.postSymmetryPhasonAngleREd, "postSymmetryPhasonAngle", 1.0, false);
+  }
+
+  /** shows or hides a row of the post symmetry panel: its field, slider and the label linked to the field */
+  private void setPostSymmetryRowVisible(JWFNumberField pField, JSlider pSlider, boolean pVisible) {
+    if (pField == null) {
+      return;
+    }
+    pField.setVisible(pVisible);
+    if (pSlider != null) {
+      pSlider.setVisible(pVisible);
+    }
+    String lbl = pField.getLinkedLabelControlName();
+    if (lbl != null && pField.getParent() != null) {
+      for (java.awt.Component c : pField.getParent().getComponents()) {
+        if (lbl.equals(c.getName())) {
+          c.setVisible(pVisible);
+        }
+      }
+    }
+  }
+
+  public void postSymmetryLayersREd_changed() {
+    flameTextFieldChanged(data.postSymmetryLayersSlider, data.postSymmetryLayersREd, "postSymmetryLayers", 1.0, false);
+  }
+
+  public void postSymmetryLayersSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryLayersSlider, data.postSymmetryLayersREd, "postSymmetryLayers", 1.0, false);
+  }
+
+  public void postSymmetryLayersREd_reset() {
+    flameTextFieldReset(data.postSymmetryLayersSlider, data.postSymmetryLayersREd, "postSymmetryLayers", 1.0, false);
+  }
+
+  public void postSymmetryCRatioREd_changed() {
+    flameTextFieldChanged(data.postSymmetryCRatioSlider, data.postSymmetryCRatioREd, "postSymmetryCRatio", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetryCRatioSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryCRatioSlider, data.postSymmetryCRatioREd, "postSymmetryCRatio", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetryCRatioREd_reset() {
+    flameTextFieldReset(data.postSymmetryCRatioSlider, data.postSymmetryCRatioREd, "postSymmetryCRatio", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetrySpaceGroupCmb_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      int number = data.postSymmetrySpaceGroupCmb.getSelectedIndex() + 1;
+      if (flame != null && number >= 1 && number != flame.getPostSymmetrySpaceGroup()) {
+        owner.saveUndoPoint();
+        flame.setPostSymmetrySpaceGroup(number);
+        enablePostSymmetryUI();
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void postSymmetryPanREd_changed() {
+    flameTextFieldChanged(data.postSymmetryPanSlider, data.postSymmetryPanREd, "postSymmetryPan", 100.0, false);
+  }
+
+  public void postSymmetryPanSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryPanSlider, data.postSymmetryPanREd, "postSymmetryPan", 100.0, false);
+  }
+
+  public void postSymmetryPanREd_reset() {
+    flameTextFieldReset(data.postSymmetryPanSlider, data.postSymmetryPanREd, "postSymmetryPan", 100.0, false);
+  }
+
+  public void postSymmetryPanAngleREd_changed() {
+    flameTextFieldChanged(data.postSymmetryPanAngleSlider, data.postSymmetryPanAngleREd, "postSymmetryPanAngle", 1.0, false);
+  }
+
+  public void postSymmetryPanAngleSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryPanAngleSlider, data.postSymmetryPanAngleREd, "postSymmetryPanAngle", 1.0, false);
+  }
+
+  public void postSymmetryPanAngleREd_reset() {
+    flameTextFieldReset(data.postSymmetryPanAngleSlider, data.postSymmetryPanAngleREd, "postSymmetryPanAngle", 1.0, false);
+  }
+
+  public void postSymmetryTiltREd_changed() {
+    flameTextFieldChanged(data.postSymmetryTiltSlider, data.postSymmetryTiltREd, "postSymmetryTilt", 1.0, false);
+  }
+
+  public void postSymmetryTiltSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryTiltSlider, data.postSymmetryTiltREd, "postSymmetryTilt", 1.0, false);
+  }
+
+  public void postSymmetryTiltREd_reset() {
+    flameTextFieldReset(data.postSymmetryTiltSlider, data.postSymmetryTiltREd, "postSymmetryTilt", 1.0, false);
+  }
+
+  public void postSymmetryHyperViewCmb_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      Object sel = data.postSymmetryHyperViewCmb.getSelectedItem();
+      if (flame != null && sel instanceof org.jwildfire.create.tina.base.HyperbolicView && sel != flame.getPostSymmetryHyperView()) {
+        owner.saveUndoPoint();
+        flame.setPostSymmetryHyperView((org.jwildfire.create.tina.base.HyperbolicView) sel);
+        enablePostSymmetryUI();
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
   public void enablePostSymmetryUI() {
     boolean enabled = getCurrFlame() != null;
-    boolean pointSymmEnabled = enabled && PostSymmetryType.POINT.equals(getCurrFlame().getPostSymmetryType());
+    boolean dihedralEnabled = enabled && PostSymmetryType.DIHEDRAL.equals(getCurrFlame().getPostSymmetryType());
+    boolean pointSymmEnabled = enabled && (PostSymmetryType.POINT.equals(getCurrFlame().getPostSymmetryType()) || dihedralEnabled);
     boolean axisSymmEnabled = enabled && (PostSymmetryType.X_AXIS.equals(getCurrFlame().getPostSymmetryType()) || PostSymmetryType.Y_AXIS.equals(getCurrFlame().getPostSymmetryType()));
+    PostSymmetryType type = enabled ? getCurrFlame().getPostSymmetryType() : PostSymmetryType.NONE;
+    boolean onlyWallpaperEnabled = enabled && type.isWallpaperGroup();
+    // wallpaper, frieze and quasiperiodic types share distance, rotation, order (= points plotted per iteration) and centre
+    boolean wallpaperEnabled = enabled && type.isTiling();
     enableControl(data.postSymmetryTypeCmb, false);
-    enableControl(data.postSymmetryDistanceREd, !axisSymmEnabled);
-    enableControl(data.postSymmetryRotationREd, !axisSymmEnabled);
-    enableControl(data.postSymmetryOrderREd, !pointSymmEnabled);
-    enableControl(data.postSymmetryCentreXREd, !axisSymmEnabled && !pointSymmEnabled);
-    enableControl(data.postSymmetryCentreYREd, !axisSymmEnabled && !pointSymmEnabled);
+    // polyhedral groups: no distance (Rotation = spin, Tilt in the place of Lattice angle)
+    boolean polyEnabled = enabled && type.isPolyhedral();
+    enableControl(data.postSymmetryDistanceREd, (!axisSymmEnabled && !wallpaperEnabled) || polyEnabled);
+    // dihedral: rotation = direction of the first mirror
+    enableControl(data.postSymmetryRotationREd, !axisSymmEnabled && !wallpaperEnabled && !dihedralEnabled);
+    enableControl(data.postSymmetryOrderREd, !pointSymmEnabled && !wallpaperEnabled);
+    enableControl(data.postSymmetryCentreXREd, !axisSymmEnabled && !pointSymmEnabled && !wallpaperEnabled);
+    enableControl(data.postSymmetryCentreYREd, !axisSymmEnabled && !pointSymmEnabled && !wallpaperEnabled);
+    enableControl(data.postSymmetryAspectREd, !(onlyWallpaperEnabled && type.hasFreeAspect()));
+    enableControl(data.postSymmetryAngleREd, !(onlyWallpaperEnabled && type.hasFreeAngle()));
+    if (data.postSymmetrySpaceGroupCmb != null) {
+      // space groups: the group box, Layers and c / a (in the places of p and q); Aspect = b / a and
+      // Lattice angle only where the crystal system lets them vary
+      boolean space = enabled && type.isSpaceGroup();
+      data.postSymmetrySpaceGroupCmb.setVisible(space);
+      data.postSymmetrySpaceGroupCmb.setEnabled(space);
+      setPostSymmetryRowVisible(data.postSymmetryHyperPREd, data.postSymmetryHyperPSlider, !space);
+      setPostSymmetryRowVisible(data.postSymmetryHyperQREd, data.postSymmetryHyperQSlider, !space);
+      setPostSymmetryRowVisible(data.postSymmetryLayersREd, data.postSymmetryLayersSlider, space);
+      setPostSymmetryRowVisible(data.postSymmetryCRatioREd, data.postSymmetryCRatioSlider, space);
+      if (space) {
+        org.jwildfire.create.tina.render.SpaceGroupData.CrystalSystem sys = org.jwildfire.create.tina.render.SpaceGroupData
+            .getCrystalSystem(org.jwildfire.create.tina.render.SpaceGroupSymmetry.clampGroup(getCurrFlame().getPostSymmetrySpaceGroup()));
+        enableControl(data.postSymmetryAspectREd, !sys.hasFreeB());
+        enableControl(data.postSymmetryAngleREd, !sys.hasFreeAngle());
+        enableControl(data.postSymmetryCRatioREd, !sys.hasFreeC());
+        enableControl(data.postSymmetryLayersREd, false);
+      }
+      else {
+        enableControl(data.postSymmetryCRatioREd, true);
+        enableControl(data.postSymmetryLayersREd, true);
+      }
+    }
+    if (data.postSymmetryPhasonREd != null) {
+      // quasiperiodic tilings show Phason / Phason angle in the place of Aspect / Lattice angle
+      boolean quasiType = enabled && type.isQuasiperiodic();
+      setPostSymmetryRowVisible(data.postSymmetryAspectREd, data.postSymmetryAspectSlider, !quasiType);
+      setPostSymmetryRowVisible(data.postSymmetryAngleREd, data.postSymmetryAngleSlider, !quasiType);
+      setPostSymmetryRowVisible(data.postSymmetryPhasonREd, data.postSymmetryPhasonSlider, quasiType);
+      setPostSymmetryRowVisible(data.postSymmetryPhasonAngleREd, data.postSymmetryPhasonAngleSlider, quasiType);
+      enableControl(data.postSymmetryPhasonREd, !quasiType);
+      enableControl(data.postSymmetryPhasonAngleREd, !quasiType);
+    }
+    if (data.postSymmetryMemberCmb != null) {
+      // the group box of the family; for hyperbolic tilings it shares its place with the view box
+      PostSymmetryFamily family = PostSymmetryFamily.of(type);
+      boolean members = enabled && family.hasMembers();
+      data.postSymmetryMemberCmb.setVisible(members);
+      data.postSymmetryMemberCmb.setEnabled(members);
+      boolean hyperFamily = enabled && type.isHyperbolic();
+      data.postSymmetryMemberCmb.setBounds(256, 6, hyperFamily ? 82 : 170, 24);
+      if (data.postSymmetryHyperViewCmb != null) {
+        data.postSymmetryHyperViewCmb.setBounds(hyperFamily ? 340 : 256, 6, hyperFamily ? 86 : 170, 24);
+      }
+    }
+    if (data.postSymmetryPanREd != null) {
+      // hyperbolic: view box (in the place of the space group box), Pan / Pan angle in the place of Aspect /
+      // Lattice angle; polyhedral: Tilt in the place of Lattice angle
+      boolean hyperType = enabled && type.isHyperbolic();
+      boolean quasiType = enabled && type.isQuasiperiodic();
+      data.postSymmetryHyperViewCmb.setVisible(hyperType);
+      data.postSymmetryHyperViewCmb.setEnabled(hyperType);
+      setPostSymmetryRowVisible(data.postSymmetryAspectREd, data.postSymmetryAspectSlider, !quasiType && !hyperType && !polyEnabled);
+      setPostSymmetryRowVisible(data.postSymmetryAngleREd, data.postSymmetryAngleSlider, !quasiType && !hyperType && !polyEnabled);
+      setPostSymmetryRowVisible(data.postSymmetryPanREd, data.postSymmetryPanSlider, hyperType);
+      setPostSymmetryRowVisible(data.postSymmetryPanAngleREd, data.postSymmetryPanAngleSlider, hyperType);
+      setPostSymmetryRowVisible(data.postSymmetryTiltREd, data.postSymmetryTiltSlider, polyEnabled);
+      enableControl(data.postSymmetryPanREd, !hyperType);
+      enableControl(data.postSymmetryPanAngleREd, !hyperType);
+      enableControl(data.postSymmetryTiltREd, !polyEnabled);
+    }
+    if (data.postSymmetryHyperPREd != null) {
+      boolean hyper = enabled && type.isHyperbolic();
+      enableControl(data.postSymmetryHyperPREd, !hyper);
+      enableControl(data.postSymmetryHyperQREd, !hyper);
+    }
+    if (data.postSymmetryCutCBx != null) {
+      boolean cutPossible = wallpaperEnabled || axisSymmEnabled || pointSymmEnabled;
+      boolean cutOn = cutPossible && getCurrFlame().isPostSymmetryCut();
+      data.postSymmetryCutCBx.setEnabled(cutPossible);
+      // quasiperiodic: each copy is cut to its own tile, the cut angle and offset are not used
+      boolean quasi = enabled && type.isQuasiperiodic();
+      // hyperbolic: Cut angle turns the wedge (rotations only), no offset; with mirrors the wedge is fixed
+      boolean hyperbolic = enabled && type.isHyperbolic();
+      enableControl(data.postSymmetryCutAngleREd, !(cutOn && !quasi && type != PostSymmetryType.HYPERBOLIC_M));
+      enableControl(data.postSymmetryCutOffsetREd, !(cutOn && wallpaperEnabled && !quasi && !hyperbolic && !polyEnabled));
+      enableControl(data.postSymmetryGapREd, !cutOn);
+    }
   }
 
   public void enableBGColorUI() {
@@ -835,7 +1173,7 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
       owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.deComparisonLineSlider, data.deComparisonLineREd, "deComparisonLine", TinaController.SLIDER_SCALE_COLOR);
 
       data.flameFPSField.setValue(getCurrFlame().getFps());
-      data.postSymmetryTypeCmb.setSelectedItem(getCurrFlame().getPostSymmetryType());
+      showPostSymmetryType(getCurrFlame().getPostSymmetryType());
       enablePostSymmetryUI();
 
       owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryDistanceSlider, data.postSymmetryDistanceREd, "postSymmetryDistance", TinaController.SLIDER_SCALE_CENTRE);
@@ -843,6 +1181,82 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
       owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryOrderSlider, data.postSymmetryOrderREd, "postSymmetryOrder", 1.0);
       owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryCentreXSlider, data.postSymmetryCentreXREd, "postSymmetryCentreX", TinaController.SLIDER_SCALE_CENTRE);
       owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryCentreYSlider, data.postSymmetryCentreYREd, "postSymmetryCentreY", TinaController.SLIDER_SCALE_CENTRE);
+      owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryAspectSlider, data.postSymmetryAspectREd, "postSymmetryAspect", TinaController.SLIDER_SCALE_CENTRE);
+      owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryAngleSlider, data.postSymmetryAngleREd, "postSymmetryAngle", 1.0);
+      if (data.postSymmetrySpaceGroupCmb != null) {
+        data.postSymmetrySpaceGroupCmb.setSelectedIndex(org.jwildfire.create.tina.render.SpaceGroupSymmetry.clampGroup(getCurrFlame().getPostSymmetrySpaceGroup()) - 1);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryLayersSlider, data.postSymmetryLayersREd, "postSymmetryLayers", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryCRatioSlider, data.postSymmetryCRatioREd, "postSymmetryCRatio", TinaController.SLIDER_SCALE_CENTRE);
+      }
+      if (data.postSymmetryPhasonREd != null) {
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryPhasonSlider, data.postSymmetryPhasonREd, "postSymmetryPhason", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryPhasonAngleSlider, data.postSymmetryPhasonAngleREd, "postSymmetryPhasonAngle", 1.0);
+      }
+      if (data.postSymmetryPanREd != null) {
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryPanSlider, data.postSymmetryPanREd, "postSymmetryPan", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryPanAngleSlider, data.postSymmetryPanAngleREd, "postSymmetryPanAngle", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryTiltSlider, data.postSymmetryTiltREd, "postSymmetryTilt", 1.0);
+        data.postSymmetryHyperViewCmb.setSelectedItem(getCurrFlame().getPostSymmetryHyperView());
+      }
+      if (data.postSymmetryHyperPREd != null) {
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryHyperPSlider, data.postSymmetryHyperPREd, "postSymmetryHyperP", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryHyperQSlider, data.postSymmetryHyperQREd, "postSymmetryHyperQ", 1.0);
+      }
+      if (data.postSymmetryCutCBx != null) {
+        data.postSymmetryCutCBx.setSelected(getCurrFlame().isPostSymmetryCut());
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryCutAngleSlider, data.postSymmetryCutAngleREd, "postSymmetryCutAngle", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryCutOffsetSlider, data.postSymmetryCutOffsetREd, "postSymmetryCutOffset", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.postSymmetryGapSlider, data.postSymmetryGapREd, "postSymmetryGap", 1000.0);
+        enablePostSymmetryUI();
+      }
+      if (data.trailModeCmb != null) {
+        data.trailModeCmb.setSelectedItem(getCurrFlame().getTrailMode());
+        data.trailPointsCBx.setSelected(getCurrFlame().isTrailPoints());
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.trailSamplesSlider, data.trailSamplesREd, "trailSamples", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.trailMaxLengthSlider, data.trailMaxLengthREd, "trailMaxLength", TinaController.SLIDER_SCALE_CENTRE);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.trailTailSlider, data.trailTailREd, "trailTail", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.trailFadeSlider, data.trailFadeREd, "trailFade", 100.0);
+        refreshTrailParams();
+        enableTrailUI();
+      }
+      if (data.reliefEnabledCBx != null) {
+        data.reliefEnabledCBx.setSelected(getCurrFlame().isReliefEnabled());
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefDepthSlider, data.reliefDepthREd, "reliefDepth", TinaController.SLIDER_SCALE_CENTRE);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefSoftnessSlider, data.reliefSoftnessREd, "reliefSoftness", TinaController.SLIDER_SCALE_CENTRE);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefAmbientSlider, data.reliefAmbientREd, "reliefAmbient", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefAzimuthSlider, data.reliefAzimuthREd, "reliefAzimuth", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefElevationSlider, data.reliefElevationREd, "reliefElevation", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefSpecularSlider, data.reliefSpecularREd, "reliefSpecular", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefShininessSlider, data.reliefShininessREd, "reliefShininess", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.reliefTintSlider, data.reliefTintREd, "reliefTint", 100.0);
+        enableReliefUI();
+      }
+      if (data.contourModeCmb != null) {
+        data.contourModeCmb.setSelectedItem(getCurrFlame().getContourMode());
+        data.contourLineColorCmb.setSelectedItem(getCurrFlame().getContourLineColor());
+        data.contourPaperCBx.setSelected(getCurrFlame().isContourPaper());
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.contourLevelsSlider, data.contourLevelsREd, "contourLevels", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.contourSoftnessSlider, data.contourSoftnessREd, "contourSoftness", 10.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.contourThresholdSlider, data.contourThresholdREd, "contourThreshold", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.contourLineWidthSlider, data.contourLineWidthREd, "contourLineWidth", 10.0);
+        enableContourUI();
+      }
+      if (data.conformalTypeCmb != null) {
+        data.conformalTypeCmb.setSelectedItem(getCurrFlame().getConformalType());
+        data.conformalCutCBx.setSelected(getCurrFlame().isConformalCut());
+        data.conformalEvenCBx.setSelected(getCurrFlame().isConformalEven());
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalCentreXSlider, data.conformalCentreXREd, "conformalCentreX", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalCentreYSlider, data.conformalCentreYREd, "conformalCentreY", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalScaleSlider, data.conformalScaleREd, "conformalScale", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalRotationSlider, data.conformalRotationREd, "conformalRotation", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalTwistSlider, data.conformalTwistREd, "conformalTwist", 1.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalRatioSlider, data.conformalRatioREd, "conformalRatio", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalInnerRadiusSlider, data.conformalInnerRadiusREd, "conformalInnerRadius", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalZoomSlider, data.conformalZoomREd, "conformalZoom", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalPoleXSlider, data.conformalPoleXREd, "conformalPoleX", 100.0);
+        owner.getFrameControlsUtil().updateControl(getCurrFlame(), data.conformalPoleYSlider, data.conformalPoleYREd, "conformalPoleY", 100.0);
+        enableConformalUI();
+      }
 
       data.stereo3dModeCmb.setSelectedItem(getCurrFlame().getStereo3dMode());
       enableStereo3dUI();
@@ -1140,15 +1554,73 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
     flameSliderChanged(data.motionBlurDecaySlider, data.motionBlurDecayField, "motionBlurDecay", TinaController.SLIDER_SCALE_ZOOM, false);
   }
 
+  /** the group last chosen in each family, so switching families and back keeps the choice */
+  private final java.util.Map<PostSymmetryFamily, PostSymmetryType> postSymmetryLastMember = new java.util.EnumMap<PostSymmetryFamily, PostSymmetryType>(PostSymmetryFamily.class);
+
+  /** the family box: picks the family's last chosen group (or its default) */
   public void postSymmetryCmb_changed() {
     if (!isNoRefresh()) {
       Flame flame = getCurrFlame();
-      if (flame != null) {
-        owner.saveUndoPoint();
-        flame.setPostSymmetryType((PostSymmetryType) data.postSymmetryTypeCmb.getSelectedItem());
-        enablePostSymmetryUI();
-        owner.refreshFlameImage(true, false, 1, true, false);
+      Object sel = data.postSymmetryTypeCmb.getSelectedItem();
+      if (flame != null && sel instanceof PostSymmetryFamily && sel != PostSymmetryFamily.of(flame.getPostSymmetryType())) {
+        PostSymmetryFamily family = (PostSymmetryFamily) sel;
+        PostSymmetryType type = postSymmetryLastMember.get(family);
+        if (type == null) {
+          type = family.getDefaultType();
+        }
+        setPostSymmetryType(flame, type);
       }
+    }
+  }
+
+  /** the group box of the family */
+  public void postSymmetryMemberCmb_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      Object sel = data.postSymmetryMemberCmb != null ? data.postSymmetryMemberCmb.getSelectedItem() : null;
+      if (flame != null && sel instanceof PostSymmetryFamily.Member && ((PostSymmetryFamily.Member) sel).getType() != flame.getPostSymmetryType()) {
+        setPostSymmetryType(flame, ((PostSymmetryFamily.Member) sel).getType());
+      }
+    }
+  }
+
+  /** sets the type of the flame and shows it in both boxes */
+  public void setPostSymmetryType(Flame flame, PostSymmetryType type) {
+    owner.saveUndoPoint();
+    flame.setPostSymmetryType(type);
+    postSymmetryLastMember.put(PostSymmetryFamily.of(type), type);
+    showPostSymmetryType(type);
+    enablePostSymmetryUI();
+    owner.refreshFlameImage(true, false, 1, true, false);
+  }
+
+  /** shows a type in the family box and the group box, without changing the flame */
+  private void showPostSymmetryType(PostSymmetryType type) {
+    PostSymmetryFamily family = PostSymmetryFamily.of(type);
+    boolean oldNoRefresh = isNoRefresh();
+    setNoRefresh(true);
+    try {
+      data.postSymmetryTypeCmb.setSelectedItem(family);
+      if (data.postSymmetryMemberCmb != null) {
+        javax.swing.JComboBox cmb = data.postSymmetryMemberCmb;
+        boolean same = cmb.getItemCount() > 0 && cmb.getItemAt(0) instanceof PostSymmetryFamily.Member
+            && PostSymmetryFamily.of(((PostSymmetryFamily.Member) cmb.getItemAt(0)).getType()) == family && cmb.getItemCount() == family.getMembers().size();
+        if (!same) {
+          cmb.removeAllItems();
+          for (PostSymmetryFamily.Member member : family.getMembers()) {
+            cmb.addItem(member);
+          }
+        }
+        for (int i = 0; i < cmb.getItemCount(); i++) {
+          if (((PostSymmetryFamily.Member) cmb.getItemAt(i)).getType() == type) {
+            cmb.setSelectedIndex(i);
+            break;
+          }
+        }
+      }
+    }
+    finally {
+      setNoRefresh(oldNoRefresh);
     }
   }
 
@@ -1182,6 +1654,605 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
 
   public void postSymmetryCentreYSlider_changed(ChangeEvent e) {
     flameSliderChanged(data.postSymmetryCentreYSlider, data.postSymmetryCentreYREd, "postSymmetryCentreY", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetryAspectREd_changed() {
+    flameTextFieldChanged(data.postSymmetryAspectSlider, data.postSymmetryAspectREd, "postSymmetryAspect", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetryAspectSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryAspectSlider, data.postSymmetryAspectREd, "postSymmetryAspect", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetryAngleREd_changed() {
+    flameTextFieldChanged(data.postSymmetryAngleSlider, data.postSymmetryAngleREd, "postSymmetryAngle", 1.0, false);
+  }
+
+  public void postSymmetryAngleSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.postSymmetryAngleSlider, data.postSymmetryAngleREd, "postSymmetryAngle", 1.0, false);
+  }
+
+  public void trailSamplesREd_changed() {
+    flameTextFieldChanged(data.trailSamplesSlider, data.trailSamplesREd, "trailSamples", 1.0, false);
+  }
+
+  public void trailSamplesSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.trailSamplesSlider, data.trailSamplesREd, "trailSamples", 1.0, false);
+  }
+
+  public void trailSamplesREd_reset() {
+    flameTextFieldReset(data.trailSamplesSlider, data.trailSamplesREd, "trailSamples", 1.0, false);
+  }
+
+  public void trailMaxLengthREd_changed() {
+    flameTextFieldChanged(data.trailMaxLengthSlider, data.trailMaxLengthREd, "trailMaxLength", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void trailMaxLengthSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.trailMaxLengthSlider, data.trailMaxLengthREd, "trailMaxLength", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void trailMaxLengthREd_reset() {
+    flameTextFieldReset(data.trailMaxLengthSlider, data.trailMaxLengthREd, "trailMaxLength", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void trailTailREd_changed() {
+    flameTextFieldChanged(data.trailTailSlider, data.trailTailREd, "trailTail", 100.0, false);
+  }
+
+  public void trailTailSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.trailTailSlider, data.trailTailREd, "trailTail", 100.0, false);
+  }
+
+  public void trailTailREd_reset() {
+    flameTextFieldReset(data.trailTailSlider, data.trailTailREd, "trailTail", 100.0, false);
+  }
+
+  public void trailFadeREd_changed() {
+    flameTextFieldChanged(data.trailFadeSlider, data.trailFadeREd, "trailFade", 100.0, false);
+  }
+
+  public void trailFadeSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.trailFadeSlider, data.trailFadeREd, "trailFade", 100.0, false);
+  }
+
+  public void trailFadeREd_reset() {
+    flameTextFieldReset(data.trailFadeSlider, data.trailFadeREd, "trailFade", 100.0, false);
+  }
+
+  public void trailParam1REd_changed() {
+    flameTextFieldChanged(data.trailParam1Slider, data.trailParam1REd, "trailParam1", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void trailParam1Slider_changed(ChangeEvent e) {
+    flameSliderChanged(data.trailParam1Slider, data.trailParam1REd, "trailParam1", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void trailParam1REd_reset() {
+    Flame flame = getCurrFlame();
+    if (flame != null && flame.getTrailMode() != null) {
+      flame.setTrailParam1(flame.getTrailMode().getParam1Default());
+      refreshTrailParams();
+      owner.refreshFlameImage(true, false, 1, true, false);
+    }
+  }
+
+  public void trailParam2REd_changed() {
+    flameTextFieldChanged(data.trailParam2Slider, data.trailParam2REd, "trailParam2", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void trailParam2Slider_changed(ChangeEvent e) {
+    flameSliderChanged(data.trailParam2Slider, data.trailParam2REd, "trailParam2", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void trailParam2REd_reset() {
+    Flame flame = getCurrFlame();
+    if (flame != null && flame.getTrailMode() != null) {
+      flame.setTrailParam2(flame.getTrailMode().getParam2Default());
+      refreshTrailParams();
+      owner.refreshFlameImage(true, false, 1, true, false);
+    }
+  }
+
+  /** the two mode settings: values and labels for the current trail mode */
+  public void refreshTrailParams() {
+    Flame flame = getCurrFlame();
+    if (flame == null || data.trailParam1REd == null) {
+      return;
+    }
+    owner.getFrameControlsUtil().updateControl(flame, data.trailParam1Slider, data.trailParam1REd, "trailParam1", TinaController.SLIDER_SCALE_CENTRE);
+    owner.getFrameControlsUtil().updateControl(flame, data.trailParam2Slider, data.trailParam2REd, "trailParam2", TinaController.SLIDER_SCALE_CENTRE);
+    TrailMode mode = flame.getTrailMode() != null ? flame.getTrailMode() : TrailMode.OFF;
+    data.trailParam1Lbl.setText(mode.getParam1Name().length() > 0 ? mode.getParam1Name() : "Param 1");
+    data.trailParam2Lbl.setText(mode.getParam2Name().length() > 0 ? mode.getParam2Name() : "Param 2");
+  }
+
+  public void reliefDepthREd_changed() {
+    flameTextFieldChanged(data.reliefDepthSlider, data.reliefDepthREd, "reliefDepth", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void reliefDepthSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefDepthSlider, data.reliefDepthREd, "reliefDepth", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void reliefDepthREd_reset() {
+    flameTextFieldReset(data.reliefDepthSlider, data.reliefDepthREd, "reliefDepth", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void reliefSoftnessREd_changed() {
+    flameTextFieldChanged(data.reliefSoftnessSlider, data.reliefSoftnessREd, "reliefSoftness", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void reliefSoftnessSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefSoftnessSlider, data.reliefSoftnessREd, "reliefSoftness", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void reliefSoftnessREd_reset() {
+    flameTextFieldReset(data.reliefSoftnessSlider, data.reliefSoftnessREd, "reliefSoftness", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void reliefAmbientREd_changed() {
+    flameTextFieldChanged(data.reliefAmbientSlider, data.reliefAmbientREd, "reliefAmbient", 100.0, false);
+  }
+
+  public void reliefAmbientSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefAmbientSlider, data.reliefAmbientREd, "reliefAmbient", 100.0, false);
+  }
+
+  public void reliefAmbientREd_reset() {
+    flameTextFieldReset(data.reliefAmbientSlider, data.reliefAmbientREd, "reliefAmbient", 100.0, false);
+  }
+
+  public void reliefAzimuthREd_changed() {
+    flameTextFieldChanged(data.reliefAzimuthSlider, data.reliefAzimuthREd, "reliefAzimuth", 1.0, false);
+  }
+
+  public void reliefAzimuthSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefAzimuthSlider, data.reliefAzimuthREd, "reliefAzimuth", 1.0, false);
+  }
+
+  public void reliefAzimuthREd_reset() {
+    flameTextFieldReset(data.reliefAzimuthSlider, data.reliefAzimuthREd, "reliefAzimuth", 1.0, false);
+  }
+
+  public void reliefElevationREd_changed() {
+    flameTextFieldChanged(data.reliefElevationSlider, data.reliefElevationREd, "reliefElevation", 1.0, false);
+  }
+
+  public void reliefElevationSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefElevationSlider, data.reliefElevationREd, "reliefElevation", 1.0, false);
+  }
+
+  public void reliefElevationREd_reset() {
+    flameTextFieldReset(data.reliefElevationSlider, data.reliefElevationREd, "reliefElevation", 1.0, false);
+  }
+
+  public void reliefSpecularREd_changed() {
+    flameTextFieldChanged(data.reliefSpecularSlider, data.reliefSpecularREd, "reliefSpecular", 100.0, false);
+  }
+
+  public void reliefSpecularSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefSpecularSlider, data.reliefSpecularREd, "reliefSpecular", 100.0, false);
+  }
+
+  public void reliefSpecularREd_reset() {
+    flameTextFieldReset(data.reliefSpecularSlider, data.reliefSpecularREd, "reliefSpecular", 100.0, false);
+  }
+
+  public void reliefShininessREd_changed() {
+    flameTextFieldChanged(data.reliefShininessSlider, data.reliefShininessREd, "reliefShininess", 1.0, false);
+  }
+
+  public void reliefShininessSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefShininessSlider, data.reliefShininessREd, "reliefShininess", 1.0, false);
+  }
+
+  public void reliefShininessREd_reset() {
+    flameTextFieldReset(data.reliefShininessSlider, data.reliefShininessREd, "reliefShininess", 1.0, false);
+  }
+
+  public void reliefTintREd_changed() {
+    flameTextFieldChanged(data.reliefTintSlider, data.reliefTintREd, "reliefTint", 100.0, false);
+  }
+
+  public void reliefTintSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.reliefTintSlider, data.reliefTintREd, "reliefTint", 100.0, false);
+  }
+
+  public void reliefTintREd_reset() {
+    flameTextFieldReset(data.reliefTintSlider, data.reliefTintREd, "reliefTint", 100.0, false);
+  }
+
+  public void reliefEnabledCBx_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && flame.isReliefEnabled() != data.reliefEnabledCBx.isSelected()) {
+        owner.saveUndoPoint();
+        flame.setReliefEnabled(data.reliefEnabledCBx.isSelected());
+        enableReliefUI();
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void enableReliefUI() {
+    if (data.reliefEnabledCBx == null) {
+      return;
+    }
+    boolean enabled = getCurrFlame() != null;
+    boolean on = enabled && getCurrFlame().isReliefEnabled();
+    data.reliefEnabledCBx.setEnabled(enabled);
+    enableControl(data.reliefDepthREd, !on);
+    enableControl(data.reliefSoftnessREd, !on);
+    enableControl(data.reliefAmbientREd, !on);
+    enableControl(data.reliefAzimuthREd, !on);
+    enableControl(data.reliefElevationREd, !on);
+    enableControl(data.reliefSpecularREd, !on);
+    enableControl(data.reliefShininessREd, !on);
+    enableControl(data.reliefTintREd, !on);
+  }
+
+  public void contourLevelsREd_changed() {
+    flameTextFieldChanged(data.contourLevelsSlider, data.contourLevelsREd, "contourLevels", 1.0, false);
+  }
+
+  public void contourLevelsSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.contourLevelsSlider, data.contourLevelsREd, "contourLevels", 1.0, false);
+  }
+
+  public void contourLevelsREd_reset() {
+    flameTextFieldReset(data.contourLevelsSlider, data.contourLevelsREd, "contourLevels", 1.0, false);
+  }
+
+  public void contourSoftnessREd_changed() {
+    flameTextFieldChanged(data.contourSoftnessSlider, data.contourSoftnessREd, "contourSoftness", 10.0, false);
+  }
+
+  public void contourSoftnessSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.contourSoftnessSlider, data.contourSoftnessREd, "contourSoftness", 10.0, false);
+  }
+
+  public void contourSoftnessREd_reset() {
+    flameTextFieldReset(data.contourSoftnessSlider, data.contourSoftnessREd, "contourSoftness", 10.0, false);
+  }
+
+  public void contourThresholdREd_changed() {
+    flameTextFieldChanged(data.contourThresholdSlider, data.contourThresholdREd, "contourThreshold", 100.0, false);
+  }
+
+  public void contourThresholdSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.contourThresholdSlider, data.contourThresholdREd, "contourThreshold", 100.0, false);
+  }
+
+  public void contourThresholdREd_reset() {
+    flameTextFieldReset(data.contourThresholdSlider, data.contourThresholdREd, "contourThreshold", 100.0, false);
+  }
+
+  public void contourLineWidthREd_changed() {
+    flameTextFieldChanged(data.contourLineWidthSlider, data.contourLineWidthREd, "contourLineWidth", 10.0, false);
+  }
+
+  public void contourLineWidthSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.contourLineWidthSlider, data.contourLineWidthREd, "contourLineWidth", 10.0, false);
+  }
+
+  public void contourLineWidthREd_reset() {
+    flameTextFieldReset(data.contourLineWidthSlider, data.contourLineWidthREd, "contourLineWidth", 10.0, false);
+  }
+
+  public void conformalCentreXREd_changed() {
+    flameTextFieldChanged(data.conformalCentreXSlider, data.conformalCentreXREd, "conformalCentreX", 100.0, false);
+  }
+
+  public void conformalCentreXSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalCentreXSlider, data.conformalCentreXREd, "conformalCentreX", 100.0, false);
+  }
+
+  public void conformalCentreXREd_reset() {
+    flameTextFieldReset(data.conformalCentreXSlider, data.conformalCentreXREd, "conformalCentreX", 100.0, false);
+  }
+
+  public void conformalCentreYREd_changed() {
+    flameTextFieldChanged(data.conformalCentreYSlider, data.conformalCentreYREd, "conformalCentreY", 100.0, false);
+  }
+
+  public void conformalCentreYSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalCentreYSlider, data.conformalCentreYREd, "conformalCentreY", 100.0, false);
+  }
+
+  public void conformalCentreYREd_reset() {
+    flameTextFieldReset(data.conformalCentreYSlider, data.conformalCentreYREd, "conformalCentreY", 100.0, false);
+  }
+
+  public void conformalScaleREd_changed() {
+    flameTextFieldChanged(data.conformalScaleSlider, data.conformalScaleREd, "conformalScale", 100.0, false);
+  }
+
+  public void conformalScaleSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalScaleSlider, data.conformalScaleREd, "conformalScale", 100.0, false);
+  }
+
+  public void conformalScaleREd_reset() {
+    flameTextFieldReset(data.conformalScaleSlider, data.conformalScaleREd, "conformalScale", 100.0, false);
+  }
+
+  public void conformalRotationREd_changed() {
+    flameTextFieldChanged(data.conformalRotationSlider, data.conformalRotationREd, "conformalRotation", 1.0, false);
+  }
+
+  public void conformalRotationSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalRotationSlider, data.conformalRotationREd, "conformalRotation", 1.0, false);
+  }
+
+  public void conformalRotationREd_reset() {
+    flameTextFieldReset(data.conformalRotationSlider, data.conformalRotationREd, "conformalRotation", 1.0, false);
+  }
+
+  public void conformalTwistREd_changed() {
+    flameTextFieldChanged(data.conformalTwistSlider, data.conformalTwistREd, "conformalTwist", 1.0, false);
+  }
+
+  public void conformalTwistSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalTwistSlider, data.conformalTwistREd, "conformalTwist", 1.0, false);
+  }
+
+  public void conformalTwistREd_reset() {
+    flameTextFieldReset(data.conformalTwistSlider, data.conformalTwistREd, "conformalTwist", 1.0, false);
+  }
+
+  public void conformalRatioREd_changed() {
+    flameTextFieldChanged(data.conformalRatioSlider, data.conformalRatioREd, "conformalRatio", 100.0, false);
+  }
+
+  public void conformalRatioSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalRatioSlider, data.conformalRatioREd, "conformalRatio", 100.0, false);
+  }
+
+  public void conformalRatioREd_reset() {
+    flameTextFieldReset(data.conformalRatioSlider, data.conformalRatioREd, "conformalRatio", 100.0, false);
+  }
+
+  public void conformalInnerRadiusREd_changed() {
+    flameTextFieldChanged(data.conformalInnerRadiusSlider, data.conformalInnerRadiusREd, "conformalInnerRadius", 100.0, false);
+  }
+
+  public void conformalInnerRadiusSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalInnerRadiusSlider, data.conformalInnerRadiusREd, "conformalInnerRadius", 100.0, false);
+  }
+
+  public void conformalInnerRadiusREd_reset() {
+    flameTextFieldReset(data.conformalInnerRadiusSlider, data.conformalInnerRadiusREd, "conformalInnerRadius", 100.0, false);
+  }
+
+  public void conformalZoomREd_changed() {
+    flameTextFieldChanged(data.conformalZoomSlider, data.conformalZoomREd, "conformalZoom", 100.0, false);
+  }
+
+  public void conformalZoomSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalZoomSlider, data.conformalZoomREd, "conformalZoom", 100.0, false);
+  }
+
+  public void conformalZoomREd_reset() {
+    flameTextFieldReset(data.conformalZoomSlider, data.conformalZoomREd, "conformalZoom", 100.0, false);
+  }
+
+  public void conformalPoleXREd_changed() {
+    flameTextFieldChanged(data.conformalPoleXSlider, data.conformalPoleXREd, "conformalPoleX", 100.0, false);
+  }
+
+  public void conformalPoleXSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalPoleXSlider, data.conformalPoleXREd, "conformalPoleX", 100.0, false);
+  }
+
+  public void conformalPoleXREd_reset() {
+    flameTextFieldReset(data.conformalPoleXSlider, data.conformalPoleXREd, "conformalPoleX", 100.0, false);
+  }
+
+  public void conformalPoleYREd_changed() {
+    flameTextFieldChanged(data.conformalPoleYSlider, data.conformalPoleYREd, "conformalPoleY", 100.0, false);
+  }
+
+  public void conformalPoleYSlider_changed(ChangeEvent e) {
+    flameSliderChanged(data.conformalPoleYSlider, data.conformalPoleYREd, "conformalPoleY", 100.0, false);
+  }
+
+  public void conformalPoleYREd_reset() {
+    flameTextFieldReset(data.conformalPoleYSlider, data.conformalPoleYREd, "conformalPoleY", 100.0, false);
+  }
+
+  public void conformalTypeCmb_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && data.conformalTypeCmb.getSelectedItem() != null && data.conformalTypeCmb.getSelectedItem() != flame.getConformalType()) {
+        owner.saveUndoPoint();
+        ConformalMapType type = (ConformalMapType) data.conformalTypeCmb.getSelectedItem();
+        flame.setConformalType(type);
+        // even brightness is cheap for Droste, but throws away most points of the maps that span many scales
+        flame.setConformalEven(type == ConformalMapType.DROSTE);
+        setNoRefresh(true);
+        try {
+          data.conformalEvenCBx.setSelected(flame.isConformalEven());
+        }
+        finally {
+          setNoRefresh(false);
+        }
+        enableConformalUI();
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void conformalTypeCmb_reset() {
+    data.conformalTypeCmb.setSelectedItem(ConformalMapType.NONE);
+    conformalTypeCmb_changed();
+  }
+
+  public void conformalCutCBx_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && flame.isConformalCut() != data.conformalCutCBx.isSelected()) {
+        owner.saveUndoPoint();
+        flame.setConformalCut(data.conformalCutCBx.isSelected());
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void conformalEvenCBx_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && flame.isConformalEven() != data.conformalEvenCBx.isSelected()) {
+        owner.saveUndoPoint();
+        flame.setConformalEven(data.conformalEvenCBx.isSelected());
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void enableConformalUI() {
+    if (data.conformalTypeCmb == null) {
+      return;
+    }
+    boolean enabled = getCurrFlame() != null;
+    ConformalMapType type = enabled ? getCurrFlame().getConformalType() : null;
+    boolean on = type != null && type != ConformalMapType.NONE;
+    boolean droste = type == ConformalMapType.DROSTE;
+    boolean mobius = type == ConformalMapType.MOBIUS;
+    data.conformalTypeCmb.setEnabled(enabled);
+    data.conformalCutCBx.setEnabled(droste);
+    data.conformalEvenCBx.setEnabled(on);
+    enableControl(data.conformalCentreXREd, !on);
+    enableControl(data.conformalCentreYREd, !on);
+    enableControl(data.conformalScaleREd, !on);
+    enableControl(data.conformalRotationREd, !on);
+    enableControl(data.conformalTwistREd, !droste);
+    enableControl(data.conformalRatioREd, !droste);
+    enableControl(data.conformalInnerRadiusREd, !droste);
+    enableControl(data.conformalZoomREd, !droste);
+    enableControl(data.conformalPoleXREd, !mobius);
+    enableControl(data.conformalPoleYREd, !mobius);
+  }
+
+  public void contourModeCmb_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && data.contourModeCmb.getSelectedItem() != null && data.contourModeCmb.getSelectedItem() != flame.getContourMode()) {
+        owner.saveUndoPoint();
+        flame.setContourMode((ContourMode) data.contourModeCmb.getSelectedItem());
+        enableContourUI();
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void contourModeCmb_reset() {
+    data.contourModeCmb.setSelectedItem(ContourMode.OFF);
+    contourModeCmb_changed();
+  }
+
+  public void contourLineColorCmb_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && data.contourLineColorCmb.getSelectedItem() != null && data.contourLineColorCmb.getSelectedItem() != flame.getContourLineColor()) {
+        owner.saveUndoPoint();
+        flame.setContourLineColor((ContourLineColor) data.contourLineColorCmb.getSelectedItem());
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void contourLineColorCmb_reset() {
+    data.contourLineColorCmb.setSelectedItem(ContourLineColor.GRADIENT);
+    contourLineColorCmb_changed();
+  }
+
+  public void contourPaperCBx_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && flame.isContourPaper() != data.contourPaperCBx.isSelected()) {
+        owner.saveUndoPoint();
+        flame.setContourPaper(data.contourPaperCBx.isSelected());
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void enableContourUI() {
+    if (data.contourModeCmb == null) {
+      return;
+    }
+    boolean enabled = getCurrFlame() != null;
+    boolean on = enabled && getCurrFlame().getContourMode() != null && getCurrFlame().getContourMode() != ContourMode.OFF;
+    data.contourModeCmb.setEnabled(enabled);
+    data.contourLineColorCmb.setEnabled(on);
+    data.contourPaperCBx.setEnabled(on && getCurrFlame().getContourMode() == ContourMode.LINES);
+    enableControl(data.contourLevelsREd, !on);
+    enableControl(data.contourSoftnessREd, !on);
+    enableControl(data.contourThresholdREd, !on);
+    enableControl(data.contourLineWidthREd, !on);
+  }
+
+  public void trailModeCmb_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && data.trailModeCmb.getSelectedItem() != null) {
+        owner.saveUndoPoint();
+        TrailMode newMode = (TrailMode) data.trailModeCmb.getSelectedItem();
+        if (newMode != flame.getTrailMode()) {
+          // the two mode settings mean something else in every mode: start from that mode's defaults
+          flame.setTrailParam1(newMode.getParam1Default());
+          flame.setTrailParam2(newMode.getParam2Default());
+        }
+        flame.setTrailMode(newMode);
+        boolean oldNoRefresh = isNoRefresh();
+        setNoRefresh(true);
+        try {
+          refreshTrailParams();
+        }
+        finally {
+          setNoRefresh(oldNoRefresh);
+        }
+        enableTrailUI();
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void trailModeCmb_reset() {
+    data.trailModeCmb.setSelectedItem(TrailMode.OFF);
+    trailModeCmb_changed();
+  }
+
+  public void trailPointsCBx_changed() {
+    if (!isNoRefresh()) {
+      Flame flame = getCurrFlame();
+      if (flame != null && flame.isTrailPoints() != data.trailPointsCBx.isSelected()) {
+        owner.saveUndoPoint();
+        flame.setTrailPoints(data.trailPointsCBx.isSelected());
+        owner.refreshFlameImage(true, false, 1, true, false);
+      }
+    }
+  }
+
+  public void enableTrailUI() {
+    if (data.trailModeCmb == null) {
+      return;
+    }
+    boolean enabled = getCurrFlame() != null;
+    boolean on = enabled && getCurrFlame().getTrailMode() != null && getCurrFlame().getTrailMode() != TrailMode.OFF;
+    data.trailModeCmb.setEnabled(enabled);
+    data.trailPointsCBx.setEnabled(on);
+    enableControl(data.trailSamplesREd, !on);
+    enableControl(data.trailMaxLengthREd, !on);
+    enableControl(data.trailTailREd, !on);
+    enableControl(data.trailFadeREd, !on);
+    TrailMode mode = on ? getCurrFlame().getTrailMode() : TrailMode.OFF;
+    if (data.trailParam1REd != null) {
+      enableControl(data.trailParam1REd, !on || mode.getParam1Name().length() == 0);
+      enableControl(data.trailParam2REd, !on || mode.getParam2Name().length() == 0);
+      data.trailParam1Lbl.setEnabled(on && mode.getParam1Name().length() > 0);
+      data.trailParam2Lbl.setEnabled(on && mode.getParam2Name().length() > 0);
+    }
   }
 
   public void postSymmetryOrderREd_changed() {
@@ -2570,8 +3641,10 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
   }
 
   public void postSymmetryCmb_reset() {
-    data.postSymmetryTypeCmb.setSelectedItem(new Flame().getPostSymmetryType());
-    postSymmetryCmb_changed();
+    Flame flame = getCurrFlame();
+    if (flame != null && !isNoRefresh() && flame.getPostSymmetryType() != new Flame().getPostSymmetryType()) {
+      setPostSymmetryType(flame, new Flame().getPostSymmetryType());
+    }
   }
 
   public void postSymmetryDistanceREd_reset() {
@@ -2588,6 +3661,14 @@ public class FlameControlsDelegate extends AbstractControlsDelegate {
 
   public void postSymmetryCentreXREd_reset() {
     flameTextFieldReset(data.postSymmetryCentreXSlider, data.postSymmetryCentreXREd, "postSymmetryCentreX", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetryAspectREd_reset() {
+    flameTextFieldReset(data.postSymmetryAspectSlider, data.postSymmetryAspectREd, "postSymmetryAspect", TinaController.SLIDER_SCALE_CENTRE, false);
+  }
+
+  public void postSymmetryAngleREd_reset() {
+    flameTextFieldReset(data.postSymmetryAngleSlider, data.postSymmetryAngleREd, "postSymmetryAngle", 1.0, false);
   }
 
   public void postSymmetryCentreYREd_reset() {

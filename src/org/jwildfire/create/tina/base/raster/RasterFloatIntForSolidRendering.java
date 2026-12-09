@@ -19,6 +19,7 @@ package org.jwildfire.create.tina.base.raster;
 import org.jwildfire.base.mathlib.MathLib;
 import org.jwildfire.create.tina.base.Flame;
 import org.jwildfire.create.tina.base.solidrender.AOCalculator;
+import org.jwildfire.create.tina.base.solidrender.GlobeShadowCalculator;
 import org.jwildfire.create.tina.base.solidrender.ShadowCalculator;
 import org.jwildfire.create.tina.random.AbstractRandomGenerator;
 import org.jwildfire.create.tina.random.MarsagliaRandomGenerator;
@@ -54,6 +55,7 @@ public class RasterFloatIntForSolidRendering extends RasterFloatInt {
 
   private LightViewCalculator lightViewCalculator;
   private ShadowCalculator shadowCalculator;
+  private GlobeShadowCalculator globeShadowCalculator;
 
   @Override
   public void allocRaster(Flame flame, int pWidth, int pHeight, int pOversample, double pSampleDensity) {
@@ -105,11 +107,18 @@ public class RasterFloatIntForSolidRendering extends RasterFloatInt {
 
     normalsCalculator = new NormalsCalculator(rasterWidth, rasterHeight, nxBuf, nyBuf, nzBuf, originXBuf, originYBuf, originZBuf);
 
-    if (flame.isWithShadows()) {
+    // (the distant lights' shadows only when one of them casts shadows: the globes have their own maps)
+    if (flame.isWithLightShadows()) {
       shadowCalculator = new ShadowCalculator(rasterWidth, rasterHeight, originXBuf, originYBuf, originZBuf, imgSize, flame);
     }
     else {
       shadowCalculator = null;
+    }
+    if (flame.isWithGlobeShadows()) {
+      globeShadowCalculator = new GlobeShadowCalculator(rasterWidth, rasterHeight, originXBuf, originYBuf, originZBuf, nxBuf, nyBuf, nzBuf, imgSize, flame);
+    }
+    else {
+      globeShadowCalculator = null;
     }
   }
 
@@ -181,10 +190,47 @@ public class RasterFloatIntForSolidRendering extends RasterFloatInt {
       shadowCalculator.accelerateShadows();
       shadowCalculator.finalizeRaster();
     }
+    if (globeShadowCalculator != null) {
+      globeShadowCalculator.accelerateShadows();
+    }
   }
 
   private double calcDOF(double dofBufVal) {
     return MathLib.fabs(dofBufVal * dofAmount);
+  }
+
+  /**
+   * The solid surface nearest to raster cell (pX, pY), within pRadius cells: { x, y, z, nx, ny, nz } in the flame's
+   * own coordinates (the normal as the raster holds it, NaN where it has none), or null (placing a light globe).
+   */
+  public double[] pickSurface(int pX, int pY, int pRadius) {
+    if (originZBuf == null) {
+      return null;
+    }
+    int bx = -1, by = -1;
+    long bd = Long.MAX_VALUE;
+    for (int dy = -pRadius; dy <= pRadius; dy++) {
+      for (int dx = -pRadius; dx <= pRadius; dx++) {
+        int x = pX + dx, y = pY + dy;
+        if (x < 0 || y < 0 || x >= rasterWidth || y >= rasterHeight) {
+          continue;
+        }
+        if (originZBuf[x][y] == NormalsCalculator.ZBUF_ZMIN || zBuf[x][y] == NormalsCalculator.ZBUF_ZMIN) {
+          continue;
+        }
+        long d = (long) dx * dx + (long) dy * dy;
+        if (d < bd) {
+          bd = d;
+          bx = x;
+          by = y;
+        }
+      }
+    }
+    if (bx < 0) {
+      return null;
+    }
+    boolean hasNormal = nxBuf != null && nxBuf[bx][by] != NormalsCalculator.ZBUF_ZMIN;
+    return new double[] { originXBuf[bx][by], originYBuf[bx][by], originZBuf[bx][by], hasNormal ? nxBuf[bx][by] : Double.NaN, hasNormal ? nyBuf[bx][by] : Double.NaN, hasNormal ? nzBuf[bx][by] : Double.NaN };
   }
 
   @Override
@@ -209,6 +255,13 @@ public class RasterFloatIntForSolidRendering extends RasterFloatInt {
       pDestRasterPoint.ny = nyBuf[pX][pY];
       pDestRasterPoint.nz = nzBuf[pX][pY];
       pDestRasterPoint.zBuf = zBuf[pX][pY];
+      // the position in the flame's own coordinates (the light globes)
+      if (originXBuf[pX][pY] != NormalsCalculator.ZBUF_ZMIN) {
+        pDestRasterPoint.hasOrigin = true;
+        pDestRasterPoint.originX = originXBuf[pX][pY];
+        pDestRasterPoint.originY = originYBuf[pX][pY];
+        pDestRasterPoint.originZ = originZBuf[pX][pY];
+      }
     }
     // ssao
     if (aoBuf != null) {
@@ -232,11 +285,23 @@ public class RasterFloatIntForSolidRendering extends RasterFloatInt {
     else {
       pDestRasterPoint.hasShadows = false;
     }
+    if (globeShadowCalculator != null) {
+      globeShadowCalculator.calcShadows(pX, pY, pDestRasterPoint);
+    }
   }
 
   @Override
   public void addShadowMapSamples(int pShadowMapIdx, PlotSample[] pPlotBuffer, int pCount) {
-    shadowCalculator.addShadowMapSamples(pShadowMapIdx, pPlotBuffer, pCount);
+    if (shadowCalculator != null) {
+      shadowCalculator.addShadowMapSamples(pShadowMapIdx, pPlotBuffer, pCount);
+    }
+  }
+
+  @Override
+  public synchronized void addGlobeShadowSamples(PlotSample[] pPlotBuffer, int pCount) {
+    if (globeShadowCalculator != null) {
+      globeShadowCalculator.addSamples(pPlotBuffer, pCount);
+    }
   }
 
   @Override

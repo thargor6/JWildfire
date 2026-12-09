@@ -889,7 +889,12 @@ public class TinaInteractiveRendererController implements IterationObserver {
   }
 
   private void updateImage() {
-    displayUpdater.updateImage(null);
+    final FlameRenderer currRenderer = renderer;
+    displayUpdater.updateImage(currRenderer != null ? new InteractiveRendererImagePostProcessor() {
+      public void postProcessImage(SimpleImage pImage) {
+        currRenderer.applyRelief(pImage);
+      }
+    } : null);
   }
 
   private void initImage(int pBGRed, int pBGGreen, int pBGBlue, String pBGImagefile) {

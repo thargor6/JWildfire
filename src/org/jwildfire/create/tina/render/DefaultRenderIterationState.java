@@ -34,6 +34,8 @@ import org.jwildfire.create.tina.base.Constants;
 import org.jwildfire.create.tina.base.DrawMode;
 import org.jwildfire.create.tina.base.Flame;
 import org.jwildfire.create.tina.base.Layer;
+import org.jwildfire.create.tina.base.PostSymmetryType;
+import org.jwildfire.create.tina.base.TrailMode;
 import org.jwildfire.create.tina.base.XForm;
 import org.jwildfire.create.tina.base.XYZPoint;
 import org.jwildfire.create.tina.base.XYZProjectedPoint;
@@ -41,6 +43,7 @@ import org.jwildfire.create.tina.base.solidrender.ShadowType;
 import org.jwildfire.create.tina.random.AbstractRandomGenerator;
 import org.jwildfire.create.tina.render.GammaCorrectionFilter.HSLRGBConverter;
 import org.jwildfire.create.tina.variation.FlameTransformationContext;
+import org.jwildfire.create.tina.variation.Variation;
 
 public class DefaultRenderIterationState extends RenderIterationState {
 
@@ -54,6 +57,7 @@ public class DefaultRenderIterationState extends RenderIterationState {
   protected final XYZProjectedPoint prj;
   protected PointProjector projector;
   protected final boolean solidRendering;
+  protected TrailPlotter trailPlotter;
 
   public DefaultRenderIterationState(AbstractRenderThread pRenderThread, FlameRenderer pRenderer, RenderPacket pPacket, Layer pLayer, FlameTransformationContext pCtx, AbstractRandomGenerator pRandGen, boolean pUsePlotBuffer) {
     super(pRenderThread, pRenderer, pPacket, pLayer, pCtx, pRandGen);
@@ -65,6 +69,15 @@ public class DefaultRenderIterationState extends RenderIterationState {
     prj = new XYZProjectedPoint(withLightmaps ? flame.getSolidRenderSettings().getLights().size() : 0);
 
     Flame flame = pPacket.getFlame();
+    if (flame.getTrailMode() != null && flame.getTrailMode() != TrailMode.OFF) {
+      trailPlotter = new TrailPlotter(flame);
+    }
+    // conformal post-map: applied to everything the post symmetry plots
+    ConformalMap conformalMap = ConformalMap.create(flame, renderer.imageWidth, renderer.imageHeight);
+    if (conformalMap != null) {
+      projector = new ConformalMapProjector(projector, conformalMap);
+    }
+    RandomCopySymmetry randomCopies = null;
     switch (flame.getPostSymmetryType()) {
       case POINT: {
         if (flame.getPostSymmetryOrder() > 1) {
@@ -73,14 +86,32 @@ public class DefaultRenderIterationState extends RenderIterationState {
         }
         break;
       }
+      case DIHEDRAL: {
+        int order = Math.max(1, Math.min(64, flame.getPostSymmetryOrder()));
+        projector = new DihedralSymmetryProjector(projector, order, flame.getPostSymmetryCentreX(), flame.getPostSymmetryCentreY(), flame.getPostSymmetryRotation());
+        break;
+      }
       case X_AXIS:
         projector = new XAxisSymmetryProjector(projector, flame.getPostSymmetryDistance(), flame.getPostSymmetryCentreX(), flame.getPostSymmetryCentreY(), flame.getPostSymmetryRotation());
         break;
       case Y_AXIS:
         projector = new YAxisSymmetryProjector(projector, flame.getPostSymmetryDistance(), flame.getPostSymmetryCentreX(), flame.getPostSymmetryCentreY(), flame.getPostSymmetryRotation());
         break;
-      default: // nothing to do
+      default:
+        randomCopies = RandomCopySymmetry.create(flame, renderer.imageWidth, renderer.imageHeight);
+        if (randomCopies instanceof Symmetry3D) {
+          projector = new Symmetry3DProjector(projector, (Symmetry3D) randomCopies);
+        }
+        else if (randomCopies != null) {
+          projector = new RandomCopySymmetryProjector(projector, randomCopies);
+        }
         break;
+    }
+    if (SymmetryCut.isActive(flame) && flame.getPostSymmetryType() != PostSymmetryType.NONE) {
+      SymmetryCut cut = SymmetryCut.create(flame, randomCopies);
+      if (cut != null) {
+        projector = new SymmetryCutProjector(projector, cut);
+      }
     }
   }
 
@@ -103,6 +134,9 @@ public class DefaultRenderIterationState extends RenderIterationState {
     p.modContrast = 0.0;
     p.modSaturation = 0.0;
     p.modHue = 0.0;
+    if (trailPlotter != null) {
+      trailPlotter.reset();
+    }
 
     xf = layer.getXForms().get(0);
     transformPoint();
@@ -130,6 +164,9 @@ public class DefaultRenderIterationState extends RenderIterationState {
     if (layer.getDensity() < 1 && randGen.random() > layer.getDensity()*layer.getDensity())
       return;
     xf = selectNextXForm(xf);
+    if (trailPlotter != null && trailPlotter.needsSource()) {
+      trailPlotter.setSource(p);
+    }
     transformPoint();
     if (xf.getDrawMode() == DrawMode.HIDDEN)
       return;
@@ -142,7 +179,12 @@ public class DefaultRenderIterationState extends RenderIterationState {
     else {
       applyEmptyFinalTransform();
     }
-    projector.projectPoint(q);
+    if (trailPlotter != null) {
+      trailPlotter.plot(q, xf, p, finalXForms);
+    }
+    else {
+      projector.projectPoint(q);
+    }
   }
 
   public void iterateNext(List<RenderSlice> pSlices) {
@@ -220,6 +262,25 @@ public class DefaultRenderIterationState extends RenderIterationState {
 
   protected int shadowMapPlotBufferIdx[] = initShadowMapPlotBufferIdx();
   protected PlotSample[][] shadowMapPlotBuffer = initShadowMapPlotBuffer();
+  // the light globes' shadow maps: every point, in the flame's own coordinates (GlobeShadowCalculator)
+  protected int globeShadowPlotBufferIdx = 0;
+  protected PlotSample[] globeShadowPlotBuffer = initGlobeShadowPlotBuffer();
+
+  private PlotSample[] initGlobeShadowPlotBuffer() {
+    if (flame.isWithGlobeShadows()) {
+      PlotSample[] res = new PlotSample[Tools.PLOT_BUFFER_SIZE];
+      for (int j = 0; j < res.length; j++) {
+        res[j] = new PlotSample();
+      }
+      return res;
+    }
+    return null;
+  }
+
+  protected void applyGlobeShadowSamplesToRaster() {
+    raster.addGlobeShadowSamples(globeShadowPlotBuffer, globeShadowPlotBufferIdx);
+    globeShadowPlotBufferIdx = 0;
+  }
 
   protected double lerp(double a, double b, double t) {
     return (1 - t) * a + t * b;
@@ -469,6 +530,450 @@ public class DefaultRenderIterationState extends RenderIterationState {
     }
   }
 
+  /**
+   * Trail mode: lines between the points of the chaos game, drawn as random points along them. Lines are built
+   * after final transforms (MOTION: through them), before the camera and post symmetry, so they are seen in
+   * perspective and copied by post symmetry like everything else. Colours run along each line from the colour
+   * of its start to the colour of its end; Tail and Fade work on the line parameter t (t = 1 at the new point).
+   */
+  public class TrailPlotter {
+    private static final int HISTORY = 65;
+    private final TrailMode mode;
+    private final int samples;
+    private final double maxLength2;
+    private final double tail;
+    private final double fade;
+    private final boolean points;
+    private final double param1, param2;
+    private final int chordStep;
+    // the last plotted points, newest at histPos
+    private final XYZPoint[] hist = new XYZPoint[HISTORY];
+    private int histPos = -1, histCount = 0;
+    private final XYZPoint s = new XYZPoint();
+    private final XYZPoint anchor = new XYZPoint();
+    // MOTION
+    private final XYZPoint motionSrc = new XYZPoint();
+    private final XYZPoint mA = new XYZPoint(), mV = new XYZPoint(), mOut = new XYZPoint(), mFin = new XYZPoint(), mFinA = new XYZPoint(), mFinV = new XYZPoint();
+    private boolean motionSrcValid;
+
+    public TrailPlotter(Flame pFlame) {
+      mode = pFlame.getTrailMode();
+      samples = Flame.clampTrailSamples(pFlame.getTrailSamples());
+      double ml = pFlame.getTrailMaxLength();
+      maxLength2 = ml > 0.0 ? ml * ml : -1.0;
+      double t = pFlame.getTrailTail();
+      tail = t < 0.0 ? 0.0 : (t > 1.0 ? 1.0 : t);
+      double f = pFlame.getTrailFade();
+      fade = f < 0.0 ? 0.0 : (f > 1.0 ? 1.0 : f);
+      points = pFlame.isTrailPoints();
+      param1 = pFlame.getTrailParam1();
+      param2 = pFlame.getTrailParam2();
+      int n = (int) Math.round(param1);
+      chordStep = n < 1 ? 1 : (n > HISTORY - 1 ? HISTORY - 1 : n);
+      for (int i = 0; i < HISTORY; i++) {
+        hist[i] = new XYZPoint();
+      }
+      anchor.x = param1;
+      anchor.y = param2;
+      anchor.z = 0.0;
+    }
+
+    public void reset() {
+      histCount = 0;
+      motionSrcValid = false;
+    }
+
+    /** MOTION needs the point before its xform: called before the xform is applied */
+    public boolean needsSource() {
+      return mode == TrailMode.MOTION;
+    }
+
+    public void setSource(XYZPoint pSrc) {
+      motionSrc.assign(pSrc);
+      motionSrcValid = !pSrc.isNaN();
+    }
+
+    /** the k-th last plotted point, k = 1 the last one; null if there is none */
+    private XYZPoint back(int k) {
+      if (k > histCount) {
+        return null;
+      }
+      int i = histPos - (k - 1);
+      if (i < 0) {
+        i += HISTORY;
+      }
+      return hist[i];
+    }
+
+    private boolean tooLong(XYZPoint a, XYZPoint b) {
+      if (maxLength2 < 0.0) {
+        return false;
+      }
+      double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+      return dx * dx + dy * dy + dz * dz > maxLength2;
+    }
+
+    private double nextT() {
+      return 1.0 - tail * randGen.random();
+    }
+
+    /** plots s at (x, y, z) with the colour between a (t = 0) and b (t = 1), faded */
+    private void emit(XYZPoint q, double x, double y, double z, double t, XYZPoint a, XYZPoint b) {
+      double w = 1.0 - fade * (1.0 - t);
+      s.assign(q);
+      s.x = x;
+      s.y = y;
+      s.z = z;
+      s.redColor = w * (a.redColor + t * (b.redColor - a.redColor));
+      s.greenColor = w * (a.greenColor + t * (b.greenColor - a.greenColor));
+      s.blueColor = w * (a.blueColor + t * (b.blueColor - a.blueColor));
+      s.color = a.color + t * (b.color - a.color);
+      projector.projectPoint(s);
+    }
+
+    private void line(XYZPoint q, XYZPoint a, XYZPoint b) {
+      double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+      for (int i = 0; i < samples; i++) {
+        double t = nextT();
+        emit(q, a.x + t * dx, a.y + t * dy, a.z + t * dz, t, a, b);
+      }
+    }
+
+    public void plot(XYZPoint q, XForm pXForm, XYZPoint pDst, List<XForm> pFinalXForms) {
+      if (q.doHide || q.isNaN()) {
+        histCount = 0;
+        return;
+      }
+      XYZPoint last = back(1);
+      switch (mode) {
+        case LINES:
+          if (last != null && !tooLong(last, q)) {
+            line(q, last, q);
+          }
+          break;
+        case CHORDS: {
+          XYZPoint from = back(chordStep);
+          if (from != null && !tooLong(from, q)) {
+            line(q, from, q);
+          }
+          break;
+        }
+        case RAYS:
+          anchor.redColor = q.redColor;
+          anchor.greenColor = q.greenColor;
+          anchor.blueColor = q.blueColor;
+          anchor.color = q.color;
+          if (!tooLong(anchor, q)) {
+            line(q, anchor, q);
+          }
+          break;
+        case CURVES:
+          if (last != null && !tooLong(last, q)) {
+            curve(q, back(2), last);
+          }
+          break;
+        case ARCS:
+          if (last != null && !tooLong(last, q)) {
+            arc(q, last);
+          }
+          break;
+        case RIBBONS:
+          if (last != null && !tooLong(last, q)) {
+            ribbon(q, last);
+          }
+          break;
+        case MOTION:
+          if (motionSrcValid && last != null && pXForm != null) {
+            motion(q, last, pXForm, pDst, pFinalXForms);
+          }
+          break;
+        default:
+          break;
+      }
+      if (points) {
+        projector.projectPoint(q);
+      }
+      histPos = (histPos + 1) % HISTORY;
+      hist[histPos].assign(q);
+      if (histCount < HISTORY) {
+        histCount++;
+      }
+    }
+
+    /** cardinal spline from p1 to p2; p0 = the point before p1 (or p1), p3 extrapolated past p2 */
+    private void curve(XYZPoint p2, XYZPoint p0, XYZPoint p1) {
+      if (p0 == null) {
+        p0 = p1;
+      }
+      double tension = param1 < 0.0 ? 0.0 : (param1 > 1.0 ? 1.0 : param1);
+      double k = 0.5 * (1.0 - tension);
+      // tangents: at p1 from p0 to p2, at p2 continuing the step (p3 = 2 p2 - p1)
+      double m1x = k * (p2.x - p0.x), m1y = k * (p2.y - p0.y), m1z = k * (p2.z - p0.z);
+      double m2x = k * 2.0 * (p2.x - p1.x), m2y = k * 2.0 * (p2.y - p1.y), m2z = k * 2.0 * (p2.z - p1.z);
+      for (int i = 0; i < samples; i++) {
+        double t = nextT();
+        double t2 = t * t, t3 = t2 * t;
+        double h00 = 2 * t3 - 3 * t2 + 1, h10 = t3 - 2 * t2 + t, h01 = -2 * t3 + 3 * t2, h11 = t3 - t2;
+        emit(p2, h00 * p1.x + h10 * m1x + h01 * p2.x + h11 * m2x, h00 * p1.y + h10 * m1y + h01 * p2.y + h11 * m2y,
+            h00 * p1.z + h10 * m1z + h01 * p2.z + h11 * m2z, t, p1, p2);
+      }
+    }
+
+    /** quadratic Bezier from a to b with the control point pushed sideways by bend * length */
+    private void arc(XYZPoint b, XYZPoint a) {
+      double dx = b.x - a.x, dy = b.y - a.y;
+      double cx = 0.5 * (a.x + b.x) - param1 * dy, cy = 0.5 * (a.y + b.y) + param1 * dx;
+      for (int i = 0; i < samples; i++) {
+        double t = nextT(), u = 1.0 - t;
+        emit(b, u * u * a.x + 2 * u * t * cx + t * t * b.x, u * u * a.y + 2 * u * t * cy + t * t * b.y, a.z + t * (b.z - a.z), t, a, b);
+      }
+    }
+
+    /** a line with width: points spread across it, narrowing to the ends with taper */
+    private void ribbon(XYZPoint b, XYZPoint a) {
+      double dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+      double len = Math.sqrt(dx * dx + dy * dy);
+      double nx = len > 1.0e-12 ? -dy / len : 0.0, ny = len > 1.0e-12 ? dx / len : 0.0;
+      double taper = param2 < 0.0 ? 0.0 : (param2 > 1.0 ? 1.0 : param2);
+      for (int i = 0; i < samples; i++) {
+        double t = nextT();
+        double profile = 1.0 - taper + taper * Math.sin(Math.PI * t);
+        double off = (randGen.random() - 0.5) * param1 * profile;
+        emit(b, a.x + t * dx + off * nx, a.y + t * dy + off * ny, a.z + t * dz, t, a, b);
+      }
+    }
+
+    /**
+     * The xform applied with strength t: the affine part blended from the identity, the normal variations
+     * with amount * t plus (1 - t) of the affine point, the post affine part blended from the identity, then
+     * the final xforms. Pre and post variations are left out of the in-between points; the path is corrected
+     * so that it still ends exactly at the new point.
+     */
+    private void motion(XYZPoint q, XYZPoint last, XForm pXForm, XYZPoint pDst, List<XForm> pFinalXForms) {
+      double[] aff = pXForm.getXYAffine(), post = pXForm.getXYPostAffine();
+      // end point of the approximation, to correct the path so that it ends at the real point
+      partial(pXForm, aff, post, 1.0, mOut);
+      double ex = pDst.x - mOut.x, ey = pDst.y - mOut.y, ez = pDst.z - mOut.z;
+      if (Double.isNaN(ex) || Double.isNaN(ey) || Double.isNaN(ez)) {
+        return;
+      }
+      for (int i = 0; i < samples; i++) {
+        double t = nextT();
+        partial(pXForm, aff, post, t, mOut);
+        mOut.x += t * ex;
+        mOut.y += t * ey;
+        mOut.z += t * ez;
+        if (pFinalXForms != null && pFinalXForms.size() > 0) {
+          mOut.doHide = false;
+          pFinalXForms.get(0).transformPoint(ctx, mFinA, mFinV, mOut, mFin);
+          for (int k = 1; k < pFinalXForms.size(); k++) {
+            pFinalXForms.get(k).transformPoint(ctx, mFinA, mFinV, mFin, mFin);
+          }
+        }
+        else {
+          mFin.assign(mOut);
+        }
+        if (mFin.isNaN() || mFin.doHide) {
+          continue;
+        }
+        if (maxLength2 >= 0.0 && tooLong(last, mFin) && tooLong(q, mFin)) {
+          continue;
+        }
+        emit(q, mFin.x, mFin.y, mFin.z, t, last, q);
+      }
+    }
+
+    private void partial(XForm pXForm, double[] aff, double[] post, double t, XYZPoint pOut) {
+      XYZPoint src = motionSrc;
+      double ax = aff[0] * src.x + aff[2] * src.y + aff[4];
+      double ay = aff[1] * src.x + aff[3] * src.y + aff[5];
+      mA.clear();
+      mA.x = src.x + t * (ax - src.x);
+      mA.y = src.y + t * (ay - src.y);
+      mA.z = src.z;
+      mA.color = src.color;
+      mV.clear();
+      boolean any = false;
+      for (int i = 0; i < pXForm.getVariationCount(); i++) {
+        Variation v = pXForm.getVariation(i);
+        if (v.getPriority() == 0) {
+          v.getFunc().transform(ctx, pXForm, mA, mV, t * v.getAmount());
+          any = true;
+        }
+      }
+      double vx, vy, vz;
+      if (any) {
+        vx = mV.x + (1.0 - t) * mA.x;
+        vy = mV.y + (1.0 - t) * mA.y;
+        vz = mV.z + (1.0 - t) * mA.z;
+      }
+      else {
+        vx = mA.x;
+        vy = mA.y;
+        vz = mA.z;
+      }
+      double px = post[0] * vx + post[2] * vy + post[4];
+      double py = post[1] * vx + post[3] * vy + post[5];
+      pOut.clear();
+      pOut.x = vx + t * (px - vx);
+      pOut.y = vy + t * (py - vy);
+      pOut.z = vz;
+      pOut.color = src.color;
+    }
+  }
+
+  /** wallpaper groups: each point is plotted as random symmetric copies that can land in the view */
+  /** post symmetry cut: passes on only the points inside the cut region (SymmetryCut) */
+  public static class SymmetryCutProjector implements PointProjector {
+    private final PointProjector parent;
+    private final SymmetryCut cut;
+
+    public SymmetryCutProjector(PointProjector pParent, SymmetryCut pCut) {
+      parent = pParent;
+      cut = pCut;
+    }
+
+    @Override
+    public void projectPoint(XYZPoint q) {
+      if (q.doHide || !cut.keep(q.x, q.y))
+        return;
+      parent.projectPoint(q);
+    }
+  }
+
+  /** dihedral symmetry D_n: n rotations and n mirrors (at pMirror + k 180 / n degrees) about the centre */
+  public static class DihedralSymmetryProjector implements PointProjector {
+    private final PointProjector parent;
+    private final double centreX, centreY;
+    private final int order;
+    private final double[] cosa, sina;
+    private final double c2, s2;
+    private final XYZPoint ps = new XYZPoint();
+
+    public DihedralSymmetryProjector(PointProjector pParent, int pOrder, double pCentreX, double pCentreY, double pMirror) {
+      parent = pParent;
+      order = pOrder >= 1 ? pOrder : 1;
+      centreX = pCentreX;
+      centreY = pCentreY;
+      cosa = new double[order];
+      sina = new double[order];
+      for (int i = 0; i < order; i++) {
+        double a = 2.0 * Math.PI * i / order;
+        cosa[i] = Math.cos(a);
+        sina[i] = Math.sin(a);
+      }
+      double m = Math.toRadians(2.0 * pMirror);
+      c2 = Math.cos(m);
+      s2 = Math.sin(m);
+    }
+
+    @Override
+    public void projectPoint(XYZPoint q) {
+      if (q.doHide)
+        return;
+      double dx = q.x - centreX, dy = q.y - centreY;
+      // the mirror image in the first mirror
+      double mx = c2 * dx + s2 * dy, my = s2 * dx - c2 * dy;
+      for (int i = 0; i < order; i++) {
+        ps.assign(q);
+        ps.x = centreX + cosa[i] * dx - sina[i] * dy;
+        ps.y = centreY + sina[i] * dx + cosa[i] * dy;
+        parent.projectPoint(ps);
+        ps.assign(q);
+        ps.x = centreX + cosa[i] * mx - sina[i] * my;
+        ps.y = centreY + sina[i] * mx + cosa[i] * my;
+        parent.projectPoint(ps);
+      }
+    }
+  }
+
+  /** conformal post-map: moves every plotted point (x, y; z is kept); Droste and log plot several copies */
+  public class ConformalMapProjector implements PointProjector {
+    private final PointProjector parent;
+    private final ConformalMap map;
+    private final XYZPoint ps = new XYZPoint();
+    private final double[] xy;
+
+    public ConformalMapProjector(PointProjector pParent, ConformalMap pMap) {
+      parent = pParent;
+      map = pMap;
+      xy = new double[2 * Math.max(1, pMap.maxCopies())];
+    }
+
+    @Override
+    public void projectPoint(XYZPoint q) {
+      if (q.doHide) {
+        return;
+      }
+      int n = map.mapAll(q.x, q.y, randGen, xy);
+      for (int i = 0; i < n; i++) {
+        ps.assign(q);
+        ps.x = xy[2 * i];
+        ps.y = xy[2 * i + 1];
+        parent.projectPoint(ps);
+      }
+    }
+  }
+
+  /** space and polyhedral groups: each plotted point goes to one random copy in 3D */
+  public class Symmetry3DProjector implements PointProjector {
+    private final PointProjector parent;
+    private final Symmetry3D symmetry;
+    private final int plots;
+    private final XYZPoint ps = new XYZPoint();
+    private final double[] xyz = new double[3];
+
+    public Symmetry3DProjector(PointProjector pParent, Symmetry3D pSymmetry) {
+      parent = pParent;
+      symmetry = pSymmetry;
+      plots = pSymmetry.getPlotsPerSample();
+    }
+
+    @Override
+    public void projectPoint(XYZPoint q) {
+      if (q.doHide || !symmetry.keep(q.x, q.y, q.z))
+        return;
+      for (int i = 0; i < plots; i++) {
+        symmetry.copy3D(q.x, q.y, q.z, randGen.random(), randGen.random(), randGen.random(), randGen.random(), xyz);
+        ps.assign(q);
+        ps.x = xyz[0];
+        ps.y = xyz[1];
+        ps.z = xyz[2];
+        parent.projectPoint(ps);
+      }
+    }
+  }
+
+  /** wallpaper, frieze and quasiperiodic symmetry: each plotted point goes to one random copy */
+  public class RandomCopySymmetryProjector implements PointProjector {
+    private final PointProjector parent;
+    private final RandomCopySymmetry symmetry;
+    private final int plots;
+    private final XYZPoint ps = new XYZPoint();
+    private final double[] xy = new double[2];
+
+    public RandomCopySymmetryProjector(PointProjector pParent, RandomCopySymmetry pSymmetry) {
+      parent = pParent;
+      symmetry = pSymmetry;
+      plots = pSymmetry.getPlotsPerSample();
+    }
+
+    @Override
+    public void projectPoint(XYZPoint q) {
+      if (q.doHide)
+        return;
+      for (int i = 0; i < plots; i++) {
+        if (!symmetry.copy(q.x, q.y, randGen.random(), randGen.random(), randGen.random(), xy)) {
+          continue;
+        }
+        ps.assign(q);
+        ps.x = xy[0];
+        ps.y = xy[1];
+        parent.projectPoint(ps);
+      }
+    }
+  }
+
   public class DefaultPointProjector implements PointProjector {
     final XYZPoint untransformed = new XYZPoint();
 
@@ -490,6 +995,13 @@ public class DefaultRenderIterationState extends RenderIterationState {
           if (prj.hasLight[i]) {
             plotShadowMapPoint(i, prj.lightX[i], prj.lightY[i], prj.lightZ[i]);
           }
+        }
+      }
+      // the light globes' shadow maps take every point, wherever the camera sees it
+      if (globeShadowPlotBuffer != null && !p.receiveOnlyShadows && !Double.isNaN(untransformed.x) && !Double.isNaN(untransformed.y) && !Double.isNaN(untransformed.z)) {
+        globeShadowPlotBuffer[globeShadowPlotBufferIdx++].set(untransformed.x, untransformed.y, untransformed.z);
+        if (globeShadowPlotBufferIdx >= globeShadowPlotBuffer.length) {
+          applyGlobeShadowSamplesToRaster();
         }
       }
       if (!insideView || q.isNaN())
@@ -538,6 +1050,9 @@ public class DefaultRenderIterationState extends RenderIterationState {
   public void cleanup() {
     if (plotBufferIdx > 0) {
       applySamplesToRaster();
+    }
+    if (globeShadowPlotBuffer != null && globeShadowPlotBufferIdx > 0) {
+      applyGlobeShadowSamplesToRaster();
     }
   }
 }

@@ -318,6 +318,16 @@ public final class XForm implements Assignable<XForm>, Serializable {
     this.color = color;
   }
 
+  /** the 2D affine part as {c00, c01, c10, c11, c20, c21}: x' = c00 x + c10 y + c20, y' = c01 x + c11 y + c21 */
+  public double[] getXYAffine() {
+    return new double[] { xyCoeff00, xyCoeff01, xyCoeff10, xyCoeff11, xyCoeff20, xyCoeff21 };
+  }
+
+  /** the 2D post-affine part, same layout as getXYAffine() */
+  public double[] getXYPostAffine() {
+    return new double[] { xyPostCoeff00, xyPostCoeff01, xyPostCoeff10, xyPostCoeff11, xyPostCoeff20, xyPostCoeff21 };
+  }
+
   public int getVariationCount() {
     return variations.size();
   }
@@ -388,7 +398,7 @@ public final class XForm implements Assignable<XForm>, Serializable {
     //   pDstPoint.color = pSrcPoint.color * c1 + c2;
     c1 = (1 + colorSymmetry) * 0.5;
     c2 = color * (1 - colorSymmetry) * 0.5;
-    if (colorType != ColorType.DIFFUSION && colorType != ColorType.TARGETG) {
+    if (colorType != ColorType.DIFFUSION && colorType != ColorType.TARGETG && (colorType == null || !colorType.isDiffusionVariant())) {
       c1 = 1;
       c2 = 0;
     }
@@ -499,6 +509,19 @@ public final class XForm implements Assignable<XForm>, Serializable {
 
   private List<TransformationStep> t = new ArrayList<>();
 
+  /** the gradient lookup for the colour index: gradient map, smooth or plain */
+  private TransformationStep createGradientLookupStep() {
+    if (owner.isGradientMap()) {
+      return new TransformationGradientMapColorStep(this);
+    }
+    else if (owner.isSmoothGradient()) {
+      return new TransformationSmoothGradientColorStep(this);
+    }
+    else {
+      return new TransformationGradientColorStep(this);
+    }
+  }
+
   private void createTransformations() {
     t = new ArrayList<TransformationStep>();
     t.add(new TransformationInitStep(this));
@@ -588,16 +611,11 @@ public final class XForm implements Assignable<XForm>, Serializable {
       t.add(new TransformationApplyWeightMapToColorStep(this));
     }
 
-    if (colorType == ColorType.DIFFUSION || colorType == ColorType.CYCLIC) {
-      if (owner.isGradientMap()) {
-        t.add(new TransformationGradientMapColorStep(this));
-      }
-      else if (owner.isSmoothGradient()) {
-        t.add(new TransformationSmoothGradientColorStep(this));
-      }
-      else {
-        t.add(new TransformationGradientColorStep(this));
-      }
+    if (colorType == ColorType.DIFFUSION || colorType == ColorType.CYCLIC || (colorType != null && colorType.isDiffusionVariant() && !colorType.isPattern())) {
+      t.add(createGradientLookupStep());
+    }
+    else if (colorType != null && colorType.isPattern()) {
+      t.add(new TransformationPatternColorStep(this, createGradientLookupStep()));
     }
     else if (colorType == ColorType.TARGET || colorType == ColorType.TARGETG) {
       t.add(new TransformationTargetColorStep(this));
