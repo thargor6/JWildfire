@@ -852,6 +852,37 @@ public class SpaceGroupFunc extends VariationFunc {
   }
 
   @Override
+  public void randomize() {
+  	group = (int) (Math.random() * 230 + 1);
+  	cell_a = Math.random() * 2.0;
+  	b_ratio = Math.random() * 2.0;
+  	c_ratio = Math.random() * 2.0;
+  	angle = Math.random() * 120.0 + 30.0;
+  	if (Math.random() < 0.6) {
+  		cells_a = (int) (Math.random() * 5 + 3);
+  		cells_b = (int) (Math.random() * 5 + 3);
+  		cells_c = (int) (Math.random() * 5 + 3);
+  	} else {
+  		cells_a = (int) (Math.random() * 64 + 1);
+  		cells_b = (int) (Math.random() * 64 + 1);
+  		cells_c = (int) (Math.random() * 64 + 1);
+  	}
+  	ref_a = Math.random() * 4.0 - 2.0;
+  	ref_b = Math.random() * 4.0 - 2.0;
+  	ref_c = Math.random() * 4.0 - 2.0;
+  	gap = Math.random();
+  	rot_x = Math.random() * 360.0 - 180.0;
+  	rot_y = Math.random() * 360.0 - 180.0;
+  	rot_z = Math.random() * 360.0 - 180.0;
+  	scale = Math.random() * 1.5 + 0.5;
+  	off_x = Math.random() * 4.0 - 2.0;
+  	off_y = Math.random() * 4.0 - 2.0;
+  	off_z = Math.random() * 4.0 - 2.0;
+  	direct_color = (int) (Math.random() * 4);
+  	dc_blend = Math.random();
+  }
+
+  @Override
   public VariationFuncType[] getVariationTypes() {
     return new VariationFuncType[] { VariationFuncType.VARTYPE_3D, VariationFuncType.VARTYPE_DC };
   }

@@ -296,6 +296,17 @@ public class FriezeGroupsFunc extends VariationFunc {
   }
 
   @Override
+  public void randomize() {
+  	group = (int) (Math.random() * 7) + 1;
+  	period = Math.random() * 2.0;
+  	if (Math.random() < 0.7) {
+  		cells = (int) (Math.random() * 6 + 5);
+  	} else {
+  		cells = (int) (Math.random() * 1000);
+  	}
+  }
+
+  @Override
   public VariationFuncType[] getVariationTypes() {
     return new VariationFuncType[] { VariationFuncType.VARTYPE_2D, VariationFuncType.VARTYPE_3D };
   }

@@ -2352,6 +2352,102 @@ public class PolyhedralSphereFunc extends VariationFunc {
   }
 
   @Override
+  public void randomize() {
+  	group = (int) (Math.random() * 16);
+  	order = (int) (Math.random() * 64);
+  	radius = Math.random() + 0.5;
+  	if (Math.random() < 0.5) {
+  		rot_x = 0.0;
+  		rot_y = 0.0;
+  		rot_z = 0.0;
+  	} else {
+  		rot_x = Math.random() * 360.0 - 180.0;
+  		rot_y = Math.random() * 360.0 - 180.0;
+  		rot_z = Math.random() * 360.0 - 180.0;
+  	}
+  	if (Math.random() < 0.5) {
+  		view_x = 0.0;
+  		view_y = 0.0;
+  	} else {
+  		view_x = Math.random() * 360.0 - 180.0;
+  		view_y = Math.random() * 360.0 - 180.0;
+  	}
+  	if (Math.random() < 0.5) {
+  		snap = 0.0;
+  	} else if (Math.random() < 0.5) {
+  		snap = Math.random() * 2.0;
+  	} else {
+  		snap = Math.random() * 9.0 - 4.0;
+  	}
+  	wythoff_a = Math.random() * 4.0 - 1.0;
+  	wythoff_b = Math.random() * 4.0 - 1.0;
+  	wythoff_c = Math.random() * 4.0 - 1.0;
+  	tiles = (int) (Math.random() * 3);
+  	if (Math.random() < 0.5) {
+  		spin = 0.0;
+  	} else if (Math.random() < 0.8) {
+  		spin = Math.random() * 0.6 - 0.3;
+  	} else {
+  		spin = Math.random() * 3.0 - 1.5;
+  	}
+  	projection = (int) (Math.random() * 6);
+  	if (Math.random() < 0.5) {
+  		direct_color = 0;
+  	} else {
+  		direct_color = (int) (Math.random() * 14);
+  	}
+  	input_3d = (int) (Math.random() * 2);
+  	if (Math.random() < 0.5) {
+  		facet = 0.0;
+  	} else {
+  		facet = Math.random() * 5.0 - 2.5;
+  	}
+  	if (Math.random() < 0.5) {
+  		relief = 0.0;
+  	} else {
+  		relief = Math.random() - 0.5;
+  	}
+  	relief_freq = Math.random() * 2.0;
+  	if (Math.random() < 0.5) {
+  		thickness = 0.0;
+  	} else {
+  		thickness = Math.random();
+  	}
+  	if (Math.random() < 0.6) {
+  		layers = (int) (Math.random() * 7);
+  	} else {
+  		layers = (int) (Math.random() * 40);
+  	}
+  	depth_twist = Math.random() * 360.0 - 180.0;
+  	stellation = (int) (Math.random() * 17);
+  	if (Math.random() < 0.5) {
+  		edges = 0.0;
+  	} else {
+  		edges = Math.random();
+  	}
+  	edge_mode = (int) (Math.random() * 2);
+  	boost = Math.random() * 2.0 - 1.0;
+  	if (Math.random() < 0.5) {
+  		boost_twist = 0.0;
+  		boost_tilt = 0.0;
+  	} else {
+	  	boost_twist = Math.random() * 360.0 - 180.0;
+	  	boost_tilt = Math.random() * 360.0 - 180.0;
+  	}
+  	tri_q = (int) (Math.random() * 60) + 2;
+  	tri_r = (int) (Math.random() * 60) + 2;
+  	tri_depth = (int) (Math.random() * 40 + 20);
+  	tri_model = (int) (Math.random() * 3);
+  	dc_scale = Math.random() * 6.0 - 3.0;
+  	dc_offset = Math.random();
+  	dc_wrap = (int) (Math.random() * 4);
+  	dc_blend = Math.random();
+  	ortho_back = (int) (Math.random() * 2);
+  	lift = (int) (Math.random() * 2);
+  	lift_scale = Math.random();
+  }
+
+  @Override
   public VariationFuncType[] getVariationTypes() {
     return new VariationFuncType[]{VariationFuncType.VARTYPE_2D, VariationFuncType.VARTYPE_3D, VariationFuncType.VARTYPE_DC};
   }
