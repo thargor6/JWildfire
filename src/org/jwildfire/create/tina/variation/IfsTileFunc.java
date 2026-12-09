@@ -4535,6 +4535,41 @@ public class IfsTileFunc extends VariationFunc {
   }
 
   @Override
+  public void randomize() {
+  	preset = (int) (Math.random() * 50) + 1;
+  	seed = (int) (Math.random() * 100000);
+  	if (Math.random() < 0.75) {
+  		set = -1;
+  	} else {
+  		set = (int) (Math.random() * 26);
+  	}
+		mode = (int) (Math.random() * 3);
+		if (Math.random() < 0.75) {
+			level = (int) (Math.random() * 6) + 1;
+		} else {
+			level = (int) (Math.random() * 30);
+		}
+		size = Math.random() * 2.0 + 1.0;
+		rotate = Math.random() * 360.0 - 180.0;
+		if (Math.random() < 0.5) {
+			gap = 0.0;
+		} else {
+			gap = Math.random() * 1.4 - 0.5;
+		}
+		if (Math.random() < 0.3) {
+			edges = 0.0;
+		} else {
+			edges = Math.random();
+		}
+		direct_color = (int) (Math.random() * 11);
+		dc_level = (int) (Math.random() * 31);
+		dc_scale = Math.random() * 8.0 - 4.0;
+		dc_offset = Math.random();
+		dc_wrap = (int) (Math.random() * 4);
+		dc_blend = Math.random();
+  }
+
+  @Override
   public VariationFuncType[] getVariationTypes() {
     return new VariationFuncType[]{VariationFuncType.VARTYPE_2D, VariationFuncType.VARTYPE_3D, VariationFuncType.VARTYPE_DC};
   }
