@@ -40,6 +40,7 @@ public class IfsTileFunc extends VariationFunc {
   private static final long serialVersionUID = 1L;
 
   private static final String RESSOURCE_SPEC = "spec";
+  private static final String RESSOURCE_PRESET_REFERENCE = "preset_reference";
 
   private static final String PARAM_PRESET = "preset";
   private static final String PARAM_SEED = "seed";
@@ -70,6 +71,8 @@ public class IfsTileFunc extends VariationFunc {
   private static final String[] paramNamesLibrary = {PARAM_PRESET, PARAM_SEED, PARAM_SET, PARAM_MODE, PARAM_LEVEL, PARAM_SIZE,
       PARAM_ROTATE, PARAM_GAP, PARAM_EDGES, PARAM_DIRECT_COLOR, PARAM_DC_LEVEL, PARAM_DC_SCALE, PARAM_DC_OFFSET, PARAM_DC_WRAP,
       PARAM_DC_BLEND};
+
+  private static final String[] ressourceNames = {RESSOURCE_SPEC, RESSOURCE_PRESET_REFERENCE};
 
   public static final int MODE_ITERATE = 0;
   public static final int MODE_FILL = 1;
@@ -139,6 +142,8 @@ public class IfsTileFunc extends VariationFunc {
   private double dc_offset = 0.0;
   private int dc_wrap = 0;
   private double dc_blend = 1.0;
+
+  private String preset_reference = "org.jwildfire.create.tina.variation.reference.ReferenceFile ifstile-presets.pdf";
 
   // =============================================================================================
   // the family: everything that follows from the name alone
@@ -4499,18 +4504,24 @@ public class IfsTileFunc extends VariationFunc {
 
   @Override
   public String[] getRessourceNames() {
-    return new String[]{RESSOURCE_SPEC};
+    return ressourceNames;
   }
 
   @Override
   public byte[][] getRessourceValues() {
-    return new byte[][]{(spec != null ? spec : "").getBytes()};
+    return new byte[][]{
+    	(spec != null ? spec : "").getBytes(),
+    	preset_reference.getBytes()
+    };
   }
 
   @Override
   public void setRessource(String pName, byte[] pValue) {
     if (RESSOURCE_SPEC.equalsIgnoreCase(pName))
       spec = (pValue != null) ? new String(pValue) : "";
+    else if (RESSOURCE_PRESET_REFERENCE.equalsIgnoreCase(pName)) {
+      // ignore read-only parameter
+    }
     else
       throw new IllegalArgumentException(pName);
   }
@@ -4519,6 +4530,8 @@ public class IfsTileFunc extends VariationFunc {
   public RessourceType getRessourceType(String pName) {
     if (RESSOURCE_SPEC.equalsIgnoreCase(pName))
       return RessourceType.BYTEARRAY;
+    else if (RESSOURCE_PRESET_REFERENCE.equalsIgnoreCase(pName))
+    	return RessourceType.REFERENCE;
     else
       throw new IllegalArgumentException(pName);
   }
